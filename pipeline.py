@@ -88,6 +88,8 @@ def parse_args():
     p.add_argument("--verbose", type=bool, default=False, help="Print detailed step stdouts.")
     p.add_argument("--incl-model-guide", action="store_true",
                    help="Modelling guidelines were included in the prompt (recorded in the db).")
+    p.add_argument("--flag", default=None,
+                   help="Free-form flag stored in the 'flag' column of each run row in the db.")
     p.add_argument("--incl-knowl", action="store_true",
                    help="Knowledge statements were included in the prompt (recorded in the db).")
 
@@ -187,6 +189,7 @@ def db_init(conn: sqlite3.Connection):
         incl_model_guide    INTEGER,        -- 1 if modelling guidelines were in the prompt
         incl_knowl          INTEGER,        -- 1 if knowledge statements were in the prompt
         optim_prmt          INTEGER DEFAULT 0,
+        flag                TEXT,           -- free-form flag passed via --flag
 
         UNIQUE(batch_id, job_id)
     )""")
@@ -206,7 +209,7 @@ def db_init(conn: sqlite3.Connection):
 
     # migrate existing databases
     existing = {row[1] for row in c.execute("PRAGMA table_info(runs)")}
-    for col, typ in (("cpw_succ_cnstrs", "INTEGER"), ("cpw_total_cnstrs", "INTEGER"), ("cpw_score", "REAL")):
+    for col, typ in (("cpw_succ_cnstrs", "INTEGER"), ("cpw_total_cnstrs", "INTEGER"), ("cpw_score", "REAL"), ("flag", "TEXT")):
         if col not in existing:
             c.execute(f"ALTER TABLE runs ADD COLUMN {col} {typ}")
 
@@ -225,7 +228,7 @@ def db_upsert_run(conn: sqlite3.Connection, r: dict):
         node_sim, struct_sim, ged, ltl_score, ltl_conf,
         cnstr_score, cnstr_conf,
         cpw_succ_cnstrs, cpw_total_cnstrs, cpw_score,
-        incl_model_guide, incl_knowl, optim_prmt
+        incl_model_guide, incl_knowl, optim_prmt, flag
     ) VALUES (
         :batch_id, :job_id, datetime('now'),
         :cpw_name, :framework, :model, :attempt_number,
@@ -236,7 +239,7 @@ def db_upsert_run(conn: sqlite3.Connection, r: dict):
         :node_sim, :struct_sim, :ged, :ltl_score, :ltl_conf,
         :cnstr_score, :cnstr_conf,
         :cpw_succ_cnstrs, :cpw_total_cnstrs, :cpw_score,
-        :incl_model_guide, :incl_knowl, :optim_prmt
+        :incl_model_guide, :incl_knowl, :optim_prmt, :flag
     )""", r)
     conn.commit()
 
@@ -373,7 +376,7 @@ def _make_job(eid, cpw, framework, run_idx, task_templates, gold_bpmn,
               only_successful, max_retry_multiplier,
               target_runs, output_dir,
               verbose, gpt_direct_retry_mode="repair",
-              incl_model_guide=False, incl_knowl=False) -> dict:
+              incl_model_guide=False, incl_knowl=False, flag=None) -> dict:
     return {
         "job_id":                   f"{eid}:{cpw}:attempt{run_idx}",
         "id":                       eid,
@@ -398,6 +401,7 @@ def _make_job(eid, cpw, framework, run_idx, task_templates, gold_bpmn,
         "gpt_direct_retry_mode":    gpt_direct_retry_mode,
         "incl_model_guide":         incl_model_guide,
         "incl_knowl":               incl_knowl,
+        "flag":                     flag,
     }
 
 
@@ -455,6 +459,7 @@ def load_jobs(args) -> list:
                     verbose=args.verbose,
                     incl_model_guide=item.get("incl_model_guide", args.incl_model_guide),
                     incl_knowl=item.get("incl_knowl", args.incl_knowl),
+                    flag=item.get("flag", args.flag),
                     gpt_direct_retry_mode=item.get("gpt_direct_retry_mode", "repair")
                 ))
         return jobs
@@ -492,6 +497,7 @@ def run_one_job(job: dict) -> dict:
     verbose         = job.get("verbose")
     incl_model_guide = int(bool(job.get("incl_model_guide")))
     incl_knowl      = int(bool(job.get("incl_knowl")))
+    flag            = job.get("flag")
 
     db_model  = model
     run_name  = f"{name_prefix}-{eid}-attempt{run_idx}"
@@ -564,6 +570,7 @@ def run_one_job(job: dict) -> dict:
             "incl_model_guide": incl_model_guide,
             "incl_knowl":       incl_knowl,
             "optim_prmt":       0,
+            "flag":             flag,
         }
 
     # ── Step 1: Generate BPMN ─────────────────────────────────────────────
@@ -812,6 +819,7 @@ def run_one_job(job: dict) -> dict:
         "incl_model_guide": incl_model_guide,
         "incl_knowl":       incl_knowl,
         "optim_prmt":       0,
+        "flag":             flag,
     }
 
 
@@ -1041,6 +1049,7 @@ def main():
                             "incl_model_guide": int(bool(job.get("incl_model_guide"))),
                             "incl_knowl":       int(bool(job.get("incl_knowl"))),
                             "optim_prmt":       0,
+                            "flag":             job.get("flag"),
                         }
 
                     retry = handle_result(job, r)

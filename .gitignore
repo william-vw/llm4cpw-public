@@ -33,6 +33,11 @@ res/
 *.sqlite-shm
 *.sqlite-wal
 
-test.ipynb
 # Results
 res/
+
+# Test code
+test.ipynb
+cmd.txt
+data_stats.ipynb
+notes.txt

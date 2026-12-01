@@ -49,7 +49,7 @@ INPUT_TMPL_CONFIG = {
 }
 
 
-def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS):
+def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS, flag=None):
     system = sys_config['system']; model = sys_config['model']
     id = f"{cpw}-{system}_{model.replace("-", "_")}".lower()
     if prompt_config['incl_model_guide']:
@@ -83,14 +83,13 @@ def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS)
     cur_man["runs"]                 = runs
 
     # instantiate prompts
+    tmpl_suffix = ""
     if prompt_config['incl_model_guide']:
-        if prompt_config['incl_knowl']:
-            instruct_tmpl = 'instruct_tmpl-2'
-        else:
-            instruct_tmpl = 'instruct_tmpl-1'
-    else:
-        instruct_tmpl = 'instruct_tmpl-0'
-    instruct_tmpl = os.path.join('data', 'prmt', f"{instruct_tmpl}.txt")
+        tmpl_suffix += "-mg"
+    if prompt_config['incl_knowl']:
+        tmpl_suffix += "-ks"
+    
+    instruct_tmpl = os.path.join('data', 'prmt', f"instruct_tmpl{tmpl_suffix}.txt")
     input_tmpl = os.path.join('data', 'prmt', "input_tmpl.txt")
 
     # resolve per-CPW paths; pipeline.py instantiates these into each run folder
@@ -141,6 +140,8 @@ def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS)
         cmd.append("--incl-knowl")
     if ONLY_SUCCESSFUL:
         cmd.append("--only-successful")
+    if flag is not None:
+        cmd += ["--flag", str(flag)]
 
     print(f"Launching: {' '.join(cmd)}")
 
@@ -182,6 +183,7 @@ def parse_args():
     p.add_argument("-m", "--model", help=f"Foundational model suffixed by effort (e.g., gpt-5.4-medium)")
     p.add_argument("-r", "--runs", type=int, default=NR_RUNS, help=f"Number of successful runs per CPW (default {NR_RUNS})")
     p.add_argument("-v", "--verbose", type=bool, nargs='?', const=True, default=False, help="Print detailed step stdouts (pipeline)")
+    p.add_argument("-f", "--flag", default=None, help="Free-form flag stored in the 'flag' column of each run in the results db")
     return p.parse_args()
 
 
@@ -194,5 +196,5 @@ if __name__ == "__main__":
     exit_code = 0
     for cpw in cpws:
         print(f"\n\n=== CPW: {cpw} ===")
-        exit_code = main(sys_config, cpw, prompt_config, args.verbose, args.test, args.runs) or exit_code
+        exit_code = main(sys_config, cpw, prompt_config, args.verbose, args.test, args.runs, args.flag) or exit_code
     sys.exit(exit_code)

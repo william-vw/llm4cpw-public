@@ -106,6 +106,13 @@ def _call_api(model_id: str, reasoning_effort: str | None,
 
     response = openai.responses.create(**kwargs)
 
+    # Log the model the API reports, for reproducibility
+    print(
+        f"  [model] requested={model_id}  used={response.model}  "
+        f"response_id={response.id}",
+        flush=True,
+    )
+
     status  = response.status
     content = response.output_text or ""
 
