@@ -1,0 +1,1 @@
+Right after "Check for sepsis onset", in case the condition "Sepsis onset" is met, insert an extra activity "Mark: sepsis onset".

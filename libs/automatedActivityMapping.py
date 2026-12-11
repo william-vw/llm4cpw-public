@@ -2,7 +2,7 @@
 import os, ast, re, io
 import xml.etree.ElementTree as ET
 from openai import OpenAI
-from libs.llm_util import resolve_gpt_model
+from libs.llm_util import resolve_gpt_model, usage_record
 import pandas as pd
 
 # ------------------------------------------------------------------
@@ -13,18 +13,21 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 DEFAULT_MODEL = "gpt-5.4-medium"
 DEFAULT_REASONING_EFFORT = "medium"   # low | medium | high | xhigh | None
 
-def align(a_path: str, b_path: str, out_path: str, model=DEFAULT_MODEL, verbose=False, print_map=False):
+def align(a_path: str, b_path: str, out_path: str, model=DEFAULT_MODEL, verbose=False, print_map=False,
+          usage_log: list | None = None):
+    """Rename the activities in `a_path` to the matching ones in `b_path`.
+    A usage record per API call is appended to `usage_log`, if given."""
     set_a = extract_activity_names(a_path)
     set_b = extract_activity_names(b_path)
 
     # first alignment
-    init_resp = original_alignment(set_a, set_b, model, verbose)
+    init_resp = original_alignment(set_a, set_b, model, verbose, usage_log)
     if verbose:
         print("initial alignment:", init_resp)
         print("\n")
 
     # revision
-    rev_resp = revise_alignment(set_a, set_b, init_resp, model, verbose)
+    rev_resp = revise_alignment(set_a, set_b, init_resp, model, verbose, usage_log)
     if verbose:
         print("revised alignment:", rev_resp)
         print("\n")
@@ -51,7 +54,8 @@ def align(a_path: str, b_path: str, out_path: str, model=DEFAULT_MODEL, verbose=
 def _call_responses_api(instructions: str, prompt: str, model: str,
                          reasoning_effort: str | None,
                          max_output_tokens: int = 100_000,
-                         timeout: int = 3600) -> str:
+                         timeout: int = 3600,
+                         usage_log: list | None = None) -> str:
     """
     Call the OpenAI Responses API and return the output text.
 
@@ -72,6 +76,8 @@ def _call_responses_api(instructions: str, prompt: str, model: str,
         kwargs["reasoning"] = {"effort": reasoning_effort}
 
     response = client.responses.create(**kwargs)
+    if usage_log is not None:
+        usage_log.append(usage_record(response))
 
     status  = response.status
     content = response.output_text or ""
@@ -112,7 +118,7 @@ def extract_activity_names(file_path):
                 names.append(name)
     return names
 
-def original_alignment(set_a, set_b, model, verbose):
+def original_alignment(set_a, set_b, model, verbose, usage_log=None):
     model, reasoning_effort = resolve_gpt_model(model)
     if verbose:
         print(f"[Getting alignment] model={model}  reasoning_effort={reasoning_effort}")
@@ -127,11 +133,12 @@ Set B: {set_b}
         prompt=prompt,
         model=model,
         reasoning_effort=reasoning_effort,
+        usage_log=usage_log,
     )
 
     return text
 
-def revise_alignment(set_a, set_b, initial_response, model, verbose):
+def revise_alignment(set_a, set_b, initial_response, model, verbose, usage_log=None):
     model, reasoning_effort = resolve_gpt_model(model)
     if verbose:
         print(f"[Getting alignment revision] model={model}  reasoning_effort={reasoning_effort}")
@@ -155,6 +162,7 @@ Don't use any markdown syntax.
         prompt=prompt,
         model=model,
         reasoning_effort=reasoning_effort,
+        usage_log=usage_log,
     )
 
 # ------------------------------------------------------------------

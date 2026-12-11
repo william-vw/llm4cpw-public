@@ -17,15 +17,20 @@ They should be modelled by creating a gateway and putting the alternative action
 
 4. Gateway selection
 Use an exclusive gateway when the options are mutually exclusive, as indicated by "either", "or", "one of", or "otherwise".
-Use a parallel gateway when multiple activities can occur concurrently and no explicit order or dependency is stated. Use as few parallel gateways possible to indicate such concurrent activities.
+Use a parallel gateway when multiple activities can occur concurrently and no explicit order or dependency is stated. Use as few parallel gateways possible to indicate such concurrent activities. 
 Use a combination of parallel and exclusive gateways when options can either occur concurrently or in a mutually exclusive way, as indicated by "and/or". In particular, start with a parallel gateway, and in each parallel gateway branch, put an exclusive gateway that makes each action optional.
 
-5. Granularity and list handling
-Split a list into separate activities when the listed items are distinct actions or alternative options. Do not split lists that only describe criteria or examples.
-Similarly, split a single activity into multiple activities when it covers multiple distinct actions, especially when some of those actions have different conditions.
+5. Sequencing and concurrency
+Do not infer sequence from numbering, section order, headings, or document layout alone.
+Use sequence only when the source text or provided knowledge statements indicate a prerequisite relationship or explicit temporal order, such as "then", "before", "after", "prior to", "once", "until", or "followed by".
+If no explicit order or prerequisite is stated, model activities as concurrent rather than forcing an arbitrary serial order.
+
+6. Granularity and list handling
+Split a list into separate activities when the listed items are distinct actions or alternative options. Do not split lists that only describe criteria, examples, or steps making up a primary action (e.g., steps for making a cake).
+Split a single activity into multiple activities when it covers multiple distinct actions.
 However, do not split an activity if the text lists multiple ways of performing the same activity in parenthesis, or when the text lists multiple reasons for performing the same activity.
 
-6. Activity labels
+7. Activity labels
 Keep activity labels close to the wording in the source text. 
 Retain timing, frequency, threshold, and contextual information in activity labels or gateway conditions.
 Do not replace full terms with acronyms unless the acronym appears in the source text.

@@ -86,6 +86,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple, Union
@@ -913,6 +914,7 @@ def check_constraints(
         print("=" * 70)
 
     for constraint in constraints:
+        started = time.strftime("%H:%M:%S")
         try:
             formula = compile_constraint(
                 model.activity_symbols, constraint, event_semantics,
@@ -920,12 +922,12 @@ def check_constraints(
             )
         except Exception as e:
             if verbose:
-                print(f"{constraint['name']}")
+                print(f"[{started}] {constraint['name']}", flush=True)
             formula = None; holds = False; witness = None; error=str(e)
         else:
             error = None
             if verbose:
-                print(f"{constraint['name']}: {formula}")
+                print(f"[{started}] {constraint['name']}: {formula}", flush=True)
             holds, witness, _log = run_lola(output_lola, formula, lola_command)
 
         if verbose:

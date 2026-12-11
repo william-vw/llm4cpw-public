@@ -13,5 +13,5 @@ You are an expert BPMN 2.0 modeller. Your task is to read a clinical process des
 {cpw modelling rules}
 
 
-- Knowledge statements you MUST take into account:
+- Knowledge statements you MUST take into account. These are more important than the previous rules and process description:
 {knowledge statements}

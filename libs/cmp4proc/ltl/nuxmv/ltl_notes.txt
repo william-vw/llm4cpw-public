@@ -1,0 +1,53 @@
+-- construct mdoel
+
+- bpmn -> petri net
+    transit names -> transit labels
+    visible transit labels
+    visibles: transit label -> transit nuxmv id
+
+
+- petri net -> reachab graph
+    (uses transit names)
+
+rg: nodes = marking, edges = transit firing
+
+
+- reachab graph
+    assign unique S[n] IDs to states
+
+collect init states; get ID of first
+collect final states; get ID of first
+
+create edges from rg transits
+    src = state ID
+    tgt = state ID
+    evt = transit nuxmv id
+    orig_activ = transit label
+
+keep terminal states (transits not as src)
+
+
+-- construct nuxmv model (model, constraints)
+
+- get all evt cnsts
+    tau, end, etc
+    evt transit nuxmv id
+
+- group edges by src state (outgoing)
+
+- nuxmv model
+module with: 
+    bpmn:
+        VAR
+        states, evts, first state
+        TRANS
+        transits outgoing from state
+        if no outgoing; add self-loop
+            if final: ev_end, else: evt_deadlock
+    ltl:
+        ltlspec etc
+
+
+-- nuxmv manual
+p. 28: FSM
+p. 33: TRANS

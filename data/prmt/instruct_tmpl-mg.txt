@@ -11,3 +11,11 @@ You are an expert BPMN 2.0 modeller. Your task is to read a clinical process des
 
 - Clinical process modelling rules you MUST follow:
 {cpw modelling rules}
+
+
+- A non-complete set of task labels you may use in the output:
+{task labels}
+
+
+- Extra instructions you MUST follow:
+{instructions}

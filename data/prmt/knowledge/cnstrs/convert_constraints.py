@@ -24,11 +24,13 @@ PREFIX ltl:  <{LTL}>
 
 class Syntax(Enum):
     """Output syntaxes. LOLA is the name of the annotation property (in the constraints namespace) holding
-    the operator symbols of LoLA, and applies the rewrites LoLA needs (see ltl_formula_to_syntax). DEFAULT writes
-    the formulas as they are in the ontology, with the same operator symbols but none of the LoLA-specific
-    rewrites."""
+    the operator symbols of LoLA, and applies the rewrites LoLA needs (see ltl_formula_to_syntax). NUXMV is the
+    same for nuXmv: its operator symbols (`!`, `&`, `|`, `V`; the same for G, F, X, U, ->), one X per step, and
+    `W` rewritten as it has none. DEFAULT writes the formulas as they are in the ontology, with the same operator
+    symbols but none of the LoLA-specific rewrites."""
     DEFAULT = "default"
     LOLA = "hasLolaSyntax"
+    NUXMV = "hasNuxmvSyntax"
 
     @property
     def symbol_property(self):
@@ -60,13 +62,14 @@ def _natural_key(iri):
 
 
 def create_ltl_constraints(ontology_path, constraints=None, check=True, overwrite=False):
-    """Convert the instances of the Constraint subclasses (DecisionalDependency, Conflict, EntryPoint, ExitPoint,
-    PrioritizedConditional, Alternative; PartOf has no LTL counterpart) into LtlFormula instances. An
+    """Convert the instances of the Constraint subclasses (DecisionalDependency, Dependency, Conflict, EntryPoint,
+    ExitPoint, Conditional, PrioritizedConditional, Alternative; PartOf has no LTL counterpart) into LtlFormula instances. An
     LtlConstraint already is one (its attached formulas are its content), so it is left as it is.
 
     The formulas are built from each constraint's own properties, following the shape of the LtlFormulas the
     ontology attaches to them (hasLtlFormula): e.g. a DecisionalDependency on tasks A, B becomes
-    `NOT B U A` (decision not optional) or `G (F A -> (NOT B U A))` (decision optional).
+    `NOT B U A` (decision not optional) or `G (F A -> (NOT B U A))` (decision optional); if the dependent task B is
+    mandatory, this is preceded by `F B AND`.
 
     The ontology is loaded from `ontology_path`; the changes are made in a copy of it (the new graph). For each
     constraint, the formulas attached so far are removed (the hasLtlFormula links, and the formula nodes
@@ -141,9 +144,11 @@ def _constraint_specs(c, g):
         until = ("Until", ("Negation", b), a)
         return ("Globally", ("Implies", ("Eventually", a), until)) if optional else until
 
-    if CNSTR.DecisionalDependency in types:
-        optional = bool(g.value(c, CNSTR.isDecisionOptional))
-        return [before(obj(CNSTR.hasDecisionTask), obj(CNSTR.hasDependentTask), optional)]
+    if CNSTR.DecisionalDependency in types or CNSTR.Dependency in types:
+        primary, optional, mandatory = _dependency_properties(c, types, g)
+        dependent = obj(CNSTR.hasDependentTask)
+        order = before(obj(primary), dependent, optional)
+        return [("And", ("Eventually", dependent), order) if mandatory else order]
     if CNSTR.Conflict in types:
         # Conflict has no isDecisionOptional in the ontology, yet its attached formulas use the optional form
         return [before(obj(CNSTR.hasInterferedTask), obj(CNSTR.hasInterferingTask), True)]
@@ -151,17 +156,54 @@ def _constraint_specs(c, g):
         return [("Next", obj(CNSTR.hasTask))]
     if CNSTR.ExitPoint in types:
         return [("Eventually", ("And", obj(CNSTR.hasTask), ("Next", CNSTR["last"])))]
-    if CNSTR.PrioritizedConditional in types:
-        q, z, mark = obj(CNSTR.hasDecisionTask), obj(CNSTR.hasConditionalTask), obj(CNSTR.hasConditionMarker)
-        return [("Globally", ("Implies", mark, ("Next", z))),  # marker -> conditional task right after
-                ("Globally", ("Implies", ("Next", mark), q))]  # marker only right after the decision task
+    if CNSTR.Conditional in _with_superclasses(types, g):
+        return _conditional_specs(c, types, g, obj)
     if CNSTR.Alternative in types:
-        replacement = obj(CNSTR.hasReplacement)
-        return [("Implies", ("Eventually", replaced), ("Negation", ("Eventually", replacement)))
-                for replaced in sorted(g.objects(c, CNSTR.hasReplaced), key=_natural_key)]
+        alts = sorted(g.objects(c, CNSTR.hasAlternative), key=_natural_key)
+        return [("Implies", ("Eventually", alt1), ("Negation", ("Eventually", alt2))) 
+                for i1, alt1 in enumerate(alts) for alt2 in alts[i1+1:]]
     if CNSTR.PartOf in types:
         return []
     raise ValueError(f"{c} is not an instance of a known Constraint subclass")
+
+
+def _with_superclasses(types, g):
+    """`types` plus all their superclasses (so a PrioritizedConditional is also a Conditional)."""
+    return {s for t in types for s in g.transitive_objects(t, RDFS.subClassOf)} | set(types)
+
+
+def _is_prioritized(types):
+    return CNSTR.PrioritizedConditional in types
+
+
+def _conditional_specs(c, types, g, obj):
+    """The formulas of a Conditional or PrioritizedConditional `c` (`obj` fetches a required property): after the
+    decision task, in case the condition is met, a condition marker is inserted; the conditional task must then
+    follow. For a PrioritizedConditional, it must follow immediately (an absolute priority); for a plain
+    Conditional, it must occur sometime after the marker. The marker may only occur right after the decision task;
+    a constraint without a decision task (hasDecisionTask), of either kind, has no such restriction."""
+    z, mark = obj(CNSTR.hasConditionalTask), obj(CNSTR.hasConditionMarker)
+    prioritized = _is_prioritized(types)
+    q = g.value(c, CNSTR.hasDecisionTask)
+    follows = ("Next", z) if prioritized else ("Eventually", z)
+    specs = [("Globally", ("Implies", mark, follows))]  # marker -> conditional task (right) after
+    if q is not None:
+        specs.append(("Globally", ("Implies", ("Next", mark), q)))  # marker only right after the decision task
+    return specs
+
+
+def _dependency_properties(c, types, g):
+    """For a Dependency or DecisionalDependency `c` with rdf:types `types`: returns (the property holding its
+    primary task, which a DecisionalDependency calls the decision task; whether that task is optional, as per
+    isDecisionOptional; whether the dependent task is mandatory, as per isDependentOptional). Without
+    isDecisionOptional, only a DecisionalDependency's task is not optional; without isDependentOptional, the
+    dependent task is not mandatory."""
+    decisional = CNSTR.DecisionalDependency in types
+    value = g.value(c, CNSTR.isDecisionOptional)
+    optional = not decisional if value is None else bool(value)
+    value = g.value(c, CNSTR.isDependentOptional)
+    mandatory = value is not None and not bool(value)
+    return CNSTR.hasDecisionTask if decisional else CNSTR.hasPrimaryTask, optional, mandatory
 
 
 def _remove_formula(g, formula):
@@ -209,7 +251,7 @@ def convert_constraint(constraint, graph, target: Target = Target.SYNTAX, out_sy
     g = graph
     constraint = URIRef(constraint)
     target = Target(target)
-    name = _label(constraint, g)
+    name = _label(constraint, g, quote=False)
 
     formulas = sorted(g.objects(constraint, CNSTR.hasLtlFormula), key=_natural_key)
 
@@ -254,6 +296,29 @@ def convert_constraints(model_name, graph, target: Target = Target.SYNTAX, out_s
     target = Target(target)
     out_format = OutputFormat(out_format)
 
+    constraints = _model_constraints(model_name, g)
+    result = [entry for c in constraints for entry in convert_constraint(c, g, target, out_syntax)]
+
+    # drop constraints whose formula/narration repeats an earlier one (the first is kept)
+    text_key = "formula" if target is Target.SYNTAX else "narration"
+    seen = set()
+    result = [c for c in result if not (c[text_key] in seen or seen.add(c[text_key]))]
+
+    if out_format is OutputFormat.STRING:
+        result = "\n\n".join(c[text_key] for c in result)
+
+    if out_path is not None:
+        with open(out_path, "w", encoding="utf-8") as f:
+            if out_format is OutputFormat.STRING:
+                f.write(result)
+            else:
+                json.dump(result, f, indent=4, ensure_ascii=False)
+    return result
+
+
+def _model_constraints(model_name, g):
+    """The constraints (IRIs, in natural order) of the named process model; `model_name` is matched against
+    the model's rdfs:label (e.g. "Stroke 1"), falling back to the local name of its IRI (e.g. "Stroke_1")."""
     models = list(g.query(
         PREFIXES + "SELECT DISTINCT ?m WHERE { ?m a :ProcessModel ; rdfs:label ?name }",
         initBindings={"name": Literal(model_name)},
@@ -273,17 +338,41 @@ def convert_constraints(model_name, graph, target: Target = Target.SYNTAX, out_s
         }""",
         initBindings={"m": model},
     )
-    constraints = sorted((r[0] for r in rows), key=_natural_key)
-    result = [entry for c in constraints for entry in convert_constraint(c, g, target, out_syntax)]
+    return sorted((r[0] for r in rows), key=_natural_key)
 
-    # drop constraints whose formula/narration repeats an earlier one (the first is kept)
-    text_key = "formula" if target is Target.SYNTAX else "narration"
-    seen = set()
-    result = [c for c in result if not (c[text_key] in seen or seen.add(c[text_key]))]
 
-    if out_format is OutputFormat.STRING:
-        result = "\n\n".join(c[text_key] for c in result)
+def constraint_tasks(constraint, graph):
+    """The tasks (labels, unquoted, sorted) mentioned in the narration of the constraint (IRI): the Task
+    instances its properties point to (e.g. hasDecisionTask, hasPart, hasAlternative), and, for the formulas
+    attached to it (hasLtlFormula), the tasks occurring in them. Conditions and other atoms are not tasks, and
+    neither are the "Mark: ..." tasks (the condition markers, hasConditionMarker) that the constraints insert."""
+    g = graph
+    constraint = URIRef(constraint)
+    tasks = set()
+    markers = set(g.objects(None, CNSTR.hasConditionMarker))
 
+    def collect(node):
+        if node in markers:
+            return
+        if CNSTR.Task in set(g.objects(node, RDF.type)):
+            tasks.add(_label(node, g, quote=False))
+        for p in (LTL.hasOperand, LTL.hasLeftOperand, LTL.hasRightOperand):
+            for o in g.objects(node, p):
+                collect(o)
+
+    for o in g.objects(constraint, None):
+        if isinstance(o, URIRef):
+            collect(o)
+    return sorted(tasks)
+
+
+def convert_constraints_tasks(model_name, graph, out_path=None, out_format: OutputFormat = OutputFormat.JSON_LIST):
+    """The distinct task strings mentioned in the (narrated) constraints of the named process model, sorted,
+    without quotes. `out_format` is OutputFormat.JSON_LIST (a JSON array of strings) or OutputFormat.STRING
+    (one task per line). If `out_path` is given, the result is also written to that path."""
+    out_format = OutputFormat(out_format)
+    tasks = sorted({t for c in _model_constraints(model_name, graph) for t in constraint_tasks(c, graph)})
+    result = "\n".join(tasks) if out_format is OutputFormat.STRING else tasks
     if out_path is not None:
         with open(out_path, "w", encoding="utf-8") as f:
             if out_format is OutputFormat.STRING:
@@ -323,9 +412,14 @@ def convert_all_constraints(ontology_path, target: Target = Target.SYNTAX,
 def ltl_formula_to_syntax(formula, graph, out_syntax: Syntax = Syntax.DEFAULT):
     """Convert the LtlFormula (IRI) into its string representation, following the ontology's properties.
 
-    Operators are written using the annotation property of `out_syntax` (e.g. Syntax.LOLA -> `hasLolaSyntax`; Syntax.DEFAULT uses the same symbols, but applies none of LoLA's
+    Operators are written using the annotation property of `out_syntax` (e.g. Syntax.LOLA -> `hasLolaSyntax`,
+    Syntax.NUXMV -> `hasNuxmvSyntax`; Syntax.DEFAULT uses the LoLA symbols, but applies none of LoLA's
     rewrites: no X/XX handling, no `@end`, no mutex or G rewrites); binary operators are always
     parenthesised, e.g. `G (F "A" -> (NOT "B" U "A"))`.
+
+    Tasks are written as quoted labels in every syntax; for LOLA and NUXMV, the end of the process is the
+    placeholder `@end`. These are left to the checker to expand (see the ltl_check modules). nuXmv has no
+    weak until, so `a W b` is written `((a U b) | G a)`.
     """
     g = graph
     formula = URIRef(formula)
@@ -339,9 +433,9 @@ def ltl_formula_to_syntax(formula, graph, out_syntax: Syntax = Syntax.DEFAULT):
             return rewritten
 
     if CNSTR.Task in types:
-        return f'"{_label(formula, g)}"'
+        return _label(formula, g)
     if LTL.LtlAtom in types:
-        if out_syntax is Syntax.LOLA and formula == CNSTR["last"]:
+        if out_syntax in (Syntax.LOLA, Syntax.NUXMV) and formula == CNSTR["last"]:
             return "@end"
         return _label(formula, g)
 
@@ -362,7 +456,10 @@ def ltl_formula_to_syntax(formula, graph, out_syntax: Syntax = Syntax.DEFAULT):
     left, right = g.value(formula, LTL.hasLeftOperand), g.value(formula, LTL.hasRightOperand)
     if left is None or right is None:
         raise ValueError(f"{formula} is missing an operand")
-    return f"({ltl_formula_to_syntax(left, g, out_syntax)} {symbol} {ltl_formula_to_syntax(right, g, out_syntax)})"
+    left_s, right_s = ltl_formula_to_syntax(left, g, out_syntax), ltl_formula_to_syntax(right, g, out_syntax)
+    if out_syntax is Syntax.NUXMV and LTL.WeakUntil in types:
+        return f"(({left_s} U {right_s}) | G {left_s})"
+    return f"({left_s} {symbol} {right_s})"
 
 
 _TEMPORAL_KINDS = {"Globally", "Eventually", "Next", "Until", "WeakUntil", "Release"}
@@ -468,8 +565,8 @@ def _lola_mutex_rewrite(formula, types, g):
 
 def ontology_constraint_to_narration(constraint, graph):
     """Convert the constraint (IRI) into a human-readable narration, based on its ontology class and
-    properties (one dedicated template per class: DecisionalDependency, Conflict, EntryPoint, ExitPoint,
-    PrioritizedConditional, PartOf and Alternative). Returns None if the constraint's class has none of
+    properties (one dedicated template per class: DecisionalDependency, Dependency, Conflict, EntryPoint,
+    ExitPoint, Conditional, PrioritizedConditional, PartOf and Alternative). Returns None if the constraint's class has none of
     these (e.g. an LtlConstraint; see ltl_formula_to_narration for its formulas).
     """
     g = graph
@@ -477,13 +574,14 @@ def ontology_constraint_to_narration(constraint, graph):
     types = set(g.objects(constraint, RDF.type))
 
     def task(prop):
-        return f'"{_label(g.value(constraint, prop), g)}"'
+        return _label(g.value(constraint, prop), g)
 
     # "B" may only occur after "A" takes place / potentially takes place
-    if CNSTR.DecisionalDependency in types:
-        a, b = task(CNSTR.hasDecisionTask), task(CNSTR.hasDependentTask)
-        optional = bool(g.value(constraint, CNSTR.isDecisionOptional))
-        return f'{b} may only occur after {a} {"potentially " if optional else ""}takes place.'
+    if CNSTR.DecisionalDependency in types or CNSTR.Dependency in types:
+        primary, optional, mandatory = _dependency_properties(constraint, types, g)
+        a, b = task(primary), task(CNSTR.hasDependentTask)
+        subject = f"{b} should always occur, and it" if mandatory else b
+        return f'{subject} may only occur after {a} {"potentially " if optional else ""}takes place.'
 
     # "B" may only occur after "A" potentially takes place (a Conflict has no isDecisionOptional: the interfered
     # task is always optional, as in the formulas attached to it)
@@ -500,25 +598,40 @@ def ontology_constraint_to_narration(constraint, graph):
         return f'{task(CNSTR.hasTask)} should be the last task in the process.'
 
     # right after "Q", in case the condition "Y" is met, insert an extra activity "A"; then "Z" must follow "A"
-    if CNSTR.PrioritizedConditional in types:
-        q, y, z, a = task(CNSTR.hasDecisionTask), task(CNSTR.hasCondition), task(CNSTR.hasConditionalTask), \
-            task(CNSTR.hasConditionMarker)
-        return (f'Right after {q}, in case the condition {y} is met, insert an extra activity {a}.\n'
-                f'If {a} occurs, then {z} must take place immediately afterwards. This is an absolute priority.')
+    if CNSTR.Conditional in _with_superclasses(types, g):
+        return _conditional_narration(constraint, types, g)
 
     # "A" is part of "Y" (one line for each part of the aggregate)
     if CNSTR.PartOf in types:
         y = task(CNSTR.hasAggregate)
         parts = sorted(_label(part, g) for part in g.objects(constraint, CNSTR.hasPart))
-        return "\n".join(f'"{part}" is part of {y}.' for part in parts)
+        return "\n".join(f'{part} is part of {y}.' for part in parts)
 
-    # "Y" is an alternative for any of the tasks "A", "B", ..., "K"
+    # "A, B, C" are alternatives.
     if CNSTR.Alternative in types:
-        y = task(CNSTR.hasReplacement)
-        replaced = sorted(f'"{_label(r, g)}"' for r in g.objects(constraint, CNSTR.hasReplaced))
-        return f'{y} is an alternative for any of the tasks {", ".join(replaced)}.'
+        alts = sorted(_label(r, g) for r in g.objects(constraint, CNSTR.hasAlternative))
+        return f'{", ".join(alts)} are alternatives; only one of them should be possible at a time.'
 
     return None
+
+
+def _conditional_narration(constraint, types, g):
+    """Narration of a Conditional or PrioritizedConditional (see _conditional_specs): "Right after Q" is left out
+    for a Conditional without a decision task; the conditional task follows immediately (absolute priority) for a
+    PrioritizedConditional, and sometime afterwards for a plain Conditional."""
+    def task(prop):
+        return _label(g.value(constraint, prop), g)
+
+    y, z, a = task(CNSTR.hasCondition), task(CNSTR.hasConditionalTask), task(CNSTR.hasConditionMarker)
+    if g.value(constraint, CNSTR.hasDecisionTask) is not None:
+        opening = f'Right after {task(CNSTR.hasDecisionTask)}, in case the condition {y} is met'
+    else:
+        opening = f'In case the condition {y} is met'
+    if _is_prioritized(types):
+        follow = f'then {z} must take place immediately afterwards. This is an absolute priority.'
+    else:
+        follow = f'then {z} must take place afterwards.'
+    return f'{opening}, insert an extra activity {a}.\nIf {a} occurs, {follow}'
 
 
 def ltl_formula_to_narration(formula, graph):
@@ -613,9 +726,10 @@ def _count_tasks(formula, g):
                for o in g.objects(formula, p))
 
 
-def _label(iri, g):
+def _label(iri, g, quote=True):
     label = g.value(iri, RDFS.label)
-    return str(label) if label is not None else unquote(str(iri).rsplit("#", 1)[-1]).replace("_", " ")
+    label = str(label if label is not None else unquote(str(iri).rsplit("#", 1)[-1]).replace("_", " "))
+    return f'"{label}"' if quote else label
 
 
 def _enum_type(enum):
@@ -627,6 +741,30 @@ def _enum_type(enum):
             raise argparse.ArgumentTypeError(
                 f"invalid choice: {text!r} (choose from {', '.join(m.name.lower() for m in enum)})") from None
     return parse
+
+
+def _main_tasks(args, graph):
+    """The --tasks action of main: output the task strings of one or all process models."""
+    if args.model is not None:
+        names = [args.model]
+    else:
+        names = sorted(str(graph.value(m, RDFS.label) or str(m).rsplit("#", 1)[-1])
+                       for m in graph.subjects(RDF.type, CNSTR.ProcessModel))
+    extension = "txt" if args.out_format is OutputFormat.STRING else "json"
+    if args.out_path is not None and args.model is None:
+        Path(args.out_path).mkdir(parents=True, exist_ok=True)
+    results = {}
+    for name in names:
+        path = None
+        if args.out_path is not None:
+            path = args.out_path if args.model is not None else Path(args.out_path) / f"{name}.tasks.{extension}"
+        results[name] = convert_constraints_tasks(name, graph, path, args.out_format)
+    if args.out_path is not None:
+        print(f"Saved to {args.out_path}")
+    elif args.out_format is OutputFormat.STRING:
+        print("\n\n".join(r if args.model is not None else f"== {n}\n\n{r}" for n, r in results.items()))
+    else:
+        print(json.dumps(results[args.model] if args.model is not None else results, indent=4, ensure_ascii=False))
 
 
 # convert_cnstr.py ontology_file [-m MODEL] [-t {syntax,narration}] [-s {default,lola}] [-f {json_list,string}] [-o OUT_PATH]
@@ -648,9 +786,31 @@ def main(argv=None):
     parser.add_argument("-o", "--out-path",
                         help="save the result to this path; with all process models, a directory receiving one file "
                              "per model (the result is then not printed)")
+    parser.add_argument("--tasks", action="store_true",
+                        help="instead of the constraints, output the list of distinct task strings mentioned in "
+                             "them (JSON array, or one per line with -f string); with all process models and "
+                             "--out-path, files are named <model>.tasks.json|txt")
+    parser.add_argument("--create-ltl", action="store_true",
+                        help="instead of converting, create the LTL formulas of the constraints from their properties "
+                             "(create_ltl_constraints); warns where they differ from the attached formulas")
+    parser.add_argument("--overwrite", action="store_true",
+                        help="with --create-ltl, write the new graph back to the ontology file (re-serializes it)")
+    parser.add_argument("--no-check", action="store_true",
+                        help="with --create-ltl, skip the comparison with the previously attached formulas")
     args = parser.parse_args(argv)
 
+    if args.create_ltl:
+        g = create_ltl_constraints(args.ontology, check=not args.no_check, overwrite=args.overwrite)
+        print(f"Created LTL formulas ({len(g)} triples)"
+              + (f"; ontology overwritten: {args.ontology}" if args.overwrite else "; ontology left untouched"))
+        return
+    if args.overwrite or args.no_check:
+        parser.error("--overwrite and --no-check require --create-ltl")
+
     graph = load_ontology(args.ontology)
+    if args.tasks:
+        _main_tasks(args, graph)
+        return
     options = dict(target=args.target, out_syntax=args.out_syntax, out_path=args.out_path,
                    out_format=args.out_format)
 

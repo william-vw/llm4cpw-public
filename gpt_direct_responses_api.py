@@ -32,6 +32,8 @@ Retry modes (--retry-mode):
 
 DB framework label: GPT-Direct-none | GPT-Direct-repair | GPT-Direct-full
 
+Stdout (after every API call):
+  LLM_USAGE: <json with the model snapshot and token counts>
 Stdout (last two lines on success):
   GPT_DIRECT_RETRIES: <summary>
   <absolute/path/to/process.bpmn>
@@ -40,6 +42,7 @@ Exits 0 on success, 1 on failure.
 """
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -47,7 +50,7 @@ import time
 import xml.etree.ElementTree as ET
 import openai
 from libs.template import instantiate_values
-from libs.llm_util import resolve_gpt_model
+from libs.llm_util import resolve_gpt_model, usage_record
 
 MAX_FRESH  = 3
 MAX_REPAIR = 3
@@ -105,6 +108,10 @@ def _call_api(model_id: str, reasoning_effort: str | None,
         kwargs["reasoning"] = {"effort": reasoning_effort}
 
     response = openai.responses.create(**kwargs)
+
+    # Machine-readable line, parsed by pipeline.py (printed before any error check,
+    # so that tokens of failed calls are recorded too)
+    print(f"LLM_USAGE: {json.dumps(usage_record(response))}", flush=True)
 
     # Log the model the API reports, for reproducibility
     print(

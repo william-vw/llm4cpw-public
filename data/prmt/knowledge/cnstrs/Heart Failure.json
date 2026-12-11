@@ -2,16 +2,21 @@
     {
         "name": "hf1",
         "type": "raw",
-        "formula": "(NOT \"Risk assessment / stratification\" U \"Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination\")"
+        "formula": "(F \"Risk assessment / stratification\" AND (NOT \"Risk assessment / stratification\" U \"Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination\"))"
     },
     {
         "name": "hf2",
         "type": "raw",
-        "formula": "G (F \"Echocardiogram\" -> (NOT \"Risk assessment / stratification\" U \"Echocardiogram\"))"
+        "formula": "(F \"Risk assessment / stratification\" AND G (F \"Echocardiogram\" -> (NOT \"Risk assessment / stratification\" U \"Echocardiogram\")))"
     },
     {
         "name": "hf3",
         "type": "raw",
-        "formula": "(NOT \"Risk assessment / stratification\" U \"Monitor heart rate, blood pressure, oxygen saturation until stabilized\")"
+        "formula": "(F \"Risk assessment / stratification\" AND (NOT \"Risk assessment / stratification\" U \"Monitor heart rate, blood pressure, oxygen saturation until stabilized\"))"
+    },
+    {
+        "name": "hf4",
+        "type": "raw",
+        "formula": "(NOT \"Treat in ED\" U \"Risk assessment / stratification\")"
     }
 ]

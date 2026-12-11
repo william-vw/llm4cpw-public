@@ -1,5 +1,7 @@
-"Risk assessment / stratification" may only occur after "Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination"  takes place.
+"Risk assessment / stratification" should always occur, and it may only occur after "Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination" takes place.
 
-"Risk assessment / stratification" may only occur after "Echocardiogram" potentially takes place.
+"Risk assessment / stratification" should always occur, and it may only occur after "Echocardiogram" potentially takes place.
 
-"Risk assessment / stratification" may only occur after "Monitor heart rate, blood pressure, oxygen saturation until stabilized"  takes place.
+"Risk assessment / stratification" should always occur, and it may only occur after "Monitor heart rate, blood pressure, oxygen saturation until stabilized" takes place.
+
+"Treat in ED" may only occur after "Risk assessment / stratification" takes place.

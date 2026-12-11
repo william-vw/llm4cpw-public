@@ -49,6 +49,24 @@ INPUT_TMPL_CONFIG = {
 }
 
 
+# placeholder for the task labels (data/prmt/knowledge/tasks/<cpw>.tasks.txt) in the
+# instruction templates (see section_pattern)
+TASKS_PLACEHOLDER = "{task labels}"
+
+# placeholder for the extra instructions of the CPW (data/prmt/knowledge/instructs/<cpw>.instruct.txt); left out
+# (with its heading) if the CPW has no such file
+INSTRUCTIONS_PLACEHOLDER = "{instructions}"
+
+
+def section_pattern(placeholder):
+    """Regex matching `placeholder` in a template, with its "- ..." heading line and the blank lines before it."""
+    return re.compile(r"\n*(?:^-[^\n]*\n)?" + re.escape(placeholder), re.MULTILINE)
+
+
+def has_content(path):
+    return os.path.isfile(path) and os.path.getsize(path) > 0
+
+
 def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS, flag=None):
     system = sys_config['system']; model = sys_config['model']
     id = f"{cpw}-{system}_{model.replace("-", "_")}".lower()
@@ -56,6 +74,31 @@ def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS,
         id += "-mg"
     if prompt_config['incl_knowl']:
         id += "-ks"
+    if prompt_config['incl_vocab']:
+        id += "-vo"
+    if flag:
+        # keep the folder name filesystem-safe; the db stores the flag unchanged
+        id += "-" + re.sub(r"[^\w.-]+", "_", flag)
+
+    # choose the instruction template
+    tmpl_suffix = ""
+    if prompt_config['incl_model_guide']:
+        tmpl_suffix += "-mg"
+    if prompt_config['incl_knowl']:
+        tmpl_suffix += "-ks"
+
+    instruct_tmpl = os.path.join('data', 'prmt', f"instruct_tmpl{tmpl_suffix}.txt")
+    with open(instruct_tmpl, "r", encoding="utf-8") as f:
+        tmpl_text = f.read()
+
+    tasks_path = os.path.join('data', 'prmt', "knowledge", "tasks", f"{cpw}.tasks.txt")
+    if prompt_config['incl_vocab']:
+        if TASKS_PLACEHOLDER not in tmpl_text:
+            print(f"Cannot include tasks: {instruct_tmpl} has no {TASKS_PLACEHOLDER} placeholder.")
+            return 1
+        if not has_content(tasks_path):
+            print(f"Cannot include tasks: {tasks_path} is missing or empty.")
+            return 1
 
     # root                             = "out"
     root                             = os.path.join("out")
@@ -82,14 +125,28 @@ def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS,
     cur_man["model"]                = model
     cur_man["runs"]                 = runs
 
-    # instantiate prompts
-    tmpl_suffix = ""
-    if prompt_config['incl_model_guide']:
-        tmpl_suffix += "-mg"
-    if prompt_config['incl_knowl']:
-        tmpl_suffix += "-ks"
-    
-    instruct_tmpl = os.path.join('data', 'prmt', f"instruct_tmpl{tmpl_suffix}.txt")
+    # instantiate prompts; optional sections without content (tasks if not requested, instructions if the CPW has
+    # none) are left out of the template
+    instruct_config = dict(INSTRUCT_TMPL_CONFIG)
+    instructions_path = os.path.join('data', 'prmt', "knowledge", "instructs", f"{cpw}.instruct.txt")
+    omitted = []
+    if prompt_config['incl_vocab']:
+        instruct_config[TASKS_PLACEHOLDER] = tasks_path
+    else:
+        omitted.append(TASKS_PLACEHOLDER)
+    if has_content(instructions_path):
+        instruct_config[INSTRUCTIONS_PLACEHOLDER] = instructions_path
+    else:
+        omitted.append(INSTRUCTIONS_PLACEHOLDER)
+    omitted = [ph for ph in omitted if ph in tmpl_text]
+    if omitted:
+        # use a copy of the template without those sections
+        for placeholder in omitted:
+            tmpl_text = section_pattern(placeholder).sub("", tmpl_text)
+        instruct_tmpl = os.path.join(exp_dir, os.path.basename(instruct_tmpl))
+        with open(instruct_tmpl, "w", encoding="utf-8") as f:
+            f.write(tmpl_text)
+
     input_tmpl = os.path.join('data', 'prmt', "input_tmpl.txt")
 
     # resolve per-CPW paths; pipeline.py instantiates these into each run folder
@@ -97,7 +154,7 @@ def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS,
         return {term: (path(cpw) if callable(path) else path) for term, path in config.items()}
 
     task_templates = [
-        { "tmpl": instruct_tmpl, "subst": _resolve(INSTRUCT_TMPL_CONFIG), "out": "instruct.txt" },
+        { "tmpl": instruct_tmpl, "subst": _resolve(instruct_config), "out": "instruct.txt" },
         { "tmpl": input_tmpl,    "subst": _resolve(INPUT_TMPL_CONFIG),    "out": "input.txt" },
     ]
 
@@ -138,6 +195,8 @@ def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS,
         cmd.append("--incl-model-guide")
     if prompt_config['incl_knowl']:
         cmd.append("--incl-knowl")
+    if prompt_config['incl_vocab']:
+        cmd.append("--incl-vocab")
     if ONLY_SUCCESSFUL:
         cmd.append("--only-successful")
     if flag is not None:
@@ -178,6 +237,7 @@ def parse_args():
     p.add_argument("-c", "--cpw", help="CPW identifier (matches data/cpw/<cpw>.txt), or a comma-separated list of them")
     p.add_argument("-mg", "--incl_model_guide", type=bool, nargs='?', const=True, default=False, help="Include modelling guidelines")
     p.add_argument("-ks", "--incl_knowl", type=bool, nargs='?', const=True, default=False, help="Include knowledge statements")
+    p.add_argument("-vo", "--incl_vocab", type=bool, nargs='?', const=True, default=False, help="Include the vocabulary of task labels (data/prmt/knowledge/tasks/<cpw>.tasks.txt)")
     p.add_argument("-t", "--test", help="Path to a BPMN file to check directly (structural similarity + conformance only)", required=False, default=None)
     p.add_argument("-s", "--system", help=f"System identifier, i.e., one of {','.join(MANIFESTS.keys())}")
     p.add_argument("-m", "--model", help=f"Foundational model suffixed by effort (e.g., gpt-5.4-medium)")
@@ -190,7 +250,7 @@ def parse_args():
 if __name__ == "__main__":
     args = parse_args()
     sys_config = { 'system': args.system, 'model': args.model }
-    prompt_config = { 'incl_model_guide': args.incl_model_guide, 'incl_knowl': args.incl_knowl }
+    prompt_config = { 'incl_model_guide': args.incl_model_guide, 'incl_knowl': args.incl_knowl, 'incl_vocab': args.incl_vocab }
 
     cpws = [cpw.strip() for cpw in args.cpw.split(",") if cpw.strip()]
     exit_code = 0

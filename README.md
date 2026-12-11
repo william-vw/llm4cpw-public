@@ -71,6 +71,7 @@ python batch_runner.py -c CAP -s GPTDirect -m gpt-5.6-low
 | `-m`, `--model` | Model name suffixed by reasoning effort, e.g. `gpt-5.6-low`, `gpt-5.4-medium`. |
 | `-mg`, `--incl_model_guide` | Include the modelling guidelines (`data/prmt/rules/`) in the prompt. |
 | `-ks`, `--incl_knowl` | Include the knowledge statements (`data/prmt/knowledge/<cpw>.txt`) in the prompt. Only takes effect together with `-mg`. |
+| `-vo`, `--incl_vocab` | Include the vocabulary of task labels (`data/prmt/knowledge/tasks/<cpw>.tasks.txt`) in the prompt. The prompt template needs a `{task labels}` placeholder; without this flag, that section is left out. |
 | `-r`, `--runs` | Number of successful runs per CPW (default 1). |
 | `-v`, `--verbose` | Print detailed step output from the pipeline. |
 
@@ -120,7 +121,7 @@ Everything is written below `out/`:
 ```
 out/
 ├── results_db.sqlite                      # all results, shared by every run
-└── <cpw>-<system>_<model>[-mg][-ks]/      # one folder per experiment configuration
+└── <cpw>-<system>_<model>[-mg][-ks][-vo]/      # one folder per experiment configuration
     ├── batch_manifest.json                # the job description that was passed to pipeline.py
     └── Run-<experiment>-attempt<N>-<YYYYMMDD_HHMMSS>/   # one folder per run
 ```
@@ -148,7 +149,10 @@ One SQLite file collects results for all experiments :
   `status` (`ok` or the failing step), error message, timings per step, file paths,
   `node_sim`, `struct_sim`, `ged`, `ltl_score`, `ltl_conf` (for temporal constraints), 
   `cnstr_score`, `cnstr_conf` (for non-temporal constraints),
-  and whether guidelines/knowledge were in the prompt (`incl_model_guide`, `incl_knowl`).
+  and whether guidelines/knowledge/vocabulary were in the prompt (`incl_model_guide`, `incl_knowl`, `incl_vocab`).
+  For generation (`gen_*`) and activity mapping (`map_*`), it also records the model snapshot
+  reported by the API (`*_model_snapshot`) and the tokens used, summed over all calls of the step
+  (`*_input_tokens`, `*_output_tokens`, and `*_reasoning_tokens`, which are part of the output tokens).
 - **`batches`** – one row per pipeline invocation: start/finish time, status, target
   number of runs, total attempts and successes.
 

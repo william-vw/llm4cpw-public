@@ -1,15 +1,18 @@
-"Consultation with physician" may only occur after "Perform x-ray"  takes place.
+"Consultation with physician" should always occur, and it may only occur after "Perform x-ray" takes place.
 
-"Consultation with internist" may only occur after "Consultation with physician"  takes place.
+"Consultation with internist" may only occur after "Consultation with physician" takes place.
 
-"Consultation with orthopaedic surgeon" may only occur after "Consultation with physician"  takes place.
+"Consultation with orthopaedic surgeon" should always occur, and it may only occur after "Consultation with physician" takes place.
 
-"Consultation with anesthesiologist" may only occur after "Consultation with physician"  takes place.
+"Consultation with anesthesiologist" may only occur after "Consultation with physician" takes place.
 
-"Perform medication reconciliation within the ED" may only occur after "Consultation with physician"  takes place.
+"Perform medication reconciliation within the ED" should always occur, and it may only occur after "Consultation with physician" takes place.
 
-"Manage patient hydration, pain, risk of delirium and risk of pressure sores within the ED" may only occur after "Consultation with physician"  takes place.
+"Manage patient hydration, pain, risk of delirium and risk of pressure sores within the ED" should always occur, and it may only occur after "Consultation with physician" takes place.
 
-"Assess and document relevant information [...]" may only occur after "Consultation with physician"  takes place.
+"Assess and document relevant information to inform treatment and discharge decisions" should always occur, and it may only occur after "Consultation with physician" takes place.
 
-"Consultation with anesthesiologist" may only occur after "Consultation with orthopaedic surgeon"  takes place.
+"Consultation with anesthesiologist" may only occur after "Consultation with orthopaedic surgeon" takes place.
+
+In case the condition "Presenting to non-surgical hospital" is met, insert an extra activity "Mark: presenting to non-surgical hospital".
+If "Mark: presenting to non-surgical hospital" occurs, then "Medically stabilize patient while waiting for transfer" must take place afterwards.

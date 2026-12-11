@@ -5,9 +5,14 @@
       <text></text>
     </name>
     <page id="n0">
-      <place id="ent_Gateway_038ui93">
+      <place id="ent_Activity_02tds1z">
         <name>
-          <text>ent_Gateway_038ui93</text>
+          <text>ent_Activity_02tds1z</text>
+        </name>
+      </place>
+      <place id="ent_Activity_1x80at6">
+        <name>
+          <text>ent_Activity_1x80at6</text>
         </name>
       </place>
       <place id="exi_Gateway_0dmr7rz">
@@ -15,14 +20,64 @@
           <text>exi_Gateway_0dmr7rz</text>
         </name>
       </place>
-      <place id="ent_Gateway_1fxeuks">
+      <place id="exi_XG_NonSurgicalHosp">
         <name>
-          <text>ent_Gateway_1fxeuks</text>
+          <text>exi_XG_NonSurgicalHosp</text>
         </name>
       </place>
-      <place id="ent_T_EDManagement">
+      <place id="exi_Gateway_1lou11k">
         <name>
-          <text>ent_T_EDManagement</text>
+          <text>exi_Gateway_1lou11k</text>
+        </name>
+      </place>
+      <place id="ent_Activity_0l5cufl">
+        <name>
+          <text>ent_Activity_0l5cufl</text>
+        </name>
+      </place>
+      <place id="Flow_04z6ue8">
+        <name>
+          <text>Flow_04z6ue8</text>
+        </name>
+      </place>
+      <place id="sink">
+        <name>
+          <text>sink</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_038ui93">
+        <name>
+          <text>ent_Gateway_038ui93</text>
+        </name>
+      </place>
+      <place id="ent_T_OrthoConsult">
+        <name>
+          <text>ent_T_OrthoConsult</text>
+        </name>
+      </place>
+      <place id="Flow_07573mg">
+        <name>
+          <text>Flow_07573mg</text>
+        </name>
+      </place>
+      <place id="ent_Activity_01k8j17">
+        <name>
+          <text>ent_Activity_01k8j17</text>
+        </name>
+      </place>
+      <place id="Flow_1injki6">
+        <name>
+          <text>Flow_1injki6</text>
+        </name>
+      </place>
+      <place id="ent_T_SeenByPhysician">
+        <name>
+          <text>ent_T_SeenByPhysician</text>
+        </name>
+      </place>
+      <place id="Flow_15lhpmm">
+        <name>
+          <text>Flow_15lhpmm</text>
         </name>
       </place>
       <place id="source">
@@ -33,24 +88,14 @@
           <text>1</text>
         </initialMarking>
       </place>
-      <place id="Flow_04z6ue8">
+      <place id="ent_Activity_0h5p8ox">
         <name>
-          <text>Flow_04z6ue8</text>
+          <text>ent_Activity_0h5p8ox</text>
         </name>
       </place>
-      <place id="ent_Gateway_02qyxwz">
+      <place id="ent_T_NS_Stabilize">
         <name>
-          <text>ent_Gateway_02qyxwz</text>
-        </name>
-      </place>
-      <place id="sink">
-        <name>
-          <text>sink</text>
-        </name>
-      </place>
-      <place id="exi_Gateway_1lou11k">
-        <name>
-          <text>exi_Gateway_1lou11k</text>
+          <text>ent_T_NS_Stabilize</text>
         </name>
       </place>
       <place id="Flow_1wjr098">
@@ -58,29 +103,24 @@
           <text>Flow_1wjr098</text>
         </name>
       </place>
-      <place id="exi_XG_NonSurgicalHosp">
-        <name>
-          <text>exi_XG_NonSurgicalHosp</text>
-        </name>
-      </place>
-      <place id="ent_Activity_0l5cufl">
-        <name>
-          <text>ent_Activity_0l5cufl</text>
-        </name>
-      </place>
-      <place id="ent_T_SeenByPhysician">
-        <name>
-          <text>ent_T_SeenByPhysician</text>
-        </name>
-      </place>
-      <place id="ent_Activity_02tds1z">
-        <name>
-          <text>ent_Activity_02tds1z</text>
-        </name>
-      </place>
       <place id="ent_T_MedicationReconciliation">
         <name>
           <text>ent_T_MedicationReconciliation</text>
+        </name>
+      </place>
+      <place id="ent_T_EDManagement">
+        <name>
+          <text>ent_T_EDManagement</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_02qyxwz">
+        <name>
+          <text>ent_Gateway_02qyxwz</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_1fxeuks">
+        <name>
+          <text>ent_Gateway_1fxeuks</text>
         </name>
       </place>
       <place id="ent_Activity_1qjng5y">
@@ -88,93 +128,25 @@
           <text>ent_Activity_1qjng5y</text>
         </name>
       </place>
-      <place id="Flow_1injki6">
-        <name>
-          <text>Flow_1injki6</text>
-        </name>
-      </place>
-      <place id="ent_T_OrthoConsult">
-        <name>
-          <text>ent_T_OrthoConsult</text>
-        </name>
-      </place>
-      <place id="ent_Activity_01k8j17">
-        <name>
-          <text>ent_Activity_01k8j17</text>
-        </name>
-      </place>
-      <transition id="T_NS_Stabilize">
-        <name>
-          <text>Medically stabilize patient while waiting for transfer</text>
-        </name>
-      </transition>
-      <transition id="sfl_Flow_0pxs8kc">
-        <name>
-          <text>sfl_Flow_0pxs8kc</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c8432eab-ae48-43df-9c56-a289a1f5a05a"/>
-      </transition>
-      <transition id="sfl_Flow_004plwc">
-        <name>
-          <text>sfl_Flow_004plwc</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="8ef3c14b-603e-417f-8c52-3d30cf406e9f"/>
-      </transition>
-      <transition id="Activity_1a31rg3">
-        <name>
-          <text>Consultation with anesthesiologist</text>
-        </name>
-      </transition>
       <transition id="T_EDManagement">
         <name>
           <text>Manage patient hydration, pain, risk of delirium and risk of pressure sores within the ED</text>
+        </name>
+      </transition>
+      <transition id="T_NS_Stabilize">
+        <name>
+          <text>Medically stabilize patient while waiting for transfer</text>
         </name>
       </transition>
       <transition id="sfl_Flow_0tyszmm">
         <name>
           <text>sfl_Flow_0tyszmm</text>
         </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="783d6a8a-95b9-46ac-9fd4-3122e9681716"/>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3608b75d-eb00-488a-b6bf-cb38e0c8a632"/>
       </transition>
-      <transition id="Activity_14aruea">
+      <transition id="T_OrthoConsult">
         <name>
-          <text>Consultation with internist</text>
-        </name>
-      </transition>
-      <transition id="Activity_1t89ztw">
-        <name>
-          <text>Admit patient</text>
-        </name>
-      </transition>
-      <transition id="Activity_0l5cufl">
-        <name>
-          <text>Transfer patient expeditiously to a surgical hospital for operation based on formal protocol</text>
-        </name>
-      </transition>
-      <transition id="T_MedicationReconciliation">
-        <name>
-          <text>Perform medication reconciliation within the ED</text>
-        </name>
-      </transition>
-      <transition id="Activity_01k8j17">
-        <name>
-          <text>Assess and document relevant information [...]</text>
-        </name>
-      </transition>
-      <transition id="Activity_1i7wmma">
-        <name>
-          <text>Perform x-ray</text>
-        </name>
-      </transition>
-      <transition id="Gateway_02qyxwz">
-        <name>
-          <text>Gateway_02qyxwz</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="059359df-68ff-42a1-83b0-e31bf288e879"/>
-      </transition>
-      <transition id="Activity_02tds1z">
-        <name>
-          <text>Provide surgery within 48 hours of the patient's initial presentation</text>
+          <text>Consultation with orthopaedic surgeon</text>
         </name>
       </transition>
       <transition id="T_SeenByPhysician">
@@ -182,58 +154,142 @@
           <text>Consultation with physician</text>
         </name>
       </transition>
+      <transition id="_4F72C3B9-1BA7-497D-B5B3-3ECC25196575">
+        <name>
+          <text>Mark: presenting to non-surgical hospital</text>
+        </name>
+      </transition>
+      <transition id="T_MedicationReconciliation">
+        <name>
+          <text>Perform medication reconciliation within the ED</text>
+        </name>
+      </transition>
+      <transition id="Activity_1x80at6">
+        <name>
+          <text>Make anesthesiologist aware of the patient</text>
+        </name>
+      </transition>
+      <transition id="sfl_Flow_004plwc">
+        <name>
+          <text>sfl_Flow_004plwc</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="43628e49-de82-40d5-bc06-a2c80d1a37d6"/>
+      </transition>
+      <transition id="Activity_01k8j17">
+        <name>
+          <text>Assess and document relevant information to inform treatment and discharge decisions</text>
+        </name>
+      </transition>
+      <transition id="Activity_1t89ztw">
+        <name>
+          <text>Admit patient</text>
+        </name>
+      </transition>
+      <transition id="edeedebf-d080-417d-a87a-e6e9f4117d8b">
+        <name>
+          <text>edeedebf-d080-417d-a87a-e6e9f4117d8b</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="00ecefd4-695e-43e5-8f61-763628f2e0d9"/>
+      </transition>
+      <transition id="Gateway_02qyxwz">
+        <name>
+          <text>Gateway_02qyxwz</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fc0ee9f3-f3f8-4966-bb9f-ece306d6fa68"/>
+      </transition>
+      <transition id="Activity_1a31rg3">
+        <name>
+          <text>Consultation with anesthesiologist</text>
+        </name>
+      </transition>
+      <transition id="Activity_02tds1z">
+        <name>
+          <text>Provide surgery within 48 hours of the patient's initial presentation</text>
+        </name>
+      </transition>
+      <transition id="Activity_1i7wmma">
+        <name>
+          <text>Perform x-ray</text>
+        </name>
+      </transition>
+      <transition id="Activity_14aruea">
+        <name>
+          <text>Consultation with internist</text>
+        </name>
+      </transition>
+      <transition id="Activity_0h5p8ox">
+        <name>
+          <text>Make internist aware of the patient</text>
+        </name>
+      </transition>
       <transition id="Activity_1qjng5y">
         <name>
           <text>Repatriate the patient to the local hospital following surgery</text>
         </name>
       </transition>
-      <transition id="T_OrthoConsult">
+      <transition id="Activity_0l5cufl">
         <name>
-          <text>Consultation with orthopaedic surgeon</text>
+          <text>Transfer patient expeditiously to a surgical hospital for operation based on formal protocol</text>
         </name>
       </transition>
-      <arc id="6117060608" source="exi_Gateway_0dmr7rz" target="sfl_Flow_0tyszmm"/>
-      <arc id="6116908560" source="exi_Gateway_1lou11k" target="Activity_14aruea"/>
-      <arc id="6116346912" source="ent_Activity_1qjng5y" target="Activity_1qjng5y"/>
-      <arc id="6116903968" source="sfl_Flow_0tyszmm" target="ent_Gateway_1fxeuks"/>
-      <arc id="6117055008" source="exi_Gateway_1lou11k" target="sfl_Flow_004plwc"/>
-      <arc id="6116907552" source="Activity_1a31rg3" target="ent_Gateway_1fxeuks"/>
-      <arc id="6116906544" source="T_SeenByPhysician" target="ent_T_OrthoConsult"/>
-      <arc id="6116352064" source="ent_T_OrthoConsult" target="T_OrthoConsult"/>
-      <arc id="6116904528" source="Activity_01k8j17" target="Flow_04z6ue8"/>
-      <arc id="6116907104" source="T_NS_Stabilize" target="ent_Activity_0l5cufl"/>
-      <arc id="6116906096" source="T_SeenByPhysician" target="exi_Gateway_1lou11k"/>
-      <arc id="6116902512" source="sfl_Flow_004plwc" target="ent_Gateway_038ui93"/>
-      <arc id="6116576384" source="ent_Activity_0l5cufl" target="Activity_0l5cufl"/>
-      <arc id="6116908672" source="ent_Gateway_1fxeuks" target="Activity_1t89ztw"/>
-      <arc id="6108158608" source="ent_Activity_01k8j17" target="Activity_01k8j17"/>
-      <arc id="6116907664" source="Activity_02tds1z" target="ent_Activity_1qjng5y"/>
-      <arc id="6116906656" source="Activity_14aruea" target="ent_Gateway_038ui93"/>
-      <arc id="6116905648" source="T_OrthoConsult" target="exi_Gateway_0dmr7rz"/>
-      <arc id="6116908224" source="Flow_04z6ue8" target="Activity_1t89ztw"/>
-      <arc id="6117001936" source="ent_T_MedicationReconciliation" target="T_MedicationReconciliation"/>
-      <arc id="6116907216" source="Activity_1qjng5y" target="ent_Gateway_02qyxwz"/>
-      <arc id="6116908784" source="exi_Gateway_0dmr7rz" target="Activity_1a31rg3"/>
-      <arc id="6116906768" source="Activity_1t89ztw" target="exi_XG_NonSurgicalHosp"/>
-      <arc id="6115030304" source="ent_T_SeenByPhysician" target="T_SeenByPhysician"/>
-      <arc id="6116908336" source="Flow_1wjr098" target="Activity_1t89ztw"/>
-      <arc id="6116907328" source="Activity_0l5cufl" target="ent_Activity_02tds1z"/>
-      <arc id="6116906320" source="T_SeenByPhysician" target="ent_T_MedicationReconciliation"/>
-      <arc id="6116902736" source="T_MedicationReconciliation" target="Flow_1injki6"/>
-      <arc id="6116908896" source="source" target="Activity_1i7wmma"/>
-      <arc id="6116907888" source="Flow_1injki6" target="Activity_1t89ztw"/>
-      <arc id="6116905872" source="Gateway_02qyxwz" target="sink"/>
-      <arc id="6116904864" source="Activity_1i7wmma" target="ent_T_SeenByPhysician"/>
-      <arc id="6116901280" source="T_EDManagement" target="Flow_1wjr098"/>
-      <arc id="6116908448" source="exi_XG_NonSurgicalHosp" target="T_NS_Stabilize"/>
-      <arc id="6116353968" source="ent_Gateway_02qyxwz" target="Gateway_02qyxwz"/>
-      <arc id="6116357552" source="exi_XG_NonSurgicalHosp" target="sfl_Flow_0pxs8kc"/>
-      <arc id="6116907440" source="T_SeenByPhysician" target="ent_T_EDManagement"/>
-      <arc id="6117050304" source="ent_T_EDManagement" target="T_EDManagement"/>
-      <arc id="6116906432" source="T_SeenByPhysician" target="ent_Activity_01k8j17"/>
-      <arc id="6116354528" source="ent_Activity_02tds1z" target="Activity_02tds1z"/>
-      <arc id="6116908000" source="ent_Gateway_038ui93" target="Activity_1t89ztw"/>
-      <arc id="6116904416" source="sfl_Flow_0pxs8kc" target="ent_Gateway_02qyxwz"/>
+      <transition id="sfl_Flow_0pxs8kc">
+        <name>
+          <text>sfl_Flow_0pxs8kc</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1d60b99e-f47e-4a27-9fb5-2907f126bdad"/>
+      </transition>
+      <arc id="6102815744" source="T_SeenByPhysician" target="ent_T_MedicationReconciliation"/>
+      <arc id="6102812160" source="sfl_Flow_0pxs8kc" target="ent_Gateway_02qyxwz"/>
+      <arc id="6102814736" source="T_SeenByPhysician" target="ent_T_EDManagement"/>
+      <arc id="6102818320" source="Flow_04z6ue8" target="Activity_1t89ztw"/>
+      <arc id="6102813728" source="sfl_Flow_0tyszmm" target="ent_Gateway_1fxeuks"/>
+      <arc id="6102817312" source="T_MedicationReconciliation" target="Flow_1injki6"/>
+      <arc id="6145309760" source="ent_T_MedicationReconciliation" target="T_MedicationReconciliation"/>
+      <arc id="6102814288" source="_4F72C3B9-1BA7-497D-B5B3-3ECC25196575" target="ent_T_NS_Stabilize"/>
+      <arc id="6102810704" source="Activity_01k8j17" target="Flow_04z6ue8"/>
+      <arc id="6102764128" source="exi_XG_NonSurgicalHosp" target="sfl_Flow_0pxs8kc"/>
+      <arc id="6102816864" source="Activity_1i7wmma" target="ent_T_SeenByPhysician"/>
+      <arc id="6102815856" source="Activity_0l5cufl" target="ent_Activity_02tds1z"/>
+      <arc id="6102818432" source="ent_Gateway_038ui93" target="Activity_1t89ztw"/>
+      <arc id="6145645200" source="ent_T_NS_Stabilize" target="T_NS_Stabilize"/>
+      <arc id="6102817424" source="exi_Gateway_0dmr7rz" target="Activity_1a31rg3"/>
+      <arc id="6102770848" source="exi_Gateway_0dmr7rz" target="sfl_Flow_0tyszmm"/>
+      <arc id="6145298112" source="ent_T_EDManagement" target="T_EDManagement"/>
+      <arc id="6102817984" source="exi_Gateway_1lou11k" target="Activity_14aruea"/>
+      <arc id="6102814400" source="Activity_1qjng5y" target="ent_Gateway_02qyxwz"/>
+      <arc id="6102816976" source="Activity_1x80at6" target="Flow_15lhpmm"/>
+      <arc id="6102815968" source="Activity_0h5p8ox" target="exi_Gateway_1lou11k"/>
+      <arc id="6102812384" source="T_EDManagement" target="Flow_1wjr098"/>
+      <arc id="6102818544" source="ent_Gateway_1fxeuks" target="Activity_1t89ztw"/>
+      <arc id="6102814960" source="T_SeenByPhysician" target="ent_Activity_1x80at6"/>
+      <arc id="6145297664" source="ent_Activity_1qjng5y" target="Activity_1qjng5y"/>
+      <arc id="6102813952" source="Activity_02tds1z" target="ent_Activity_1qjng5y"/>
+      <arc id="6145513232" source="ent_T_OrthoConsult" target="T_OrthoConsult"/>
+      <arc id="6102816528" source="Gateway_02qyxwz" target="sink"/>
+      <arc id="6145306400" source="ent_T_SeenByPhysician" target="T_SeenByPhysician"/>
+      <arc id="6145649456" source="Flow_15lhpmm" target="edeedebf-d080-417d-a87a-e6e9f4117d8b"/>
+      <arc id="6102818096" source="Flow_1wjr098" target="Activity_1t89ztw"/>
+      <arc id="6145307968" source="ent_Activity_0h5p8ox" target="Activity_0h5p8ox"/>
+      <arc id="6102817088" source="edeedebf-d080-417d-a87a-e6e9f4117d8b" target="exi_Gateway_0dmr7rz"/>
+      <arc id="6145647440" source="ent_Activity_1x80at6" target="Activity_1x80at6"/>
+      <arc id="6102816080" source="T_SeenByPhysician" target="ent_Activity_01k8j17"/>
+      <arc id="6102769504" source="exi_Gateway_1lou11k" target="sfl_Flow_004plwc"/>
+      <arc id="6102815072" source="T_SeenByPhysician" target="ent_Activity_0h5p8ox"/>
+      <arc id="6145304944" source="ent_Activity_01k8j17" target="Activity_01k8j17"/>
+      <arc id="6102817648" source="source" target="Activity_1i7wmma"/>
+      <arc id="6145300352" source="ent_Activity_0l5cufl" target="Activity_0l5cufl"/>
+      <arc id="6102816640" source="sfl_Flow_004plwc" target="ent_Gateway_038ui93"/>
+      <arc id="6145515920" source="ent_Gateway_02qyxwz" target="Gateway_02qyxwz"/>
+      <arc id="6145299344" source="ent_Activity_02tds1z" target="Activity_02tds1z"/>
+      <arc id="6102777232" source="T_OrthoConsult" target="Flow_07573mg"/>
+      <arc id="6145654160" source="Flow_07573mg" target="edeedebf-d080-417d-a87a-e6e9f4117d8b"/>
+      <arc id="6102818208" source="Flow_1injki6" target="Activity_1t89ztw"/>
+      <arc id="6102814624" source="T_SeenByPhysician" target="ent_T_OrthoConsult"/>
+      <arc id="6102817200" source="Activity_1t89ztw" target="exi_XG_NonSurgicalHosp"/>
+      <arc id="6102815184" source="Activity_1a31rg3" target="ent_Gateway_1fxeuks"/>
+      <arc id="6102817760" source="exi_XG_NonSurgicalHosp" target="_4F72C3B9-1BA7-497D-B5B3-3ECC25196575"/>
+      <arc id="6102814176" source="T_NS_Stabilize" target="ent_Activity_0l5cufl"/>
+      <arc id="6102816752" source="Activity_14aruea" target="ent_Gateway_038ui93"/>
     </page>
     <finalmarkings>
       <marking>

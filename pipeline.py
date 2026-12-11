@@ -47,7 +47,7 @@ from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from queue import Queue
 from threading import Thread
 from libs.bpmn_to import bpmn_to_svg
-sys.path.insert(0, "..")
+# sys.path.insert(0, "..")
 from libs.bpmn_utils import add_incoming_outgoing, add_dummy_di
 from libs.template import instantiate_files
 from libs.cmp4proc.ltl.lola.ltl_check import check_constraints as check_ltl_cnstrs
@@ -55,6 +55,7 @@ from libs.cmp4proc.activ_cnstr.activ_cnstr_check import check_constraints as che
 from rdflib import Graph, Literal, Namespace, RDF, RDFS
 
 from libs.automatedActivityMapping import align
+from libs.llm_util import summarize_usage
 from libs.cmp4proc.bpmn_comparison.struct_simil import calculate_similarity as calc_struct_simil
 from libs.cmp4proc.bpmn_highlighter import render_diff
 
@@ -92,6 +93,9 @@ def parse_args():
                    help="Free-form flag stored in the 'flag' column of each run row in the db.")
     p.add_argument("--incl-knowl", action="store_true",
                    help="Knowledge statements were included in the prompt (recorded in the db).")
+
+    p.add_argument("--incl-vocab", action="store_true",
+                   help="A vocabulary of task labels was included in the prompt (recorded in the db).")
 
     return p.parse_args()
 
@@ -188,8 +192,20 @@ def db_init(conn: sqlite3.Connection):
         -- Prompt configuration
         incl_model_guide    INTEGER,        -- 1 if modelling guidelines were in the prompt
         incl_knowl          INTEGER,        -- 1 if knowledge statements were in the prompt
+        incl_vocab          INTEGER DEFAULT 0,  -- 1 if a vocabulary of task labels was in the prompt
         optim_prmt          INTEGER DEFAULT 0,
         flag                TEXT,           -- free-form flag passed via --flag
+
+        -- Model snapshots (as reported by the API) and tokens used, summed over all calls
+        -- of the step; reasoning tokens are included in the output tokens
+        gen_model_snapshot   TEXT,
+        gen_input_tokens     INTEGER,
+        gen_output_tokens    INTEGER,
+        gen_reasoning_tokens INTEGER,
+        map_model_snapshot   TEXT,
+        map_input_tokens     INTEGER,
+        map_output_tokens    INTEGER,
+        map_reasoning_tokens INTEGER,
 
         UNIQUE(batch_id, job_id)
     )""")
@@ -209,7 +225,12 @@ def db_init(conn: sqlite3.Connection):
 
     # migrate existing databases
     existing = {row[1] for row in c.execute("PRAGMA table_info(runs)")}
-    for col, typ in (("cpw_succ_cnstrs", "INTEGER"), ("cpw_total_cnstrs", "INTEGER"), ("cpw_score", "REAL"), ("flag", "TEXT")):
+    for col, typ in (("cpw_succ_cnstrs", "INTEGER"), ("cpw_total_cnstrs", "INTEGER"), ("cpw_score", "REAL"), ("flag", "TEXT"),
+                     ("incl_vocab", "INTEGER DEFAULT 0"),   # older runs had no vocabulary
+                     ("gen_model_snapshot", "TEXT"), ("gen_input_tokens", "INTEGER"),
+                     ("gen_output_tokens", "INTEGER"), ("gen_reasoning_tokens", "INTEGER"),
+                     ("map_model_snapshot", "TEXT"), ("map_input_tokens", "INTEGER"),
+                     ("map_output_tokens", "INTEGER"), ("map_reasoning_tokens", "INTEGER")):
         if col not in existing:
             c.execute(f"ALTER TABLE runs ADD COLUMN {col} {typ}")
 
@@ -228,7 +249,9 @@ def db_upsert_run(conn: sqlite3.Connection, r: dict):
         node_sim, struct_sim, ged, ltl_score, ltl_conf,
         cnstr_score, cnstr_conf,
         cpw_succ_cnstrs, cpw_total_cnstrs, cpw_score,
-        incl_model_guide, incl_knowl, optim_prmt, flag
+        incl_model_guide, incl_knowl, incl_vocab, optim_prmt, flag,
+        gen_model_snapshot, gen_input_tokens, gen_output_tokens, gen_reasoning_tokens,
+        map_model_snapshot, map_input_tokens, map_output_tokens, map_reasoning_tokens
     ) VALUES (
         :batch_id, :job_id, datetime('now'),
         :cpw_name, :framework, :model, :attempt_number,
@@ -239,7 +262,9 @@ def db_upsert_run(conn: sqlite3.Connection, r: dict):
         :node_sim, :struct_sim, :ged, :ltl_score, :ltl_conf,
         :cnstr_score, :cnstr_conf,
         :cpw_succ_cnstrs, :cpw_total_cnstrs, :cpw_score,
-        :incl_model_guide, :incl_knowl, :optim_prmt, :flag
+        :incl_model_guide, :incl_knowl, :incl_vocab, :optim_prmt, :flag,
+        :gen_model_snapshot, :gen_input_tokens, :gen_output_tokens, :gen_reasoning_tokens,
+        :map_model_snapshot, :map_input_tokens, :map_output_tokens, :map_reasoning_tokens
     )""", r)
     conn.commit()
 
@@ -313,9 +338,18 @@ def _run_streaming(cmd, cwd=None, timeout=None, verbose=False) -> str:
     return output
 
 
+def _collect_usage(output: str, usage_log: list):
+    """Append the LLM_USAGE records printed by gpt_direct_responses_api.py to `usage_log`."""
+    if usage_log is None:
+        return
+    for line in (output or "").splitlines():
+        if line.startswith("LLM_USAGE:"):
+            usage_log.append(json.loads(line.split("LLM_USAGE:", 1)[1]))
+
+
 def run_gpt_direct(task_file, model: str, code_root: str,
                    run_dir: str, verbose, retry_mode: str = "repair",
-                   timeout: int = None):
+                   timeout: int = None, usage_log: list = None):
     """
     Run the GPTDirect framework — calls gpt_direct_responses_api.py as a
     subprocess. `task_file` must be a 2-element [instructions_file,
@@ -323,6 +357,8 @@ def run_gpt_direct(task_file, model: str, code_root: str,
     prompt and always requires both files.
     retry_mode ∈ {"none", "repair", "full"}.
     Returns (bpmn_path: str, retries_summary: str).
+    A usage record per API call is appended to `usage_log`, if given, also when
+    generation fails.
 
     timeout is intentionally None by default: gpt_direct_responses_api.py
     applies its own per-call API timeout (1 hour) which is the correct
@@ -353,7 +389,12 @@ def run_gpt_direct(task_file, model: str, code_root: str,
         "--retry-mode",        retry_mode,
     ]
 
-    output = _run_streaming(cmd, timeout=timeout, verbose=verbose)
+    try:
+        output = _run_streaming(cmd, timeout=timeout, verbose=verbose)
+    except subprocess.CalledProcessError as e:
+        _collect_usage(e.output, usage_log)
+        raise
+    _collect_usage(output, usage_log)
 
     gpt_retries = None
     bpmn_path   = None
@@ -376,7 +417,8 @@ def _make_job(eid, cpw, framework, run_idx, task_templates, gold_bpmn,
               only_successful, max_retry_multiplier,
               target_runs, output_dir,
               verbose, gpt_direct_retry_mode="repair",
-              incl_model_guide=False, incl_knowl=False, flag=None) -> dict:
+              incl_model_guide=False, incl_knowl=False, flag=None,
+              incl_vocab=False) -> dict:
     return {
         "job_id":                   f"{eid}:{cpw}:attempt{run_idx}",
         "id":                       eid,
@@ -401,6 +443,7 @@ def _make_job(eid, cpw, framework, run_idx, task_templates, gold_bpmn,
         "gpt_direct_retry_mode":    gpt_direct_retry_mode,
         "incl_model_guide":         incl_model_guide,
         "incl_knowl":               incl_knowl,
+        "incl_vocab":               incl_vocab,
         "flag":                     flag,
     }
 
@@ -460,6 +503,7 @@ def load_jobs(args) -> list:
                     incl_model_guide=item.get("incl_model_guide", args.incl_model_guide),
                     incl_knowl=item.get("incl_knowl", args.incl_knowl),
                     flag=item.get("flag", args.flag),
+                    incl_vocab=item.get("incl_vocab", args.incl_vocab),
                     gpt_direct_retry_mode=item.get("gpt_direct_retry_mode", "repair")
                 ))
         return jobs
@@ -483,6 +527,14 @@ def run_one_job(job: dict) -> dict:
     def jprint(msg: str):
         print(f"[{job_id}] {msg}", flush=True)
 
+    # one usage record per API call; kept on the job so that main() can still
+    # record them if this attempt raises
+    gen_calls = job["gen_calls"] = []
+    map_calls = job["map_calls"] = []
+
+    def _usage() -> dict:
+        return {**summarize_usage("gen", gen_calls), **summarize_usage("map", map_calls)}
+
     name_prefix     = job.get("name")          or "PipelineProject"
     model           = job.get("model")
     mapping_model   = job.get("mapping_model")
@@ -498,6 +550,7 @@ def run_one_job(job: dict) -> dict:
     incl_model_guide = int(bool(job.get("incl_model_guide")))
     incl_knowl      = int(bool(job.get("incl_knowl")))
     flag            = job.get("flag")
+    incl_vocab      = int(bool(job.get("incl_vocab")))
 
     db_model  = model
     run_name  = f"{name_prefix}-{eid}-attempt{run_idx}"
@@ -569,8 +622,10 @@ def run_one_job(job: dict) -> dict:
             "cpw_score":        None,
             "incl_model_guide": incl_model_guide,
             "incl_knowl":       incl_knowl,
+            "incl_vocab":       incl_vocab,
             "optim_prmt":       0,
             "flag":             flag,
+            **_usage(),
         }
 
     # ── Step 1: Generate BPMN ─────────────────────────────────────────────
@@ -589,13 +644,23 @@ def run_one_job(job: dict) -> dict:
             retry_mode = job.get("gpt_direct_retry_mode", "repair")
             code_root  = os.path.dirname(os.path.abspath(__file__))
             gen_bpmn, _ = run_gpt_direct(
-                task_file, model, code_root, run_dir, verbose, retry_mode=retry_mode
+                task_file, model, code_root, run_dir, verbose, retry_mode=retry_mode,
+                usage_log=gen_calls
             )
+            gen_bpmn_svg = f"{gen_bpmn[:-5]}.svg"
+            try:
+                bpmn_to_svg(gen_bpmn, gen_bpmn_svg)
+            except Exception as e:
+                jprint(f"✗ Conversion to SVG failed: {e}")
+                return _result("failed_conv_svg", str(e))
     
         except subprocess.CalledProcessError as e:
-            stderr = (e.stderr or "").strip()
-            jprint(f"✗ Generation subprocess failed:\n{stderr or '(no stderr)'}")
-            return _result("failed_generation", f"subprocess_error: {stderr}")
+            # stderr is merged into stdout (see _run_streaming); the error comes last
+            lines = [l for l in (e.output or "").splitlines()
+                     if l.strip() and not l.startswith(("LLM_USAGE:", "GPT_DIRECT_RETRIES:"))]
+            msg = "\n".join(lines[-5:])[-2000:] or f"exit code {e.returncode}"
+            jprint(f"✗ Generation subprocess failed:\n{msg}")
+            return _result("failed_generation", f"subprocess_error: {msg}")
         except subprocess.TimeoutExpired:
             jprint("✗ Generation timed out.")
             return _result("failed_generation", "timeout")
@@ -632,7 +697,8 @@ def run_one_job(job: dict) -> dict:
         try:
             mapped = gen_bpmn.replace(".bpmn", "_mapped.bpmn")
             _safe_makedirs(mapped)
-            align(gen_bpmn, gold_bpmn, mapped, model=mapping_model, verbose=False, print_map=True)
+            align(gen_bpmn, gold_bpmn, mapped, model=mapping_model, verbose=False, print_map=True,
+                  usage_log=map_calls)
             if not os.path.exists(mapped):
                 raise FileNotFoundError(f"Mapped BPMN not created at: {mapped}")
             mapped_bpmn = mapped
@@ -684,7 +750,14 @@ def run_one_job(job: dict) -> dict:
             sim_ref = reif_bpmn
             jprint(f"→ Using reified reference model: {reif_bpmn}")
     t0_struct = time.time()
-    (node_sim, struct_sim, ged, diff), _ = calc_struct_simil(sim_ref, mapped_bpmn)[0]
+    jprint(f"comparing: {sim_ref}, {mapped_bpmn}")
+    (node_sim, struct_sim, ged, diff), _ = calc_struct_simil(sim_ref, mapped_bpmn, **{
+        'verbose': False, 
+        'all_equiv_gw_evt_mappings': False,
+        'incl_gw_dir': True,
+        'simil_matrix_folder': "out"
+    })[0]
+    
     struct_sim_seconds = round(time.time() - t0_struct, 2)
     jprint(f"→ Structural similarity: {struct_sim}")
     out_folder = os.path.dirname(mapped_bpmn)
@@ -711,13 +784,6 @@ def run_one_job(job: dict) -> dict:
     try:
         t0_ltl = time.time()
         ltl_res = check_ltl_cnstrs(mapped_bpmn, ltl_cnstr)
-        # individual constraints to be ignored 
-        ignore_indiv = set(); ignore_cat = set() # keeps empty if LLM constraints are given
-        if not has_cnstrs: # (only if constraints are not given to LLM)
-            # ignore these (prioritized condition) constraints, since they rely on giving the constraints to LLM
-            ignore_indiv = {"cap6_1", "cap6_2", "copd3_1", "copd3_2"}
-            ignore_cat = {_label_cat(n) for n in ignore_indiv}
-            ltl_res.update_results([r for r in ltl_res.results if r.name not in ignore_indiv])
         # this is the fine-grained score; not per constraint category, but per individual constraint
         ltl_score = ltl_res.score(); ltl_conf = ltl_res.summary()
         ltl_seconds = round(time.time() - t0_ltl, 2)
@@ -752,10 +818,7 @@ def run_one_job(job: dict) -> dict:
         # "cap2": "DecisionalDependency", "cap3": "DecisionalDependency", "cap4": "Conflict",
         # "cap5": "EntryPoint", "cap6": "PrioritizedConditional"}
 
-         # get constraint categories to be ignored for this CPW
-        ignore_cpw = { n for n in ignore_cat if n in cpw_cnstrs }
-        # leave ignored's out of total constraints
-        cpw_total_cnstrs = len(cpw_cnstrs) - len(ignore_cpw)
+        cpw_total_cnstrs = len(cpw_cnstrs)
 
         # get (unique) failed constraint categories for this CPW
         # (set of categories; if an individual of a category failed, entire category failed)
@@ -818,8 +881,10 @@ def run_one_job(job: dict) -> dict:
         "cpw_score":    cpw_score,
         "incl_model_guide": incl_model_guide,
         "incl_knowl":       incl_knowl,
+        "incl_vocab":       incl_vocab,
         "optim_prmt":       0,
         "flag":             flag,
+        **_usage(),
     }
 
 
@@ -1048,8 +1113,11 @@ def main():
                             "cpw_score":        None,
                             "incl_model_guide": int(bool(job.get("incl_model_guide"))),
                             "incl_knowl":       int(bool(job.get("incl_knowl"))),
+                            "incl_vocab":       int(bool(job.get("incl_vocab"))),
                             "optim_prmt":       0,
                             "flag":             job.get("flag"),
+                            **summarize_usage("gen", job.get("gen_calls", [])),
+                            **summarize_usage("map", job.get("map_calls", [])),
                         }
 
                     retry = handle_result(job, r)

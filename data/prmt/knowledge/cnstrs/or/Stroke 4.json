@@ -1,0 +1,47 @@
+[
+    {
+        "name": "stroke41",
+        "type": "raw",
+        "formula": "X \"Rapid initial evaluation for airway, breathing, and circulation\""
+    },
+    {
+        "name": "stroke42",
+        "type": "raw",
+        "formula": "F (\"Give patients appropriate cross-continuum secondary prevention assessments and therapies\" AND XX @end)"
+    },
+    {
+        "name": "stroke43",
+        "type": "raw",
+        "formula": "G (F \"Expert healthcare provider interpretation of the brain imaging\" -> (NOT \"Evaluate patients for endovascular therapy\" U \"Expert healthcare provider interpretation of the brain imaging\"))"
+    },
+    {
+        "name": "stroke44",
+        "type": "raw",
+        "formula": "(NOT \"Evaluate patients for endovascular therapy\" U \"Neurological examination to determine focal neurological deficits and assess stroke severity on a standardized stroke scale (NIHSS or CNS for stroke)\")"
+    },
+    {
+        "name": "stroke45",
+        "type": "raw",
+        "formula": "G (F \"Monitor patient closely\" -> (NOT \"Screen swallowing ability when clinically appropriate\" U \"Monitor patient closely\"))"
+    },
+    {
+        "name": "stroke46",
+        "type": "raw",
+        "formula": "G (F \"Make patient NPO (nothing by mouth) initially\" -> (NOT \"Screen swallowing ability as part of initial assessment and before initiating oral medication, fluid, or food\" U \"Make patient NPO (nothing by mouth) initially\"))"
+    },
+    {
+        "name": "stroke47",
+        "type": "raw",
+        "formula": "G (F \"Advanced CT and multiphase CTA\" -> (NOT \"Expert healthcare provider interpretation of the brain imaging\" U \"Advanced CT and multiphase CTA\"))"
+    },
+    {
+        "name": "stroke48",
+        "type": "raw",
+        "formula": "G (F \"Perfusion CT\" -> (NOT \"Expert healthcare provider interpretation of the brain imaging\" U \"Perfusion CT\"))"
+    },
+    {
+        "name": "stroke49",
+        "type": "raw",
+        "formula": "G (F \"Rapid brain imaging (non-contrast CT or MRI) and CTA (Door to CT/CTA should be less than 25 minutes)\" -> (NOT \"Expert healthcare provider interpretation of the brain imaging\" U \"Rapid brain imaging (non-contrast CT or MRI) and CTA (Door to CT/CTA should be less than 25 minutes)\"))"
+    }
+]

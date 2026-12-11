@@ -42,3 +42,29 @@ def resolve_gpt_model(model_str: str) -> tuple[str, str | None]:
     print(f"[GPTDirect] Warning: unknown model token {model_str!r}, "
           "falling back to gpt-4o", flush=True)
     return "gpt-4o", None
+
+# ════════════════════════════════════════════════════════════════════════════
+# Token usage
+# ════════════════════════════════════════════════════════════════════════════
+
+def usage_record(response) -> dict:
+    """Model snapshot and token counts of one Responses API call."""
+    usage = response.usage
+    details = getattr(usage, "output_tokens_details", None)
+    return {
+        "model":            response.model,
+        "input_tokens":     getattr(usage, "input_tokens", None),
+        "output_tokens":    getattr(usage, "output_tokens", None),
+        "reasoning_tokens": getattr(details, "reasoning_tokens", None),
+    }
+
+
+def summarize_usage(prefix: str, calls: list) -> dict:
+    """Combine the usage records of several calls into the db columns
+    <prefix>_model_snapshot and <prefix>_*_tokens (None if nothing was reported)."""
+    snapshots = sorted({c["model"] for c in calls if c.get("model")})
+    summary = {f"{prefix}_model_snapshot": ",".join(snapshots) or None}
+    for key in ("input_tokens", "output_tokens", "reasoning_tokens"):
+        values = [c[key] for c in calls if c.get(key) is not None]
+        summary[f"{prefix}_{key}"] = sum(values) if values else None
+    return summary

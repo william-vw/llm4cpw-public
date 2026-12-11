@@ -3,3 +3,11 @@ You are an expert BPMN 2.0 modeller. Your task is to read a clinical process des
 
 - XML output rules you MUST follow:
 {syntax rules}
+
+
+- A non-complete set of task labels you may use in the output:
+{task labels}
+
+
+- Extra instructions you MUST follow:
+{instructions}

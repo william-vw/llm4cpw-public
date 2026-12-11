@@ -1,0 +1,284 @@
+PLACE
+    p0_Flow_1xv9lar,
+    p1_ent_Activity_0g46ts0,
+    p2_ent_Activity_0r50tea,
+    p3_ent_Activity_12zuvbf,
+    p4_ent_Activity_1g4wqtb,
+    p5_ent_Activity_1q1h5mz,
+    p6_ent_Gateway_0ne1v5e,
+    p7_ent_Gateway_0p41vu9,
+    p8_ent_Gateway_0z31d7f,
+    p9_ent_Gateway_0zp83y2,
+    p10_ent_Gateway_1b2unmm,
+    p11_ent_Gateway_1b561pb,
+    p12_ent_Gateway_1c5znts,
+    p13_ent_Gateway_1fibwsg,
+    p14_ent_Gateway_1j0h4zh,
+    p15_ent_Gateway_1r864d3,
+    p16_ent_Gateway_1yfnwy0,
+    p17_exi_Gateway_031i4mv,
+    p18_exi_Gateway_0549j6k,
+    p19_exi_Gateway_0d3r6np,
+    p20_exi_Gateway_0hgchdo,
+    p21_exi_Gateway_0l2vio1,
+    p22_exi_Gateway_0m56ggk,
+    p23_exi_Gateway_0thruyh,
+    p24_exi_Gateway_0xhmaag,
+    p25_exi_Gateway_0znjgwu,
+    p26_exi_Gateway_104hy99,
+    p27_exi_Gateway_10r2jbc,
+    p28_sink,
+    p29_source,
+    evt_t19_Screen_swallowing_ability_when_clinically_appropriate,
+    evt_t16_Treat_patient_as_a_medical_emergency._ICH_should_be_promptly_recognized,
+    evt_t7_CTA_ASAP,
+    evt_t17_Advanced_CT_and_multiphase_CTA,
+    evt_t4_Evaluation_should_include_questionsabout_anticoagulant_therapy_measurement_of_platelet_count_PTT_and_INR,
+    evt_t8_Expert_healthcare_provider_interpretation_of_the_brain_imaging,
+    evt_t13_Make_patient_NPO_nothing_by_mouth_initially,
+    evt_t20_MRA_ASAP,
+    evt_t5_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies,
+    evt_t6_Patient_should_be_evaluatedimmediately_by_physicians_with_expertise_in_stroke_management,
+    evt_t3_Monitor_patient_closely,
+    evt_t15_Evaluate_patients_for_endovascular_therapy,
+    evt_t21_Advise_on_swallowing_ability_and_the_required_consistency_of_diet_and_fluids,
+    evt_t12_Perfusion_CT,
+    evt_t9_Full_clinical_assessment_of_the_patient's_swallowing_ability_by_a_speech-language_pathologist_or_appropriately_trained_specialist,
+    evt_t14_Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication_fluid_or_food,
+    evt_t11_Rapid_initial_evaluation_for_airway_breathing_and_circulation,
+    evt_t18_Rapid_brain_imaging_non-contrast_CT_or_MRI_and_CTA_Door_to_CT/CTA_should_be_less_than_25_minutes,
+    evt_t10_Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_NIHSS_or_CNS_for_stroke,
+    end_tick_a,
+    end_tick_b;
+
+MARKING
+    p29_source: 1,
+    end_tick_a: 1;
+
+TRANSITION t0
+    CONSUME p11_ent_Gateway_1b561pb: 1, p12_ent_Gateway_1c5znts: 1;
+    PRODUCE p21_exi_Gateway_0l2vio1: 1;
+
+TRANSITION t1
+    CONSUME p8_ent_Gateway_0z31d7f: 1, p10_ent_Gateway_1b2unmm: 1;
+    PRODUCE p15_ent_Gateway_1r864d3: 1;
+
+TRANSITION t2
+    CONSUME p0_Flow_1xv9lar: 1, p7_ent_Gateway_0p41vu9: 1;
+    PRODUCE p23_exi_Gateway_0thruyh: 1;
+
+TRANSITION t3_Monitor_patient_closely
+    CONSUME p26_exi_Gateway_104hy99: 1;
+    PRODUCE evt_t3_Monitor_patient_closely: 1;
+
+TRANSITION t4_Evaluation_should_include_questionsabout_anticoagulant_therapy_measurement_of_platelet_count_PTT_and_INR
+    CONSUME p18_exi_Gateway_0549j6k: 1;
+    PRODUCE evt_t4_Evaluation_should_include_questionsabout_anticoagulant_therapy_measurement_of_platelet_count_PTT_and_INR: 1;
+
+TRANSITION t5_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies
+    CONSUME p6_ent_Gateway_0ne1v5e: 1, p13_ent_Gateway_1fibwsg: 1, p15_ent_Gateway_1r864d3: 1;
+    PRODUCE evt_t5_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies: 1;
+
+TRANSITION t6_Patient_should_be_evaluatedimmediately_by_physicians_with_expertise_in_stroke_management
+    CONSUME p1_ent_Activity_0g46ts0: 1;
+    PRODUCE evt_t6_Patient_should_be_evaluatedimmediately_by_physicians_with_expertise_in_stroke_management: 1;
+
+TRANSITION t7_CTA_ASAP
+    CONSUME p17_exi_Gateway_031i4mv: 1;
+    PRODUCE evt_t7_CTA_ASAP: 1;
+
+TRANSITION t8_Expert_healthcare_provider_interpretation_of_the_brain_imaging
+    CONSUME p21_exi_Gateway_0l2vio1: 1;
+    PRODUCE evt_t8_Expert_healthcare_provider_interpretation_of_the_brain_imaging: 1;
+
+TRANSITION t9_Full_clinical_assessment_of_the_patient's_swallowing_ability_by_a_speech-language_pathologist_or_appropriately_trained_specialist
+    CONSUME p19_exi_Gateway_0d3r6np: 1;
+    PRODUCE evt_t9_Full_clinical_assessment_of_the_patient's_swallowing_ability_by_a_speech-language_pathologist_or_appropriately_trained_specialist: 1;
+
+TRANSITION t10_Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_NIHSS_or_CNS_for_stroke
+    CONSUME p2_ent_Activity_0r50tea: 1;
+    PRODUCE evt_t10_Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_NIHSS_or_CNS_for_stroke: 1;
+
+TRANSITION t11_Rapid_initial_evaluation_for_airway_breathing_and_circulation
+    CONSUME p29_source: 1;
+    PRODUCE evt_t11_Rapid_initial_evaluation_for_airway_breathing_and_circulation: 1;
+
+TRANSITION t12_Perfusion_CT
+    CONSUME p20_exi_Gateway_0hgchdo: 1;
+    PRODUCE evt_t12_Perfusion_CT: 1;
+
+TRANSITION t13_Make_patient_NPO_nothing_by_mouth_initially
+    CONSUME p24_exi_Gateway_0xhmaag: 1;
+    PRODUCE evt_t13_Make_patient_NPO_nothing_by_mouth_initially: 1;
+
+TRANSITION t14_Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication_fluid_or_food
+    CONSUME p3_ent_Activity_12zuvbf: 1;
+    PRODUCE evt_t14_Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication_fluid_or_food: 1;
+
+TRANSITION t15_Evaluate_patients_for_endovascular_therapy
+    CONSUME p23_exi_Gateway_0thruyh: 1;
+    PRODUCE evt_t15_Evaluate_patients_for_endovascular_therapy: 1;
+
+TRANSITION t16_Treat_patient_as_a_medical_emergency._ICH_should_be_promptly_recognized
+    CONSUME p22_exi_Gateway_0m56ggk: 1;
+    PRODUCE evt_t16_Treat_patient_as_a_medical_emergency._ICH_should_be_promptly_recognized: 1;
+
+TRANSITION t17_Advanced_CT_and_multiphase_CTA
+    CONSUME p20_exi_Gateway_0hgchdo: 1;
+    PRODUCE evt_t17_Advanced_CT_and_multiphase_CTA: 1;
+
+TRANSITION t18_Rapid_brain_imaging_non-contrast_CT_or_MRI_and_CTA_Door_to_CT/CTA_should_be_less_than_25_minutes
+    CONSUME p25_exi_Gateway_0znjgwu: 1;
+    PRODUCE evt_t18_Rapid_brain_imaging_non-contrast_CT_or_MRI_and_CTA_Door_to_CT/CTA_should_be_less_than_25_minutes: 1;
+
+TRANSITION t19_Screen_swallowing_ability_when_clinically_appropriate
+    CONSUME p4_ent_Activity_1g4wqtb: 1;
+    PRODUCE evt_t19_Screen_swallowing_ability_when_clinically_appropriate: 1;
+
+TRANSITION t20_MRA_ASAP
+    CONSUME p17_exi_Gateway_031i4mv: 1;
+    PRODUCE evt_t20_MRA_ASAP: 1;
+
+TRANSITION t21_Advise_on_swallowing_ability_and_the_required_consistency_of_diet_and_fluids
+    CONSUME p5_ent_Activity_1q1h5mz: 1;
+    PRODUCE evt_t21_Advise_on_swallowing_ability_and_the_required_consistency_of_diet_and_fluids: 1;
+
+TRANSITION t22_Gateway_0zp83y2
+    CONSUME p9_ent_Gateway_0zp83y2: 1;
+    PRODUCE p6_ent_Gateway_0ne1v5e: 1;
+
+TRANSITION t23_Gateway_1j0h4zh
+    CONSUME p14_ent_Gateway_1j0h4zh: 1;
+    PRODUCE p12_ent_Gateway_1c5znts: 1;
+
+TRANSITION t24_Gateway_1yfnwy0
+    CONSUME p16_ent_Gateway_1yfnwy0: 1;
+    PRODUCE p9_ent_Gateway_0zp83y2: 1;
+
+TRANSITION t25_sfl_Flow_10n332a
+    CONSUME p26_exi_Gateway_104hy99: 1;
+    PRODUCE p8_ent_Gateway_0z31d7f: 1;
+
+TRANSITION t26_sfl_Flow_174pbej
+    CONSUME p21_exi_Gateway_0l2vio1: 1;
+    PRODUCE p7_ent_Gateway_0p41vu9: 1;
+
+TRANSITION t27_sfl_Flow_18aoc4d
+    CONSUME p27_exi_Gateway_10r2jbc: 1;
+    PRODUCE p12_ent_Gateway_1c5znts: 1;
+
+TRANSITION t28_sfl_Flow_19glxch
+    CONSUME p18_exi_Gateway_0549j6k: 1;
+    PRODUCE p9_ent_Gateway_0zp83y2: 1;
+
+TRANSITION t29_sfl_Flow_19rsegy
+    CONSUME p18_exi_Gateway_0549j6k: 1;
+    PRODUCE p17_exi_Gateway_031i4mv: 1;
+
+TRANSITION t30_sfl_Flow_1ch5aes
+    CONSUME p25_exi_Gateway_0znjgwu: 1;
+    PRODUCE p11_ent_Gateway_1b561pb: 1;
+
+TRANSITION t31_sfl_Flow_1fncmd8
+    CONSUME p24_exi_Gateway_0xhmaag: 1;
+    PRODUCE p15_ent_Gateway_1r864d3: 1;
+
+TRANSITION t32_sfl_Flow_1j8qz5q
+    CONSUME p27_exi_Gateway_10r2jbc: 1;
+    PRODUCE p20_exi_Gateway_0hgchdo: 1;
+
+TRANSITION t33_sfl_Flow_1jvye5a
+    CONSUME p22_exi_Gateway_0m56ggk: 1;
+    PRODUCE p6_ent_Gateway_0ne1v5e: 1;
+
+TRANSITION t34_sfl_Flow_1tvufxc
+    CONSUME p23_exi_Gateway_0thruyh: 1;
+    PRODUCE p13_ent_Gateway_1fibwsg: 1;
+
+TRANSITION t35_sfl_Flow_1xhj9y7
+    CONSUME p19_exi_Gateway_0d3r6np: 1;
+    PRODUCE p10_ent_Gateway_1b2unmm: 1;
+
+TRANSITION reset_t19_Screen_swallowing_ability_when_clinically_appropriate
+    CONSUME evt_t19_Screen_swallowing_ability_when_clinically_appropriate: 1;
+    PRODUCE p8_ent_Gateway_0z31d7f: 1;
+
+TRANSITION reset_t16_Treat_patient_as_a_medical_emergency._ICH_should_be_promptly_recognized
+    CONSUME evt_t16_Treat_patient_as_a_medical_emergency._ICH_should_be_promptly_recognized: 1;
+    PRODUCE p1_ent_Activity_0g46ts0: 1;
+
+TRANSITION reset_t7_CTA_ASAP
+    CONSUME evt_t7_CTA_ASAP: 1;
+    PRODUCE p16_ent_Gateway_1yfnwy0: 1;
+
+TRANSITION reset_t17_Advanced_CT_and_multiphase_CTA
+    CONSUME evt_t17_Advanced_CT_and_multiphase_CTA: 1;
+    PRODUCE p14_ent_Gateway_1j0h4zh: 1;
+
+TRANSITION reset_t4_Evaluation_should_include_questionsabout_anticoagulant_therapy_measurement_of_platelet_count_PTT_and_INR
+    CONSUME evt_t4_Evaluation_should_include_questionsabout_anticoagulant_therapy_measurement_of_platelet_count_PTT_and_INR: 1;
+    PRODUCE p9_ent_Gateway_0zp83y2: 1;
+
+TRANSITION reset_t8_Expert_healthcare_provider_interpretation_of_the_brain_imaging
+    CONSUME evt_t8_Expert_healthcare_provider_interpretation_of_the_brain_imaging: 1;
+    PRODUCE p7_ent_Gateway_0p41vu9: 1;
+
+TRANSITION reset_t13_Make_patient_NPO_nothing_by_mouth_initially
+    CONSUME evt_t13_Make_patient_NPO_nothing_by_mouth_initially: 1;
+    PRODUCE p3_ent_Activity_12zuvbf: 1;
+
+TRANSITION reset_t20_MRA_ASAP
+    CONSUME evt_t20_MRA_ASAP: 1;
+    PRODUCE p16_ent_Gateway_1yfnwy0: 1;
+
+TRANSITION reset_t5_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies
+    CONSUME evt_t5_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies: 1;
+    PRODUCE p28_sink: 1;
+
+TRANSITION reset_t6_Patient_should_be_evaluatedimmediately_by_physicians_with_expertise_in_stroke_management
+    CONSUME evt_t6_Patient_should_be_evaluatedimmediately_by_physicians_with_expertise_in_stroke_management: 1;
+    PRODUCE p18_exi_Gateway_0549j6k: 1;
+
+TRANSITION reset_t3_Monitor_patient_closely
+    CONSUME evt_t3_Monitor_patient_closely: 1;
+    PRODUCE p4_ent_Activity_1g4wqtb: 1;
+
+TRANSITION reset_t15_Evaluate_patients_for_endovascular_therapy
+    CONSUME evt_t15_Evaluate_patients_for_endovascular_therapy: 1;
+    PRODUCE p13_ent_Gateway_1fibwsg: 1;
+
+TRANSITION reset_t21_Advise_on_swallowing_ability_and_the_required_consistency_of_diet_and_fluids
+    CONSUME evt_t21_Advise_on_swallowing_ability_and_the_required_consistency_of_diet_and_fluids: 1;
+    PRODUCE p10_ent_Gateway_1b2unmm: 1;
+
+TRANSITION reset_t12_Perfusion_CT
+    CONSUME evt_t12_Perfusion_CT: 1;
+    PRODUCE p14_ent_Gateway_1j0h4zh: 1;
+
+TRANSITION reset_t9_Full_clinical_assessment_of_the_patient's_swallowing_ability_by_a_speech-language_pathologist_or_appropriately_trained_specialist
+    CONSUME evt_t9_Full_clinical_assessment_of_the_patient's_swallowing_ability_by_a_speech-language_pathologist_or_appropriately_trained_specialist: 1;
+    PRODUCE p5_ent_Activity_1q1h5mz: 1;
+
+TRANSITION reset_t14_Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication_fluid_or_food
+    CONSUME evt_t14_Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication_fluid_or_food: 1;
+    PRODUCE p19_exi_Gateway_0d3r6np: 1, p26_exi_Gateway_104hy99: 1;
+
+TRANSITION reset_t11_Rapid_initial_evaluation_for_airway_breathing_and_circulation
+    CONSUME evt_t11_Rapid_initial_evaluation_for_airway_breathing_and_circulation: 1;
+    PRODUCE p24_exi_Gateway_0xhmaag: 1, p2_ent_Activity_0r50tea: 1, p22_exi_Gateway_0m56ggk: 1, p25_exi_Gateway_0znjgwu: 1, p27_exi_Gateway_10r2jbc: 1;
+
+TRANSITION reset_t18_Rapid_brain_imaging_non-contrast_CT_or_MRI_and_CTA_Door_to_CT/CTA_should_be_less_than_25_minutes
+    CONSUME evt_t18_Rapid_brain_imaging_non-contrast_CT_or_MRI_and_CTA_Door_to_CT/CTA_should_be_less_than_25_minutes: 1;
+    PRODUCE p11_ent_Gateway_1b561pb: 1;
+
+TRANSITION reset_t10_Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_NIHSS_or_CNS_for_stroke
+    CONSUME evt_t10_Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_NIHSS_or_CNS_for_stroke: 1;
+    PRODUCE p0_Flow_1xv9lar: 1;
+
+TRANSITION t_end_loop
+    CONSUME p28_sink: 1, end_tick_a: 1;
+    PRODUCE p28_sink: 1, end_tick_b: 1;
+
+TRANSITION t_end_loop_back
+    CONSUME p28_sink: 1, end_tick_b: 1;
+    PRODUCE p28_sink: 1, end_tick_a: 1;

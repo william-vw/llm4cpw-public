@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn2:definitions xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:bpsim="http://www.bpsim.org/schemas/1.0" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:drools="http://www.jboss.org/drools" xmlns:xsi="xsi" id="_bSK0gJlsED-oG5IQEPVieA" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd http://www.jboss.org/drools drools.xsd http://www.bpsim.org/schemas/1.0 bpsim.xsd http://www.omg.org/spec/DD/20100524/DC DC.xsd http://www.omg.org/spec/DD/20100524/DI DI.xsd " exporter="jBPM Process Modeler" exporterVersion="2.0" targetNamespace="http://www.omg.org/bpmn20">
-  <bpmn2:collaboration id="_B2F6B1FE-3393-4481-B0E2-03D28C7183ED" name="Default Collaboration">
-    <bpmn2:participant id="_AF252AAB-367A-4E5F-9E92-40BF82EB3389" name="Pool Participant" processRef="Stroke2"/>
+<bpmn2:definitions xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:bpsim="http://www.bpsim.org/schemas/1.0" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:drools="http://www.jboss.org/drools" xmlns:xsi="xsi" id="_jmVuANfRED-mlo5uDZVxuw" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd http://www.jboss.org/drools drools.xsd http://www.bpsim.org/schemas/1.0 bpsim.xsd http://www.omg.org/spec/DD/20100524/DC DC.xsd http://www.omg.org/spec/DD/20100524/DI DI.xsd " exporter="jBPM Process Modeler" exporterVersion="2.0" targetNamespace="http://www.omg.org/bpmn20">
+  <bpmn2:collaboration id="_F9EA754E-917D-420D-8B33-B65C3454E65C" name="Default Collaboration">
+    <bpmn2:participant id="_4CDBEA88-09CA-4EDE-9201-9D927DF4F1B1" name="Pool Participant" processRef="Stroke2"/>
   </bpmn2:collaboration>
   <bpmn2:process id="Stroke2" drools:packageName="com.example" drools:version="1.0" drools:adHoc="false" name="Stroke 2" processType="Public">
     <bpmn2:sequenceFlow id="Flow_1gt980x" sourceRef="StartEvent_1" targetRef="Gateway_0xpywbd"/>
@@ -72,6 +72,7 @@ symptom onset]]></drools:metaValue>
       </bpmn2:extensionElements>
     </bpmn2:sequenceFlow>
     <bpmn2:sequenceFlow id="Flow_14fapkn" sourceRef="Activity_0d6z69u" targetRef="Gateway_1vbjyd9"/>
+    <bpmn2:sequenceFlow id="Flow_015x8ox" sourceRef="Gateway_1sf04z5" targetRef="Gateway_0w634w0"/>
     <bpmn2:sequenceFlow id="Flow_1mmx492" name="Else" sourceRef="Gateway_1vbjyd9" targetRef="Gateway_0w634w0">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
@@ -79,7 +80,6 @@ symptom onset]]></drools:metaValue>
         </drools:metaData>
       </bpmn2:extensionElements>
     </bpmn2:sequenceFlow>
-    <bpmn2:sequenceFlow id="Flow_015x8ox" sourceRef="Gateway_1sf04z5" targetRef="Gateway_0w634w0"/>
     <bpmn2:sequenceFlow id="Flow_1gc9326" name="If not contraindicated" sourceRef="Gateway_0qe8owo" targetRef="Gateway_1s8splk">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
@@ -101,25 +101,7 @@ symptom onset]]></drools:metaValue>
         </drools:metaData>
       </bpmn2:extensionElements>
     </bpmn2:sequenceFlow>
-    <bpmn2:sequenceFlow id="Flow_1x8vu4l" name="Option 3" sourceRef="Gateway_1s8splk" targetRef="Activity_1n92f33">
-      <bpmn2:extensionElements>
-        <drools:metaData name="elementname">
-          <drools:metaValue><![CDATA[Option 3]]></drools:metaValue>
-        </drools:metaData>
-      </bpmn2:extensionElements>
-    </bpmn2:sequenceFlow>
-    <bpmn2:sequenceFlow id="Flow_0mclt08" sourceRef="Gateway_0urjjn3" targetRef="Gateway_1sf04z5"/>
-    <bpmn2:sequenceFlow id="Flow_111u94d" sourceRef="Activity_1n92f33" targetRef="Gateway_0urjjn3"/>
-    <bpmn2:sequenceFlow id="Flow_0kx5cqi" sourceRef="Activity_19ytogb" targetRef="Gateway_0urjjn3"/>
-    <bpmn2:sequenceFlow id="Flow_06ggxi1" sourceRef="Activity_0nwugoj" targetRef="Gateway_0urjjn3"/>
-    <bpmn2:sequenceFlow id="Flow_0a9d6sl" sourceRef="Activity_16mzwfk" targetRef="Gateway_0urjjn3"/>
-    <bpmn2:sequenceFlow id="Flow_0iqsgo2" name="If necessary such as for patients who cannot swallow  pills" sourceRef="Gateway_1s8splk" targetRef="Activity_16mzwfk">
-      <bpmn2:extensionElements>
-        <drools:metaData name="elementname">
-          <drools:metaValue><![CDATA[If necessary such as for patients who cannot swallow  pills]]></drools:metaValue>
-        </drools:metaData>
-      </bpmn2:extensionElements>
-    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_0wql48y" sourceRef="Activity_0nwugoj" targetRef="Gateway_0urjjn3"/>
     <bpmn2:sequenceFlow id="Flow_0pdka1o" name="Some TIA patients, such as those who present with fluctuating or crescendo hemibody motor weakness, sensory loss, or speech difficulty" sourceRef="Gateway_1f59etw" targetRef="Activity_18mn4vn">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
@@ -128,7 +110,6 @@ symptom onset]]></drools:metaValue>
       </bpmn2:extensionElements>
     </bpmn2:sequenceFlow>
     <bpmn2:sequenceFlow id="Flow_1igvvs0" sourceRef="Gateway_0izv3u5" targetRef="Gateway_17d9e6n"/>
-    <bpmn2:sequenceFlow id="Flow_1iz17is" sourceRef="Activity_18mn4vn" targetRef="Gateway_0izv3u5"/>
     <bpmn2:sequenceFlow id="Flow_1ror77w" name="Else" sourceRef="Gateway_1f59etw" targetRef="Gateway_0izv3u5">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
@@ -136,6 +117,7 @@ symptom onset]]></drools:metaValue>
         </drools:metaData>
       </bpmn2:extensionElements>
     </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_1iz17is" sourceRef="Activity_18mn4vn" targetRef="Gateway_0izv3u5"/>
     <bpmn2:sequenceFlow id="Flow_1iumee0" sourceRef="Activity_06e0hxs" targetRef="Gateway_01prrg9"/>
     <bpmn2:sequenceFlow id="Flow_0n1opgi" sourceRef="Gateway_0xpywbd" targetRef="Activity_06e0hxs"/>
     <bpmn2:sequenceFlow id="Flow_11h61ra" name="If needed" sourceRef="Gateway_19ap300" targetRef="Activity_0wkp3es">
@@ -147,6 +129,7 @@ symptom onset]]></drools:metaValue>
     </bpmn2:sequenceFlow>
     <bpmn2:sequenceFlow id="Flow_036z0yl" sourceRef="Gateway_1n80g9l" targetRef="Gateway_19ap300"/>
     <bpmn2:sequenceFlow id="Flow_1u0fui9" sourceRef="Gateway_0o5mbyt" targetRef="Gateway_17d9e6n"/>
+    <bpmn2:sequenceFlow id="Flow_1n4cfy5" sourceRef="Activity_0wkp3es" targetRef="Gateway_0o5mbyt"/>
     <bpmn2:sequenceFlow id="Flow_0c6wtqq" name="Else" sourceRef="Gateway_19ap300" targetRef="Gateway_0o5mbyt">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
@@ -154,9 +137,8 @@ symptom onset]]></drools:metaValue>
         </drools:metaData>
       </bpmn2:extensionElements>
     </bpmn2:sequenceFlow>
-    <bpmn2:sequenceFlow id="Flow_1n4cfy5" sourceRef="Activity_0wkp3es" targetRef="Gateway_0o5mbyt"/>
-    <bpmn2:sequenceFlow id="Flow_0ptncv0" sourceRef="Gateway_0jfjj8f" targetRef="Activity_11p6hi8"/>
     <bpmn2:sequenceFlow id="Flow_041qbib" sourceRef="Gateway_0jfjj8f" targetRef="Activity_0dwd38r"/>
+    <bpmn2:sequenceFlow id="Flow_0ptncv0" sourceRef="Gateway_0jfjj8f" targetRef="Activity_11p6hi8"/>
     <bpmn2:sequenceFlow id="Flow_0br2iz8" name="If temperature is higher than 37.5 C" sourceRef="Gateway_0q27gcc" targetRef="Gateway_0jfjj8f">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
@@ -165,25 +147,8 @@ symptom onset]]></drools:metaValue>
       </bpmn2:extensionElements>
     </bpmn2:sequenceFlow>
     <bpmn2:sequenceFlow id="Flow_0iw9qfk" sourceRef="Gateway_0w50k03" targetRef="Gateway_1q7fvdo"/>
-    <bpmn2:sequenceFlow id="Flow_1u2n9j0" sourceRef="Activity_11p6hi8" targetRef="Gateway_0w50k03"/>
     <bpmn2:sequenceFlow id="Flow_0iyej3i" sourceRef="Activity_0dwd38r" targetRef="Gateway_0w50k03"/>
-    <bpmn2:sequenceFlow id="Flow_1oll5xg" name="if required" sourceRef="Gateway_04qyg2d" targetRef="Activity_1ghc4an">
-      <bpmn2:extensionElements>
-        <drools:metaData name="elementname">
-          <drools:metaValue><![CDATA[if required]]></drools:metaValue>
-        </drools:metaData>
-      </bpmn2:extensionElements>
-    </bpmn2:sequenceFlow>
-    <bpmn2:sequenceFlow id="Flow_10zxa8p" sourceRef="Gateway_0jfjj8f" targetRef="Gateway_04qyg2d"/>
-    <bpmn2:sequenceFlow id="Flow_186cs5m" sourceRef="Gateway_1uoiq0u" targetRef="Gateway_0w50k03"/>
-    <bpmn2:sequenceFlow id="Flow_0m7we44" name="Else" sourceRef="Gateway_04qyg2d" targetRef="Gateway_1uoiq0u">
-      <bpmn2:extensionElements>
-        <drools:metaData name="elementname">
-          <drools:metaValue><![CDATA[Else]]></drools:metaValue>
-        </drools:metaData>
-      </bpmn2:extensionElements>
-    </bpmn2:sequenceFlow>
-    <bpmn2:sequenceFlow id="Flow_19b545g" sourceRef="Activity_1ghc4an" targetRef="Gateway_1uoiq0u"/>
+    <bpmn2:sequenceFlow id="Flow_1u2n9j0" sourceRef="Activity_11p6hi8" targetRef="Gateway_0w50k03"/>
     <bpmn2:sequenceFlow id="Flow_0j8qnot" name="Patient has TIA with high-risk features" sourceRef="Gateway_0qnyged" targetRef="Gateway_0v0b82v">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
@@ -192,8 +157,15 @@ symptom onset]]></drools:metaValue>
       </bpmn2:extensionElements>
     </bpmn2:sequenceFlow>
     <bpmn2:sequenceFlow id="Flow_00mpubv" sourceRef="Gateway_1uzinu8" targetRef="Activity_0d6z69u"/>
-    <bpmn2:sequenceFlow id="Flow_1lsunev" sourceRef="Gateway_13hgxyn" targetRef="Gateway_1uzinu8"/>
     <bpmn2:sequenceFlow id="Flow_1wc1wjf" name="Patient has TIA with low-risk features" sourceRef="Gateway_0qnyged" targetRef="Gateway_1uzinu8">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Patient has TIA with low-risk features]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_1lsunev" sourceRef="Gateway_13hgxyn" targetRef="Gateway_1uzinu8"/>
+    <bpmn2:sequenceFlow id="Flow_0swrsod" name="Patient has TIA with low-risk features" sourceRef="Gateway_0laox4w" targetRef="Activity_1ikqh4n">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
           <drools:metaValue><![CDATA[Patient has TIA with low-risk features]]></drools:metaValue>
@@ -207,19 +179,12 @@ symptom onset]]></drools:metaValue>
         </drools:metaData>
       </bpmn2:extensionElements>
     </bpmn2:sequenceFlow>
-    <bpmn2:sequenceFlow id="Flow_0swrsod" name="Patient has TIA with low-risk features" sourceRef="Gateway_0laox4w" targetRef="Activity_1ikqh4n">
-      <bpmn2:extensionElements>
-        <drools:metaData name="elementname">
-          <drools:metaValue><![CDATA[Patient has TIA with low-risk features]]></drools:metaValue>
-        </drools:metaData>
-      </bpmn2:extensionElements>
-    </bpmn2:sequenceFlow>
     <bpmn2:sequenceFlow id="Flow_1bybr6j" sourceRef="Gateway_0w634w0" targetRef="Gateway_0laox4w"/>
     <bpmn2:sequenceFlow id="Flow_0gqxdp6" sourceRef="Gateway_0vuhiq1" targetRef="Gateway_17d9e6n"/>
-    <bpmn2:sequenceFlow id="Flow_1x4e1t2" sourceRef="Activity_1ikqh4n" targetRef="Gateway_0vuhiq1"/>
     <bpmn2:sequenceFlow id="Flow_0c6y60k" sourceRef="Activity_1sg5ww2" targetRef="Gateway_0vuhiq1"/>
-    <bpmn2:sequenceFlow id="Flow_00b1cv4" sourceRef="Gateway_13rt6m5" targetRef="Gateway_1f59etw"/>
+    <bpmn2:sequenceFlow id="Flow_1x4e1t2" sourceRef="Activity_1ikqh4n" targetRef="Gateway_0vuhiq1"/>
     <bpmn2:sequenceFlow id="Flow_0psorhp" sourceRef="Gateway_13rt6m5" targetRef="Gateway_0qnyged"/>
+    <bpmn2:sequenceFlow id="Flow_00b1cv4" sourceRef="Gateway_13rt6m5" targetRef="Gateway_1f59etw"/>
     <bpmn2:sequenceFlow id="Flow_1hqierb" sourceRef="Gateway_0xpywbd" targetRef="Gateway_13rt6m5"/>
     <bpmn2:sequenceFlow id="Flow_0ku1xje" sourceRef="Activity_0j4n94s" targetRef="Gateway_13hgxyn"/>
     <bpmn2:sequenceFlow id="Flow_1dq0paz" name="within 24 hours of initial presentation" sourceRef="Gateway_0v0b82v" targetRef="Activity_0j4n94s">
@@ -231,6 +196,59 @@ symptom onset]]></drools:metaValue>
     </bpmn2:sequenceFlow>
     <bpmn2:sequenceFlow id="Flow_0fhsdde" sourceRef="Activity_1c6s5um" targetRef="Gateway_13hgxyn"/>
     <bpmn2:sequenceFlow id="Flow_0cnxc37" sourceRef="Activity_1j89x2a" targetRef="Activity_1c6s5um"/>
+    <bpmn2:sequenceFlow id="Flow_04px7yh" name="required" sourceRef="Gateway_0ncegx6" targetRef="Activity_1ghc4an">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[required]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_0amwx6u" sourceRef="Gateway_0jfjj8f" targetRef="Gateway_0ncegx6"/>
+    <bpmn2:sequenceFlow id="Flow_0yratha" name="required" sourceRef="Gateway_1ttjvu3" targetRef="Activity_0nofi68">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[required]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_0rpmhgv" sourceRef="Gateway_0jfjj8f" targetRef="Gateway_1ttjvu3"/>
+    <bpmn2:sequenceFlow id="Flow_0g1by6c" sourceRef="Gateway_0mmwu53" targetRef="Gateway_0w50k03"/>
+    <bpmn2:sequenceFlow id="Flow_0f523cd" sourceRef="Activity_1ghc4an" targetRef="Gateway_0mmwu53"/>
+    <bpmn2:sequenceFlow id="Flow_0iggrth" name="else" sourceRef="Gateway_0ncegx6" targetRef="Gateway_0mmwu53">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[else]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_0y1zqza" sourceRef="Gateway_0u3mm9b" targetRef="Gateway_0w50k03"/>
+    <bpmn2:sequenceFlow id="Flow_0lgs3c2" sourceRef="Activity_0nofi68" targetRef="Gateway_0u3mm9b"/>
+    <bpmn2:sequenceFlow id="Flow_10nqijw" name="else" sourceRef="Gateway_1ttjvu3" targetRef="Gateway_0u3mm9b">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[else]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_06xiieo" sourceRef="Gateway_0yzvz1g" targetRef="Activity_16mzwfk"/>
+    <bpmn2:sequenceFlow id="Flow_1qe6l8o" name="If necessary such as for patients who cannot swallow  pills" sourceRef="Gateway_1s8splk" targetRef="Gateway_0yzvz1g">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[If necessary such as for patients who cannot swallow  pills]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_02o1wg5" sourceRef="Gateway_1hm4jr4" targetRef="Gateway_1sf04z5"/>
+    <bpmn2:sequenceFlow id="Flow_1tic5l4" sourceRef="Activity_16mzwfk" targetRef="Gateway_1hm4jr4"/>
+    <bpmn2:sequenceFlow id="Flow_02m1h8v" sourceRef="Activity_0u7plac" targetRef="Gateway_1hm4jr4"/>
+    <bpmn2:sequenceFlow id="Flow_0g91zyo" sourceRef="Gateway_0yzvz1g" targetRef="Activity_0u7plac"/>
+    <bpmn2:sequenceFlow id="Flow_0quqodi" sourceRef="Gateway_0urjjn3" targetRef="Activity_16jmzlf"/>
+    <bpmn2:sequenceFlow id="Flow_07i5yrb" sourceRef="Activity_1lidpod" targetRef="Gateway_1sf04z5"/>
+    <bpmn2:sequenceFlow id="Flow_0b37m54" sourceRef="Activity_19ytogb" targetRef="Activity_1lidpod"/>
+    <bpmn2:sequenceFlow id="Flow_0i7xf8p" sourceRef="Gateway_0urjjn3" targetRef="Activity_1rcplv3"/>
+    <bpmn2:sequenceFlow id="Flow_06qdfeh" sourceRef="Gateway_15npwp0" targetRef="Gateway_1sf04z5"/>
+    <bpmn2:sequenceFlow id="Flow_08ifd65" sourceRef="Activity_16jmzlf" targetRef="Gateway_15npwp0"/>
+    <bpmn2:sequenceFlow id="Flow_00sotrj" sourceRef="Activity_1rcplv3" targetRef="Gateway_15npwp0"/>
     <bpmn2:startEvent id="StartEvent_1" name="Start">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
@@ -320,14 +338,14 @@ symptom onset]]></drools:metaValue>
       <bpmn2:incoming>Flow_0ptncv0</bpmn2:incoming>
       <bpmn2:outgoing>Flow_1u2n9j0</bpmn2:outgoing>
     </bpmn2:task>
-    <bpmn2:task id="Activity_1ghc4an" name="initiate antipyretic and antimicrobial therapy">
+    <bpmn2:task id="Activity_1ghc4an" name="initiate antipyretic therapy">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
-          <drools:metaValue><![CDATA[initiate antipyretic and antimicrobial therapy]]></drools:metaValue>
+          <drools:metaValue><![CDATA[initiate antipyretic therapy]]></drools:metaValue>
         </drools:metaData>
       </bpmn2:extensionElements>
-      <bpmn2:incoming>Flow_1oll5xg</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_19b545g</bpmn2:outgoing>
+      <bpmn2:incoming>Flow_04px7yh</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0f523cd</bpmn2:outgoing>
     </bpmn2:task>
     <bpmn2:exclusiveGateway id="Gateway_1q7fvdo" gatewayDirection="Converging">
       <bpmn2:incoming>Flow_0iw9qfk</bpmn2:incoming>
@@ -408,7 +426,9 @@ symptom onset]]></drools:metaValue>
       <bpmn2:outgoing>Flow_155nghu</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
     <bpmn2:exclusiveGateway id="Gateway_1sf04z5" gatewayDirection="Converging">
-      <bpmn2:incoming>Flow_0mclt08</bpmn2:incoming>
+      <bpmn2:incoming>Flow_06qdfeh</bpmn2:incoming>
+      <bpmn2:incoming>Flow_07i5yrb</bpmn2:incoming>
+      <bpmn2:incoming>Flow_02o1wg5</bpmn2:incoming>
       <bpmn2:incoming>Flow_155nghu</bpmn2:incoming>
       <bpmn2:outgoing>Flow_015x8ox</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
@@ -427,59 +447,47 @@ symptom onset]]></drools:metaValue>
       <bpmn2:outgoing>Flow_0plv15t</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
     <bpmn2:exclusiveGateway id="Gateway_0w634w0" gatewayDirection="Converging">
-      <bpmn2:incoming>Flow_015x8ox</bpmn2:incoming>
       <bpmn2:incoming>Flow_1mmx492</bpmn2:incoming>
+      <bpmn2:incoming>Flow_015x8ox</bpmn2:incoming>
       <bpmn2:outgoing>Flow_1bybr6j</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
     <bpmn2:exclusiveGateway id="Gateway_1s8splk" gatewayDirection="Diverging">
       <bpmn2:incoming>Flow_1gc9326</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_0iqsgo2</bpmn2:outgoing>
-      <bpmn2:outgoing>Flow_1x8vu4l</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_1qe6l8o</bpmn2:outgoing>
       <bpmn2:outgoing>Flow_189ak0y</bpmn2:outgoing>
       <bpmn2:outgoing>Flow_17bydg9</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
-    <bpmn2:task id="Activity_0nwugoj" name="Aspirin (ASA) 160 mg as a loading dose, then a daily dose of 81–325 mg (usually 81 mg for maintenance)">
+    <bpmn2:task id="Activity_0nwugoj" name="Aspirin (ASA) 160 mg as a loading dose">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
-          <drools:metaValue><![CDATA[Aspirin (ASA) 160 mg as a loading dose, then a daily dose of 81–325 mg (usually 81 mg for maintenance)]]></drools:metaValue>
+          <drools:metaValue><![CDATA[Aspirin (ASA) 160 mg as a loading dose]]></drools:metaValue>
         </drools:metaData>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_17bydg9</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_06ggxi1</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0wql48y</bpmn2:outgoing>
     </bpmn2:task>
-    <bpmn2:task id="Activity_19ytogb" name="Clopidogrel 300 mg as a loading dose, followed by 75 mg daily.">
+    <bpmn2:task id="Activity_19ytogb" name="Clopidogrel 300 mg as a loading dose">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
-          <drools:metaValue><![CDATA[Clopidogrel 300 mg as a loading dose, followed by 75 mg daily.]]></drools:metaValue>
+          <drools:metaValue><![CDATA[Clopidogrel 300 mg as a loading dose]]></drools:metaValue>
         </drools:metaData>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_189ak0y</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_0kx5cqi</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0b37m54</bpmn2:outgoing>
     </bpmn2:task>
-    <bpmn2:task id="Activity_1n92f33" name="Extended-release Dipyridamole + Aspirin (Aggrenox) 200 mg Dipyridamole + 25 mg Aspirin twice daily (initial dose includes ASA 160 mg)">
-      <bpmn2:extensionElements>
-        <drools:metaData name="elementname">
-          <drools:metaValue><![CDATA[Extended-release Dipyridamole + Aspirin (Aggrenox) 200 mg Dipyridamole + 25 mg Aspirin twice daily (initial dose includes ASA 160 mg)]]></drools:metaValue>
-        </drools:metaData>
-      </bpmn2:extensionElements>
-      <bpmn2:incoming>Flow_1x8vu4l</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_111u94d</bpmn2:outgoing>
-    </bpmn2:task>
-    <bpmn2:exclusiveGateway id="Gateway_0urjjn3" gatewayDirection="Converging">
-      <bpmn2:incoming>Flow_0a9d6sl</bpmn2:incoming>
-      <bpmn2:incoming>Flow_06ggxi1</bpmn2:incoming>
-      <bpmn2:incoming>Flow_0kx5cqi</bpmn2:incoming>
-      <bpmn2:incoming>Flow_111u94d</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_0mclt08</bpmn2:outgoing>
+    <bpmn2:exclusiveGateway id="Gateway_0urjjn3" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0wql48y</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0i7xf8p</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0quqodi</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
-    <bpmn2:task id="Activity_16mzwfk" name="Rectal or gastric ASA should be offered">
+    <bpmn2:task id="Activity_16mzwfk" name="Gastric ASA should be offered">
       <bpmn2:extensionElements>
         <drools:metaData name="elementname">
-          <drools:metaValue><![CDATA[Rectal or gastric ASA should be offered]]></drools:metaValue>
+          <drools:metaValue><![CDATA[Gastric ASA should be offered]]></drools:metaValue>
         </drools:metaData>
       </bpmn2:extensionElements>
-      <bpmn2:incoming>Flow_0iqsgo2</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_0a9d6sl</bpmn2:outgoing>
+      <bpmn2:incoming>Flow_06xiieo</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1tic5l4</bpmn2:outgoing>
     </bpmn2:task>
     <bpmn2:exclusiveGateway id="Gateway_1f59etw" gatewayDirection="Diverging">
       <bpmn2:incoming>Flow_00b1cv4</bpmn2:incoming>
@@ -496,8 +504,8 @@ symptom onset]]></drools:metaValue>
       <bpmn2:outgoing>Flow_1iz17is</bpmn2:outgoing>
     </bpmn2:task>
     <bpmn2:exclusiveGateway id="Gateway_0izv3u5" gatewayDirection="Converging">
-      <bpmn2:incoming>Flow_1ror77w</bpmn2:incoming>
       <bpmn2:incoming>Flow_1iz17is</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1ror77w</bpmn2:incoming>
       <bpmn2:outgoing>Flow_1igvvs0</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
     <bpmn2:task id="Activity_06e0hxs" name="Perform glucose measurement">
@@ -515,56 +523,48 @@ symptom onset]]></drools:metaValue>
       <bpmn2:outgoing>Flow_11h61ra</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
     <bpmn2:exclusiveGateway id="Gateway_0o5mbyt" gatewayDirection="Converging">
-      <bpmn2:incoming>Flow_1n4cfy5</bpmn2:incoming>
       <bpmn2:incoming>Flow_0c6wtqq</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1n4cfy5</bpmn2:incoming>
       <bpmn2:outgoing>Flow_1u0fui9</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
     <bpmn2:parallelGateway id="Gateway_0jfjj8f" gatewayDirection="Diverging">
       <bpmn2:incoming>Flow_0br2iz8</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_10zxa8p</bpmn2:outgoing>
-      <bpmn2:outgoing>Flow_041qbib</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0rpmhgv</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0amwx6u</bpmn2:outgoing>
       <bpmn2:outgoing>Flow_0ptncv0</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_041qbib</bpmn2:outgoing>
     </bpmn2:parallelGateway>
     <bpmn2:parallelGateway id="Gateway_0w50k03" gatewayDirection="Converging">
-      <bpmn2:incoming>Flow_186cs5m</bpmn2:incoming>
-      <bpmn2:incoming>Flow_0iyej3i</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0y1zqza</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0g1by6c</bpmn2:incoming>
       <bpmn2:incoming>Flow_1u2n9j0</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0iyej3i</bpmn2:incoming>
       <bpmn2:outgoing>Flow_0iw9qfk</bpmn2:outgoing>
     </bpmn2:parallelGateway>
-    <bpmn2:exclusiveGateway id="Gateway_04qyg2d" gatewayDirection="Diverging">
-      <bpmn2:incoming>Flow_10zxa8p</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_0m7we44</bpmn2:outgoing>
-      <bpmn2:outgoing>Flow_1oll5xg</bpmn2:outgoing>
-    </bpmn2:exclusiveGateway>
-    <bpmn2:exclusiveGateway id="Gateway_1uoiq0u" gatewayDirection="Converging">
-      <bpmn2:incoming>Flow_19b545g</bpmn2:incoming>
-      <bpmn2:incoming>Flow_0m7we44</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_186cs5m</bpmn2:outgoing>
-    </bpmn2:exclusiveGateway>
     <bpmn2:exclusiveGateway id="Gateway_0qnyged" gatewayDirection="Diverging">
       <bpmn2:incoming>Flow_0psorhp</bpmn2:incoming>
       <bpmn2:outgoing>Flow_1wc1wjf</bpmn2:outgoing>
       <bpmn2:outgoing>Flow_0j8qnot</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
     <bpmn2:exclusiveGateway id="Gateway_1uzinu8" gatewayDirection="Converging">
-      <bpmn2:incoming>Flow_1wc1wjf</bpmn2:incoming>
       <bpmn2:incoming>Flow_1lsunev</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1wc1wjf</bpmn2:incoming>
       <bpmn2:outgoing>Flow_00mpubv</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
     <bpmn2:exclusiveGateway id="Gateway_0laox4w" gatewayDirection="Diverging">
       <bpmn2:incoming>Flow_1bybr6j</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_0swrsod</bpmn2:outgoing>
       <bpmn2:outgoing>Flow_0hvunst</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0swrsod</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
     <bpmn2:exclusiveGateway id="Gateway_0vuhiq1" gatewayDirection="Converging">
-      <bpmn2:incoming>Flow_0c6y60k</bpmn2:incoming>
       <bpmn2:incoming>Flow_1x4e1t2</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0c6y60k</bpmn2:incoming>
       <bpmn2:outgoing>Flow_0gqxdp6</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
     <bpmn2:parallelGateway id="Gateway_13rt6m5" gatewayDirection="Diverging">
       <bpmn2:incoming>Flow_1hqierb</bpmn2:incoming>
-      <bpmn2:outgoing>Flow_0psorhp</bpmn2:outgoing>
       <bpmn2:outgoing>Flow_00b1cv4</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0psorhp</bpmn2:outgoing>
     </bpmn2:parallelGateway>
     <bpmn2:task id="Activity_0j4n94s" name="patient should be referred to an outpatient clinic with stroke-prevention services">
       <bpmn2:extensionElements>
@@ -584,9 +584,125 @@ symptom onset]]></drools:metaValue>
       <bpmn2:incoming>Flow_0cnxc37</bpmn2:incoming>
       <bpmn2:outgoing>Flow_0fhsdde</bpmn2:outgoing>
     </bpmn2:task>
+    <bpmn2:task id="Activity_0nofi68" name="initiate antimicrobial therapy">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[initiate antimicrobial therapy]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0yratha</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0lgs3c2</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_0ncegx6" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0amwx6u</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0iggrth</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_04px7yh</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_1ttjvu3" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0rpmhgv</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_10nqijw</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0yratha</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_0mmwu53" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_0iggrth</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0f523cd</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0g1by6c</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_0u3mm9b" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_10nqijw</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0lgs3c2</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0y1zqza</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_0yzvz1g" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_1qe6l8o</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0g91zyo</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_06xiieo</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_1hm4jr4" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_02m1h8v</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1tic5l4</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_02o1wg5</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:task id="Activity_0u7plac" name="Rectal ASA should be offered">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Rectal ASA should be offered]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0g91zyo</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_02m1h8v</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_16jmzlf" name="Enteric coated ASA (81–325 mg) daily">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Enteric coated ASA (81–325 mg) daily]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0quqodi</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_08ifd65</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_1lidpod" name="Continue with Clopidogrel 75 mg daily">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Continue with Clopidogrel 75 mg daily]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0b37m54</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_07i5yrb</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_1rcplv3" name="Extended-release dipyridamole 200 mg/ASA 25 mg bid">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Extended-release dipyridamole 200 mg/ASA 25 mg bid]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0i7xf8p</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_00sotrj</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_15npwp0" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_00sotrj</bpmn2:incoming>
+      <bpmn2:incoming>Flow_08ifd65</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_06qdfeh</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
   </bpmn2:process>
   <bpmndi:BPMNDiagram>
     <bpmndi:BPMNPlane bpmnElement="Stroke2">
+      <bpmndi:BPMNShape id="shape_Gateway_15npwp0" bpmnElement="Gateway_15npwp0">
+        <dc:Bounds height="56" width="56" x="860" y="-305"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_1rcplv3" bpmnElement="Activity_1rcplv3">
+        <dc:Bounds height="80" width="335" x="447" y="-210"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_1lidpod" bpmnElement="Activity_1lidpod">
+        <dc:Bounds height="80" width="230" x="300" y="-100"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_16jmzlf" bpmnElement="Activity_16jmzlf">
+        <dc:Bounds height="80" width="263" x="483" y="-320"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_0u7plac" bpmnElement="Activity_0u7plac">
+        <dc:Bounds height="80" width="220" x="285" y="10"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1hm4jr4" bpmnElement="Gateway_1hm4jr4">
+        <dc:Bounds height="56" width="56" x="590" y="25"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0yzvz1g" bpmnElement="Gateway_0yzvz1g">
+        <dc:Bounds height="56" width="56" x="150" y="25"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0u3mm9b" bpmnElement="Gateway_0u3mm9b">
+        <dc:Bounds height="56" width="56" x="-505" y="-635"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0mmwu53" bpmnElement="Gateway_0mmwu53">
+        <dc:Bounds height="56" width="56" x="-505" y="-765"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1ttjvu3" bpmnElement="Gateway_1ttjvu3">
+        <dc:Bounds height="56" width="56" x="-905" y="-635"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0ncegx6" bpmnElement="Gateway_0ncegx6">
+        <dc:Bounds height="56" width="56" x="-905" y="-765"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_0nofi68" bpmnElement="Activity_0nofi68">
+        <dc:Bounds height="80" width="160" x="-760" y="-650"/>
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_1c6s5um" bpmnElement="Activity_1c6s5um">
         <dc:Bounds height="139" width="320" x="-1290" y="-402"/>
       </bpmndi:BPMNShape>
@@ -597,10 +713,10 @@ symptom onset]]></drools:metaValue>
         <dc:Bounds height="56" width="56" x="-2225" y="-133"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_0vuhiq1" bpmnElement="Gateway_0vuhiq1">
-        <dc:Bounds height="56" width="56" x="1375" y="-295"/>
+        <dc:Bounds height="56" width="56" x="1810" y="-295"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_0laox4w" bpmnElement="Gateway_0laox4w">
-        <dc:Bounds height="56" width="56" x="715" y="-305"/>
+        <dc:Bounds height="56" width="56" x="1150" y="-305"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_1uzinu8" bpmnElement="Gateway_1uzinu8">
         <dc:Bounds height="56" width="56" x="-745" y="-55"/>
@@ -608,26 +724,20 @@ symptom onset]]></drools:metaValue>
       <bpmndi:BPMNShape id="shape_Gateway_0qnyged" bpmnElement="Gateway_0qnyged">
         <dc:Bounds height="56" width="56" x="-2075" y="-248"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="shape_Gateway_1uoiq0u" bpmnElement="Gateway_1uoiq0u">
-        <dc:Bounds height="56" width="56" x="-505" y="-705"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="shape_Gateway_04qyg2d" bpmnElement="Gateway_04qyg2d">
-        <dc:Bounds height="56" width="56" x="-905" y="-705"/>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_0w50k03" bpmnElement="Gateway_0w50k03">
-        <dc:Bounds height="56" width="56" x="-445" y="-825"/>
+        <dc:Bounds height="56" width="56" x="-415" y="-875"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_0jfjj8f" bpmnElement="Gateway_0jfjj8f">
-        <dc:Bounds height="56" width="56" x="-975" y="-825"/>
+        <dc:Bounds height="56" width="56" x="-975" y="-875"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_0o5mbyt" bpmnElement="Gateway_0o5mbyt">
-        <dc:Bounds height="56" width="56" x="-845" y="-1115"/>
+        <dc:Bounds height="56" width="56" x="-845" y="-1195"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_19ap300" bpmnElement="Gateway_19ap300">
-        <dc:Bounds height="56" width="56" x="-1305" y="-1115"/>
+        <dc:Bounds height="56" width="56" x="-1305" y="-1195"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_06e0hxs" bpmnElement="Activity_06e0hxs">
-        <dc:Bounds height="80" width="200" x="-2220" y="-1130"/>
+        <dc:Bounds height="80" width="200" x="-2220" y="-1210"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_0izv3u5" bpmnElement="Gateway_0izv3u5">
         <dc:Bounds height="56" width="56" x="-995" y="305"/>
@@ -639,34 +749,31 @@ symptom onset]]></drools:metaValue>
         <dc:Bounds height="56" width="56" x="-2085" y="305"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_16mzwfk" bpmnElement="Activity_16mzwfk">
-        <dc:Bounds height="80" width="260" x="130" y="10"/>
+        <dc:Bounds height="80" width="220" x="285" y="110"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_0urjjn3" bpmnElement="Gateway_0urjjn3">
-        <dc:Bounds height="56" width="56" x="445" y="-305"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="shape_Activity_1n92f33" bpmnElement="Activity_1n92f33">
-        <dc:Bounds height="80" width="380" x="10" y="-100"/>
+        <dc:Bounds height="56" width="56" x="310" y="-305"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_19ytogb" bpmnElement="Activity_19ytogb">
-        <dc:Bounds height="80" width="380" x="10" y="-210"/>
+        <dc:Bounds height="80" width="220" x="15" y="-100"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_0nwugoj" bpmnElement="Activity_0nwugoj">
-        <dc:Bounds height="80" width="380" x="10" y="-320"/>
+        <dc:Bounds height="80" width="230" x="10" y="-320"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_1s8splk" bpmnElement="Gateway_1s8splk">
         <dc:Bounds height="56" width="56" x="-115" y="-305"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_0w634w0" bpmnElement="Gateway_0w634w0">
-        <dc:Bounds height="56" width="56" x="625" y="-305"/>
+        <dc:Bounds height="56" width="56" x="1060" y="-305"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_1vbjyd9" bpmnElement="Gateway_1vbjyd9">
         <dc:Bounds height="56" width="56" x="-535" y="-425"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_1ikqh4n" bpmnElement="Activity_1ikqh4n">
-        <dc:Bounds height="140" width="340" x="970" y="-270"/>
+        <dc:Bounds height="140" width="340" x="1405" y="-270"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_1sf04z5" bpmnElement="Gateway_1sf04z5">
-        <dc:Bounds height="56" width="56" x="525" y="-305"/>
+        <dc:Bounds height="56" width="56" x="960" y="-305"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_0qe8owo" bpmnElement="Gateway_0qe8owo">
         <dc:Bounds height="56" width="56" x="-385" y="-305"/>
@@ -690,46 +797,46 @@ symptom onset]]></drools:metaValue>
         <dc:Bounds height="56" width="56" x="-1935" y="-365"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_1sg5ww2" bpmnElement="Activity_1sg5ww2">
-        <dc:Bounds height="80" width="260" x="980" y="-380"/>
+        <dc:Bounds height="80" width="260" x="1415" y="-380"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_19y0anb" bpmnElement="Activity_19y0anb">
-        <dc:Bounds height="130" width="307" x="1596" y="-655"/>
+        <dc:Bounds height="130" width="307" x="2031" y="-655"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_1q7fvdo" bpmnElement="Gateway_1q7fvdo">
-        <dc:Bounds height="56" width="56" x="-355" y="-825"/>
+        <dc:Bounds height="56" width="56" x="-325" y="-875"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_1ghc4an" bpmnElement="Activity_1ghc4an">
-        <dc:Bounds height="80" width="160" x="-760" y="-720"/>
+        <dc:Bounds height="80" width="160" x="-760" y="-780"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_11p6hi8" bpmnElement="Activity_11p6hi8">
-        <dc:Bounds height="80" width="160" x="-760" y="-840"/>
+        <dc:Bounds height="80" width="160" x="-760" y="-890"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_0dwd38r" bpmnElement="Activity_0dwd38r">
-        <dc:Bounds height="80" width="160" x="-760" y="-960"/>
+        <dc:Bounds height="80" width="160" x="-760" y="-1010"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_0q27gcc" bpmnElement="Gateway_0q27gcc">
-        <dc:Bounds height="56" width="56" x="-1185" y="-825"/>
+        <dc:Bounds height="56" width="56" x="-1185" y="-875"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_11aod7z" bpmnElement="Activity_11aod7z">
-        <dc:Bounds height="80" width="340" x="-1840" y="-840"/>
+        <dc:Bounds height="80" width="340" x="-1840" y="-890"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_1xq5evs" bpmnElement="Activity_1xq5evs">
-        <dc:Bounds height="80" width="200" x="-1700" y="-1020"/>
+        <dc:Bounds height="80" width="200" x="-1700" y="-1100"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Event_1dr1e1y" bpmnElement="Event_1dr1e1y">
-        <dc:Bounds height="56" width="56" x="1972" y="-608"/>
+        <dc:Bounds height="56" width="56" x="2407" y="-608"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_17d9e6n" bpmnElement="Gateway_17d9e6n">
-        <dc:Bounds height="56" width="56" x="1504" y="-615"/>
+        <dc:Bounds height="56" width="56" x="1939" y="-615"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_1n80g9l" bpmnElement="Gateway_1n80g9l">
-        <dc:Bounds height="56" width="56" x="-1460" y="-1115"/>
+        <dc:Bounds height="56" width="56" x="-1460" y="-1195"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Activity_0wkp3es" bpmnElement="Activity_0wkp3es">
-        <dc:Bounds height="80" width="200" x="-1120" y="-1040"/>
+        <dc:Bounds height="80" width="200" x="-1120" y="-1120"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_01prrg9" bpmnElement="Gateway_01prrg9">
-        <dc:Bounds height="56" width="56" x="-1895" y="-1115"/>
+        <dc:Bounds height="56" width="56" x="-1895" y="-1195"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape_Gateway_0xpywbd" bpmnElement="Gateway_0xpywbd">
         <dc:Bounds height="56" width="56" x="-2295" y="-605"/>
@@ -737,6 +844,113 @@ symptom onset]]></drools:metaValue>
       <bpmndi:BPMNShape id="shape_StartEvent_1" bpmnElement="StartEvent_1">
         <dc:Bounds height="56" width="56" x="-2398" y="-598"/>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1rcplv3_to_shape_Gateway_15npwp0" bpmnElement="Flow_00sotrj">
+        <di:waypoint x="782" y="-170"/>
+        <di:waypoint x="885" y="-170"/>
+        <di:waypoint x="885" y="-255"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_16jmzlf_to_shape_Gateway_15npwp0" bpmnElement="Flow_08ifd65">
+        <di:waypoint x="746" y="-280"/>
+        <di:waypoint x="860" y="-280"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_15npwp0_to_shape_Gateway_1sf04z5" bpmnElement="Flow_06qdfeh">
+        <di:waypoint x="910" y="-280"/>
+        <di:waypoint x="960" y="-280"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0urjjn3_to_shape_Activity_1rcplv3" bpmnElement="Flow_0i7xf8p">
+        <di:waypoint x="335" y="-255"/>
+        <di:waypoint x="335" y="-170"/>
+        <di:waypoint x="447" y="-170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_19ytogb_to_shape_Activity_1lidpod" bpmnElement="Flow_0b37m54">
+        <di:waypoint x="235" y="-60"/>
+        <di:waypoint x="300" y="-60"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1lidpod_to_shape_Gateway_1sf04z5" bpmnElement="Flow_07i5yrb">
+        <di:waypoint x="530" y="-60"/>
+        <di:waypoint x="985" y="-60"/>
+        <di:waypoint x="985" y="-255"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0urjjn3_to_shape_Activity_16jmzlf" bpmnElement="Flow_0quqodi">
+        <di:waypoint x="360" y="-280"/>
+        <di:waypoint x="483" y="-280"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0yzvz1g_to_shape_Activity_0u7plac" bpmnElement="Flow_0g91zyo">
+        <di:waypoint x="200" y="50"/>
+        <di:waypoint x="285" y="50"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0u7plac_to_shape_Gateway_1hm4jr4" bpmnElement="Flow_02m1h8v">
+        <di:waypoint x="505" y="50"/>
+        <di:waypoint x="590" y="50"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_16mzwfk_to_shape_Gateway_1hm4jr4" bpmnElement="Flow_1tic5l4">
+        <di:waypoint x="505" y="150"/>
+        <di:waypoint x="615" y="150"/>
+        <di:waypoint x="615" y="75"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1hm4jr4_to_shape_Gateway_1sf04z5" bpmnElement="Flow_02o1wg5">
+        <di:waypoint x="640" y="50"/>
+        <di:waypoint x="985" y="50"/>
+        <di:waypoint x="985" y="-255"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1s8splk_to_shape_Gateway_0yzvz1g" bpmnElement="Flow_1qe6l8o">
+        <di:waypoint x="-90" y="-255"/>
+        <di:waypoint x="-90" y="50"/>
+        <di:waypoint x="150" y="50"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0yzvz1g_to_shape_Activity_16mzwfk" bpmnElement="Flow_06xiieo">
+        <di:waypoint x="175" y="75"/>
+        <di:waypoint x="175" y="150"/>
+        <di:waypoint x="285" y="150"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1ttjvu3_to_shape_Gateway_0u3mm9b" bpmnElement="Flow_10nqijw">
+        <di:waypoint x="-880" y="-585"/>
+        <di:waypoint x="-880" y="-550"/>
+        <di:waypoint x="-480" y="-550"/>
+        <di:waypoint x="-480" y="-585"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0nofi68_to_shape_Gateway_0u3mm9b" bpmnElement="Flow_0lgs3c2">
+        <di:waypoint x="-600" y="-610"/>
+        <di:waypoint x="-505" y="-610"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0u3mm9b_to_shape_Gateway_0w50k03" bpmnElement="Flow_0y1zqza">
+        <di:waypoint x="-455" y="-610"/>
+        <di:waypoint x="-390" y="-610"/>
+        <di:waypoint x="-390" y="-825"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0ncegx6_to_shape_Gateway_0mmwu53" bpmnElement="Flow_0iggrth">
+        <di:waypoint x="-880" y="-715"/>
+        <di:waypoint x="-880" y="-680"/>
+        <di:waypoint x="-480" y="-680"/>
+        <di:waypoint x="-480" y="-715"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1ghc4an_to_shape_Gateway_0mmwu53" bpmnElement="Flow_0f523cd">
+        <di:waypoint x="-600" y="-740"/>
+        <di:waypoint x="-505" y="-740"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0mmwu53_to_shape_Gateway_0w50k03" bpmnElement="Flow_0g1by6c">
+        <di:waypoint x="-455" y="-740"/>
+        <di:waypoint x="-390" y="-740"/>
+        <di:waypoint x="-390" y="-825"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0jfjj8f_to_shape_Gateway_1ttjvu3" bpmnElement="Flow_0rpmhgv">
+        <di:waypoint x="-950" y="-825"/>
+        <di:waypoint x="-950" y="-610"/>
+        <di:waypoint x="-905" y="-610"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1ttjvu3_to_shape_Activity_0nofi68" bpmnElement="Flow_0yratha">
+        <di:waypoint x="-855" y="-610"/>
+        <di:waypoint x="-760" y="-610"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0jfjj8f_to_shape_Gateway_0ncegx6" bpmnElement="Flow_0amwx6u">
+        <di:waypoint x="-950" y="-825"/>
+        <di:waypoint x="-950" y="-740"/>
+        <di:waypoint x="-905" y="-740"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0ncegx6_to_shape_Activity_1ghc4an" bpmnElement="Flow_04px7yh">
+        <di:waypoint x="-855" y="-740"/>
+        <di:waypoint x="-760" y="-740"/>
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Activity_1j89x2a_to_shape_Activity_1c6s5um" bpmnElement="Flow_0cnxc37">
         <di:waypoint x="-1340" y="-332"/>
         <di:waypoint x="-1290" y="-332"/>
@@ -760,55 +974,55 @@ symptom onset]]></drools:metaValue>
         <di:waypoint x="-2270" y="-108"/>
         <di:waypoint x="-2225" y="-108"/>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_13rt6m5_to_shape_Gateway_0qnyged" bpmnElement="Flow_0psorhp">
-        <di:waypoint x="-2200" y="-133"/>
-        <di:waypoint x="-2200" y="-223"/>
-        <di:waypoint x="-2075" y="-223"/>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_13rt6m5_to_shape_Gateway_1f59etw" bpmnElement="Flow_00b1cv4">
         <di:waypoint x="-2200" y="-83"/>
         <di:waypoint x="-2200" y="330"/>
         <di:waypoint x="-2085" y="330"/>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Activity_1sg5ww2_to_shape_Gateway_0vuhiq1" bpmnElement="Flow_0c6y60k">
-        <di:waypoint x="1240" y="-340"/>
-        <di:waypoint x="1400" y="-340"/>
-        <di:waypoint x="1400" y="-295"/>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_13rt6m5_to_shape_Gateway_0qnyged" bpmnElement="Flow_0psorhp">
+        <di:waypoint x="-2200" y="-133"/>
+        <di:waypoint x="-2200" y="-223"/>
+        <di:waypoint x="-2075" y="-223"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Activity_1ikqh4n_to_shape_Gateway_0vuhiq1" bpmnElement="Flow_1x4e1t2">
-        <di:waypoint x="1310" y="-200"/>
-        <di:waypoint x="1400" y="-200"/>
-        <di:waypoint x="1400" y="-245"/>
+        <di:waypoint x="1745" y="-200"/>
+        <di:waypoint x="1835" y="-200"/>
+        <di:waypoint x="1835" y="-245"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1sg5ww2_to_shape_Gateway_0vuhiq1" bpmnElement="Flow_0c6y60k">
+        <di:waypoint x="1675" y="-340"/>
+        <di:waypoint x="1835" y="-340"/>
+        <di:waypoint x="1835" y="-295"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0vuhiq1_to_shape_Gateway_17d9e6n" bpmnElement="Flow_0gqxdp6">
-        <di:waypoint x="1425" y="-270"/>
-        <di:waypoint x="1529" y="-270"/>
-        <di:waypoint x="1529" y="-565"/>
+        <di:waypoint x="1860" y="-270"/>
+        <di:waypoint x="1964" y="-270"/>
+        <di:waypoint x="1964" y="-565"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0w634w0_to_shape_Gateway_0laox4w" bpmnElement="Flow_1bybr6j">
-        <di:waypoint x="675" y="-280"/>
-        <di:waypoint x="715" y="-280"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_0laox4w_to_shape_Activity_1ikqh4n" bpmnElement="Flow_0swrsod">
-        <di:waypoint x="740" y="-255"/>
-        <di:waypoint x="740" y="-200"/>
-        <di:waypoint x="970" y="-200"/>
+        <di:waypoint x="1110" y="-280"/>
+        <di:waypoint x="1150" y="-280"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0laox4w_to_shape_Activity_1sg5ww2" bpmnElement="Flow_0hvunst">
-        <di:waypoint x="740" y="-305"/>
-        <di:waypoint x="740" y="-340"/>
-        <di:waypoint x="980" y="-340"/>
+        <di:waypoint x="1175" y="-305"/>
+        <di:waypoint x="1175" y="-340"/>
+        <di:waypoint x="1415" y="-340"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0laox4w_to_shape_Activity_1ikqh4n" bpmnElement="Flow_0swrsod">
+        <di:waypoint x="1175" y="-255"/>
+        <di:waypoint x="1175" y="-200"/>
+        <di:waypoint x="1405" y="-200"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_13hgxyn_to_shape_Gateway_1uzinu8" bpmnElement="Flow_1lsunev">
+        <di:waypoint x="-795" y="-332"/>
+        <di:waypoint x="-720" y="-332"/>
+        <di:waypoint x="-720" y="-55"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0qnyged_to_shape_Gateway_1uzinu8" bpmnElement="Flow_1wc1wjf">
         <di:waypoint x="-2050" y="-198"/>
         <di:waypoint x="-2050" y="110"/>
         <di:waypoint x="-720" y="110"/>
         <di:waypoint x="-720" y="-5"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_13hgxyn_to_shape_Gateway_1uzinu8" bpmnElement="Flow_1lsunev">
-        <di:waypoint x="-795" y="-332"/>
-        <di:waypoint x="-720" y="-332"/>
-        <di:waypoint x="-720" y="-55"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_1uzinu8_to_shape_Activity_0d6z69u" bpmnElement="Flow_00mpubv">
         <di:waypoint x="-695" y="-30"/>
@@ -819,87 +1033,67 @@ symptom onset]]></drools:metaValue>
         <di:waypoint x="-2050" y="-340"/>
         <di:waypoint x="-1935" y="-340"/>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Activity_1ghc4an_to_shape_Gateway_1uoiq0u" bpmnElement="Flow_19b545g">
-        <di:waypoint x="-600" y="-680"/>
-        <di:waypoint x="-505" y="-680"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_04qyg2d_to_shape_Gateway_1uoiq0u" bpmnElement="Flow_0m7we44">
-        <di:waypoint x="-880" y="-655"/>
-        <di:waypoint x="-880" y="-590"/>
-        <di:waypoint x="-480" y="-590"/>
-        <di:waypoint x="-480" y="-655"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_1uoiq0u_to_shape_Gateway_0w50k03" bpmnElement="Flow_186cs5m">
-        <di:waypoint x="-455" y="-680"/>
-        <di:waypoint x="-420" y="-680"/>
-        <di:waypoint x="-420" y="-775"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_0jfjj8f_to_shape_Gateway_04qyg2d" bpmnElement="Flow_10zxa8p">
-        <di:waypoint x="-950" y="-775"/>
-        <di:waypoint x="-950" y="-680"/>
-        <di:waypoint x="-905" y="-680"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_04qyg2d_to_shape_Activity_1ghc4an" bpmnElement="Flow_1oll5xg">
-        <di:waypoint x="-855" y="-680"/>
-        <di:waypoint x="-760" y="-680"/>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_11p6hi8_to_shape_Gateway_0w50k03" bpmnElement="Flow_1u2n9j0">
+        <di:waypoint x="-600" y="-850"/>
+        <di:waypoint x="-415" y="-850"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Activity_0dwd38r_to_shape_Gateway_0w50k03" bpmnElement="Flow_0iyej3i">
-        <di:waypoint x="-600" y="-920"/>
-        <di:waypoint x="-420" y="-920"/>
-        <di:waypoint x="-420" y="-825"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Activity_11p6hi8_to_shape_Gateway_0w50k03" bpmnElement="Flow_1u2n9j0">
-        <di:waypoint x="-600" y="-800"/>
-        <di:waypoint x="-445" y="-800"/>
+        <di:waypoint x="-600" y="-970"/>
+        <di:waypoint x="-390" y="-970"/>
+        <di:waypoint x="-390" y="-875"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0w50k03_to_shape_Gateway_1q7fvdo" bpmnElement="Flow_0iw9qfk">
-        <di:waypoint x="-395" y="-800"/>
-        <di:waypoint x="-355" y="-800"/>
+        <di:waypoint x="-365" y="-850"/>
+        <di:waypoint x="-325" y="-850"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0q27gcc_to_shape_Gateway_0jfjj8f" bpmnElement="Flow_0br2iz8">
-        <di:waypoint x="-1135" y="-800"/>
-        <di:waypoint x="-975" y="-800"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_0jfjj8f_to_shape_Activity_0dwd38r" bpmnElement="Flow_041qbib">
-        <di:waypoint x="-950" y="-825"/>
-        <di:waypoint x="-950" y="-920"/>
-        <di:waypoint x="-760" y="-920"/>
+        <di:waypoint x="-1135" y="-850"/>
+        <di:waypoint x="-975" y="-850"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0jfjj8f_to_shape_Activity_11p6hi8" bpmnElement="Flow_0ptncv0">
-        <di:waypoint x="-925" y="-800"/>
-        <di:waypoint x="-760" y="-800"/>
+        <di:waypoint x="-925" y="-850"/>
+        <di:waypoint x="-760" y="-850"/>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Activity_0wkp3es_to_shape_Gateway_0o5mbyt" bpmnElement="Flow_1n4cfy5">
-        <di:waypoint x="-920" y="-1000"/>
-        <di:waypoint x="-820" y="-1000"/>
-        <di:waypoint x="-820" y="-1065"/>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0jfjj8f_to_shape_Activity_0dwd38r" bpmnElement="Flow_041qbib">
+        <di:waypoint x="-950" y="-875"/>
+        <di:waypoint x="-950" y="-970"/>
+        <di:waypoint x="-760" y="-970"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_19ap300_to_shape_Gateway_0o5mbyt" bpmnElement="Flow_0c6wtqq">
-        <di:waypoint x="-1255" y="-1090"/>
-        <di:waypoint x="-845" y="-1090"/>
+        <di:waypoint x="-1255" y="-1170"/>
+        <di:waypoint x="-845" y="-1170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0wkp3es_to_shape_Gateway_0o5mbyt" bpmnElement="Flow_1n4cfy5">
+        <di:waypoint x="-920" y="-1080"/>
+        <di:waypoint x="-820" y="-1080"/>
+        <di:waypoint x="-820" y="-1145"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0o5mbyt_to_shape_Gateway_17d9e6n" bpmnElement="Flow_1u0fui9">
-        <di:waypoint x="-795" y="-1090"/>
-        <di:waypoint x="1529" y="-1090"/>
-        <di:waypoint x="1529" y="-615"/>
+        <di:waypoint x="-795" y="-1170"/>
+        <di:waypoint x="1964" y="-1170"/>
+        <di:waypoint x="1964" y="-615"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_1n80g9l_to_shape_Gateway_19ap300" bpmnElement="Flow_036z0yl">
-        <di:waypoint x="-1410" y="-1090"/>
-        <di:waypoint x="-1305" y="-1090"/>
+        <di:waypoint x="-1410" y="-1170"/>
+        <di:waypoint x="-1305" y="-1170"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_19ap300_to_shape_Activity_0wkp3es" bpmnElement="Flow_11h61ra">
-        <di:waypoint x="-1280" y="-1065"/>
-        <di:waypoint x="-1280" y="-1000"/>
-        <di:waypoint x="-1120" y="-1000"/>
+        <di:waypoint x="-1280" y="-1145"/>
+        <di:waypoint x="-1280" y="-1080"/>
+        <di:waypoint x="-1120" y="-1080"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0xpywbd_to_shape_Activity_06e0hxs" bpmnElement="Flow_0n1opgi">
         <di:waypoint x="-2270" y="-605"/>
-        <di:waypoint x="-2270" y="-1090"/>
-        <di:waypoint x="-2220" y="-1090"/>
+        <di:waypoint x="-2270" y="-1170"/>
+        <di:waypoint x="-2220" y="-1170"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Activity_06e0hxs_to_shape_Gateway_01prrg9" bpmnElement="Flow_1iumee0">
-        <di:waypoint x="-2020" y="-1090"/>
-        <di:waypoint x="-1895" y="-1090"/>
+        <di:waypoint x="-2020" y="-1170"/>
+        <di:waypoint x="-1895" y="-1170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_18mn4vn_to_shape_Gateway_0izv3u5" bpmnElement="Flow_1iz17is">
+        <di:waypoint x="-1075" y="330"/>
+        <di:waypoint x="-995" y="330"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_1f59etw_to_shape_Gateway_0izv3u5" bpmnElement="Flow_1ror77w">
         <di:waypoint x="-2060" y="305"/>
@@ -907,56 +1101,23 @@ symptom onset]]></drools:metaValue>
         <di:waypoint x="-970" y="190"/>
         <di:waypoint x="-970" y="305"/>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Activity_18mn4vn_to_shape_Gateway_0izv3u5" bpmnElement="Flow_1iz17is">
-        <di:waypoint x="-1075" y="330"/>
-        <di:waypoint x="-995" y="330"/>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0izv3u5_to_shape_Gateway_17d9e6n" bpmnElement="Flow_1igvvs0">
         <di:waypoint x="-945" y="330"/>
-        <di:waypoint x="1529" y="330"/>
-        <di:waypoint x="1529" y="-565"/>
+        <di:waypoint x="1964" y="330"/>
+        <di:waypoint x="1964" y="-565"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_1f59etw_to_shape_Activity_18mn4vn" bpmnElement="Flow_0pdka1o">
         <di:waypoint x="-2035" y="330"/>
         <di:waypoint x="-1605" y="330"/>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_1s8splk_to_shape_Activity_16mzwfk" bpmnElement="Flow_0iqsgo2">
-        <di:waypoint x="-90" y="-255"/>
-        <di:waypoint x="-90" y="50"/>
-        <di:waypoint x="130" y="50"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Activity_16mzwfk_to_shape_Gateway_0urjjn3" bpmnElement="Flow_0a9d6sl">
-        <di:waypoint x="390" y="50"/>
-        <di:waypoint x="470" y="50"/>
-        <di:waypoint x="470" y="-255"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Activity_0nwugoj_to_shape_Gateway_0urjjn3" bpmnElement="Flow_06ggxi1">
-        <di:waypoint x="390" y="-280"/>
-        <di:waypoint x="445" y="-280"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Activity_19ytogb_to_shape_Gateway_0urjjn3" bpmnElement="Flow_0kx5cqi">
-        <di:waypoint x="390" y="-170"/>
-        <di:waypoint x="470" y="-170"/>
-        <di:waypoint x="470" y="-255"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Activity_1n92f33_to_shape_Gateway_0urjjn3" bpmnElement="Flow_111u94d">
-        <di:waypoint x="390" y="-60"/>
-        <di:waypoint x="470" y="-60"/>
-        <di:waypoint x="470" y="-255"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_0urjjn3_to_shape_Gateway_1sf04z5" bpmnElement="Flow_0mclt08">
-        <di:waypoint x="495" y="-280"/>
-        <di:waypoint x="525" y="-280"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_1s8splk_to_shape_Activity_1n92f33" bpmnElement="Flow_1x8vu4l">
-        <di:waypoint x="-90" y="-255"/>
-        <di:waypoint x="-90" y="-60"/>
-        <di:waypoint x="10" y="-60"/>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0nwugoj_to_shape_Gateway_0urjjn3" bpmnElement="Flow_0wql48y">
+        <di:waypoint x="240" y="-280"/>
+        <di:waypoint x="310" y="-280"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_1s8splk_to_shape_Activity_19ytogb" bpmnElement="Flow_189ak0y">
         <di:waypoint x="-90" y="-255"/>
-        <di:waypoint x="-90" y="-170"/>
-        <di:waypoint x="10" y="-170"/>
+        <di:waypoint x="-90" y="-60"/>
+        <di:waypoint x="15" y="-60"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_1s8splk_to_shape_Activity_0nwugoj" bpmnElement="Flow_17bydg9">
         <di:waypoint x="-65" y="-280"/>
@@ -966,15 +1127,15 @@ symptom onset]]></drools:metaValue>
         <di:waypoint x="-335" y="-280"/>
         <di:waypoint x="-115" y="-280"/>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape_Gateway_1sf04z5_to_shape_Gateway_0w634w0" bpmnElement="Flow_015x8ox">
-        <di:waypoint x="575" y="-280"/>
-        <di:waypoint x="625" y="-280"/>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_1vbjyd9_to_shape_Gateway_0w634w0" bpmnElement="Flow_1mmx492">
         <di:waypoint x="-510" y="-425"/>
         <di:waypoint x="-510" y="-480"/>
-        <di:waypoint x="650" y="-470"/>
-        <di:waypoint x="650" y="-305"/>
+        <di:waypoint x="1085" y="-470"/>
+        <di:waypoint x="1085" y="-305"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1sf04z5_to_shape_Gateway_0w634w0" bpmnElement="Flow_015x8ox">
+        <di:waypoint x="1010" y="-280"/>
+        <di:waypoint x="1060" y="-280"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Activity_0d6z69u_to_shape_Gateway_1vbjyd9" bpmnElement="Flow_14fapkn">
         <di:waypoint x="-590" y="-70"/>
@@ -989,8 +1150,8 @@ symptom onset]]></drools:metaValue>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0qe8owo_to_shape_Gateway_1sf04z5" bpmnElement="Flow_155nghu">
         <di:waypoint x="-360" y="-305"/>
         <di:waypoint x="-360" y="-400"/>
-        <di:waypoint x="550" y="-400"/>
-        <di:waypoint x="550" y="-305"/>
+        <di:waypoint x="985" y="-400"/>
+        <di:waypoint x="985" y="-305"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0v0b82v_to_shape_Activity_0gh1m4z" bpmnElement="Flow_1c42cke">
         <di:waypoint x="-1910" y="-365"/>
@@ -1017,46 +1178,46 @@ symptom onset]]></drools:metaValue>
         <di:waypoint x="-1615" y="-340"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_17d9e6n_to_shape_Activity_19y0anb" bpmnElement="Flow_1k8nduy">
-        <di:waypoint x="1554" y="-590"/>
-        <di:waypoint x="1596" y="-590"/>
+        <di:waypoint x="1989" y="-590"/>
+        <di:waypoint x="2031" y="-590"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Activity_19y0anb_to_shape_Event_1dr1e1y" bpmnElement="Flow_1xgz4ir">
-        <di:waypoint x="1903" y="-590"/>
-        <di:waypoint x="1972" y="-590"/>
+        <di:waypoint x="2338" y="-590"/>
+        <di:waypoint x="2407" y="-590"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0q27gcc_to_shape_Gateway_1q7fvdo" bpmnElement="Flow_1o55o8y">
-        <di:waypoint x="-1160" y="-775"/>
-        <di:waypoint x="-1160" y="-560"/>
-        <di:waypoint x="-330" y="-560"/>
-        <di:waypoint x="-330" y="-775"/>
+        <di:waypoint x="-1160" y="-825"/>
+        <di:waypoint x="-1160" y="-510"/>
+        <di:waypoint x="-300" y="-510"/>
+        <di:waypoint x="-300" y="-825"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_1q7fvdo_to_shape_Gateway_17d9e6n" bpmnElement="Flow_1koqo81">
-        <di:waypoint x="-305" y="-800"/>
-        <di:waypoint x="1529" y="-800"/>
-        <di:waypoint x="1529" y="-615"/>
+        <di:waypoint x="-275" y="-850"/>
+        <di:waypoint x="1964" y="-850"/>
+        <di:waypoint x="1964" y="-615"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Activity_11aod7z_to_shape_Gateway_0q27gcc" bpmnElement="Flow_1963r9v">
-        <di:waypoint x="-1500" y="-800"/>
-        <di:waypoint x="-1185" y="-800"/>
+        <di:waypoint x="-1500" y="-850"/>
+        <di:waypoint x="-1185" y="-850"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_0xpywbd_to_shape_Activity_11aod7z" bpmnElement="Flow_08a8u7n">
         <di:waypoint x="-2270" y="-605"/>
-        <di:waypoint x="-2270" y="-800"/>
-        <di:waypoint x="-1840" y="-800"/>
+        <di:waypoint x="-2270" y="-850"/>
+        <di:waypoint x="-1840" y="-850"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_01prrg9_to_shape_Activity_1xq5evs" bpmnElement="Flow_11wdsd6">
-        <di:waypoint x="-1870" y="-1065"/>
-        <di:waypoint x="-1870" y="-980"/>
-        <di:waypoint x="-1700" y="-980"/>
+        <di:waypoint x="-1870" y="-1145"/>
+        <di:waypoint x="-1870" y="-1060"/>
+        <di:waypoint x="-1700" y="-1060"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Activity_1xq5evs_to_shape_Gateway_1n80g9l" bpmnElement="Flow_0mo15u9">
-        <di:waypoint x="-1500" y="-980"/>
-        <di:waypoint x="-1435" y="-980"/>
-        <di:waypoint x="-1435" y="-1065"/>
+        <di:waypoint x="-1500" y="-1060"/>
+        <di:waypoint x="-1435" y="-1060"/>
+        <di:waypoint x="-1435" y="-1145"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_Gateway_01prrg9_to_shape_Gateway_1n80g9l" bpmnElement="Flow_1v3u74v">
-        <di:waypoint x="-1845" y="-1090"/>
-        <di:waypoint x="-1460" y="-1090"/>
+        <di:waypoint x="-1845" y="-1170"/>
+        <di:waypoint x="-1460" y="-1170"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape_StartEvent_1_to_shape_Gateway_0xpywbd" bpmnElement="Flow_1gt980x">
         <di:waypoint x="-2362" y="-580"/>
@@ -1069,6 +1230,106 @@ symptom onset]]></drools:metaValue>
       <bpsim:BPSimData>
         <bpsim:Scenario id="default" name="Simulationscenario">
           <bpsim:ScenarioParameters/>
+          <bpsim:ElementParameters elementRef="Activity_1rcplv3">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_1lidpod">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_16jmzlf">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_0u7plac">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_0nofi68">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
           <bpsim:ElementParameters elementRef="Activity_1c6s5um">
             <bpsim:TimeParameters>
               <bpsim:ProcessingTime>
@@ -1150,26 +1411,6 @@ symptom onset]]></drools:metaValue>
             </bpsim:CostParameters>
           </bpsim:ElementParameters>
           <bpsim:ElementParameters elementRef="Activity_16mzwfk">
-            <bpsim:TimeParameters>
-              <bpsim:ProcessingTime>
-                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
-              </bpsim:ProcessingTime>
-            </bpsim:TimeParameters>
-            <bpsim:ResourceParameters>
-              <bpsim:Availability>
-                <bpsim:FloatingParameter value="0"/>
-              </bpsim:Availability>
-              <bpsim:Quantity>
-                <bpsim:FloatingParameter value="0"/>
-              </bpsim:Quantity>
-            </bpsim:ResourceParameters>
-            <bpsim:CostParameters>
-              <bpsim:UnitCost>
-                <bpsim:FloatingParameter value="0"/>
-              </bpsim:UnitCost>
-            </bpsim:CostParameters>
-          </bpsim:ElementParameters>
-          <bpsim:ElementParameters elementRef="Activity_1n92f33">
             <bpsim:TimeParameters>
               <bpsim:ProcessingTime>
                 <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
@@ -1499,7 +1740,7 @@ symptom onset]]></drools:metaValue>
         </bpsim:Scenario>
       </bpsim:BPSimData>
     </bpmn2:extensionElements>
-    <bpmn2:source>_bSK0gJlsED-oG5IQEPVieA</bpmn2:source>
-    <bpmn2:target>_bSK0gJlsED-oG5IQEPVieA</bpmn2:target>
+    <bpmn2:source>_jmVuANfRED-mlo5uDZVxuw</bpmn2:source>
+    <bpmn2:target>_jmVuANfRED-mlo5uDZVxuw</bpmn2:target>
   </bpmn2:relationship>
 </bpmn2:definitions>

@@ -15,7 +15,9 @@ def create_table(df, incl_optim_prmt, merge_std=False, decimals=3, std_decimals=
          (trailing zeros dropped); otherwise keep separate mean and std columns.
     decimals : decimals the mean values are rounded to.
     std_decimals : decimals the "std" values are rounded to.
-    incl_diffs : if True, append three columns with the differences between the means
+    Any of the row labels may be absent from df; diff columns are only added for
+         pairs where both conditions are present.
+    incl_diffs : if True, append up to three columns with the differences between the means
          of baseline, "+ modelling guidelines" and "+ knowledge constraints", each
          computed as the first condition minus the second, e.g. for "baseline vs guidelines"
          baseline - guidelines (negative = the second is higher);
@@ -33,7 +35,7 @@ def create_table(df, incl_optim_prmt, merge_std=False, decimals=3, std_decimals=
     if table.columns.nlevels == 3:                       # drop e.g. "struct_sim"
         table.columns = table.columns.droplevel(0)
     if isinstance(table.index, pd.MultiIndex):           # flags -> row labels
-        table.index = [labels[idx] for idx in table.index]
+        table.index = [labels.get(idx, idx) for idx in table.index]
     table.index.name = None
 
     if not incl_optim_prmt and "+ optimised prompt" in table.index:
@@ -47,11 +49,14 @@ def create_table(df, incl_optim_prmt, merge_std=False, decimals=3, std_decimals=
     # differences between conditions (from the unrounded means)
     diffs = pd.DataFrame(index=mean.index)
     if incl_diffs:
-        base, guide, cnstr = (labels[k] for k in [(0, 0, 0), (1, 0, 0), (0, 1, 0)])
+        base, guide, cnstr, guide_cnstr = (labels[k] for k in [(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0)])
         for name, first, second in [("baseline vs guidelines", base, guide),
                                     ("baseline vs constraints", base, cnstr),
-                                    ("guidelines vs constraints", guide, cnstr)]:
-            diffs[name] = mean[first] - mean[second]
+                                    ("guidelines vs constraints", guide, cnstr),
+                                    ("baseline vs guidelines & constraints", base, guide_cnstr),
+                                    ("guidelines vs guidelines & constraints", guide, guide_cnstr)]:
+            if first in mean.columns and second in mean.columns:   # labels are optional in df
+                diffs[name] = mean[first] - mean[second]
 
     if merge_std:
         def num(x, d):                                   # at most `d` decimals, no trailing zeros

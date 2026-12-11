@@ -1,6 +1,7 @@
 "Check for sepsis onset" must be the first task in the process.
 
-After "Check for sepsis onset", add an XOR gateway split with two options: "sepsis onset" or "no sepsis onset". 
-In the branch of option "sepsis onset", insert an extra activity "Mark: sepsis onset". Directly after "Mark: sepsis onset", insert the activity "Give antibiotics". This is an ABSOLUTE priority.
-In the branch of option "no sepsis onset", "Give antibiotics" may only occur after "Perform chest x-ray", "PCR testing for Legionella", and "Blood cultures" potentially take place.
+After "Check for sepsis onset", add an XOR gateway split with two branches: "sepsis onset" or "no sepsis onset". 
+In the "sepsis onset" branch, insert the following sequential activities: "Mark: sepsis onset" and then "Give antibiotics". This is an ABSOLUTE priority.
+In the "no sepsis onset" branch, insert the following activities: "Give antibiotics", "Perform chest x-ray", "PCR testing for Legionella", "Blood cultures". In that branch, "Give antibiotics" may only occur after "Perform chest x-ray", "PCR testing for Legionella", and "Blood cultures" potentially take place.
+None of these activities should occur again later on.
 You can only add the remaining tasks after the XOR gateway merge. They should not be part of either branch of the XOR gateway.

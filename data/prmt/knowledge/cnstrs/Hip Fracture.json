@@ -2,7 +2,7 @@
     {
         "name": "hpf1",
         "type": "raw",
-        "formula": "(NOT \"Consultation with physician\" U \"Perform x-ray\")"
+        "formula": "(F \"Consultation with physician\" AND (NOT \"Consultation with physician\" U \"Perform x-ray\"))"
     },
     {
         "name": "hpf2",
@@ -12,7 +12,7 @@
     {
         "name": "hpf3",
         "type": "raw",
-        "formula": "(NOT \"Consultation with orthopaedic surgeon\" U \"Consultation with physician\")"
+        "formula": "(F \"Consultation with orthopaedic surgeon\" AND (NOT \"Consultation with orthopaedic surgeon\" U \"Consultation with physician\"))"
     },
     {
         "name": "hpf4",
@@ -22,21 +22,26 @@
     {
         "name": "hpf5",
         "type": "raw",
-        "formula": "(NOT \"Perform medication reconciliation within the ED\" U \"Consultation with physician\")"
+        "formula": "(F \"Perform medication reconciliation within the ED\" AND (NOT \"Perform medication reconciliation within the ED\" U \"Consultation with physician\"))"
     },
     {
         "name": "hpf6",
         "type": "raw",
-        "formula": "(NOT \"Manage patient hydration, pain, risk of delirium and risk of pressure sores within the ED\" U \"Consultation with physician\")"
+        "formula": "(F \"Manage patient hydration, pain, risk of delirium and risk of pressure sores within the ED\" AND (NOT \"Manage patient hydration, pain, risk of delirium and risk of pressure sores within the ED\" U \"Consultation with physician\"))"
     },
     {
         "name": "hpf7",
         "type": "raw",
-        "formula": "(NOT \"Assess and document relevant information [...]\" U \"Consultation with physician\")"
+        "formula": "(F \"Assess and document relevant information to inform treatment and discharge decisions\" AND (NOT \"Assess and document relevant information to inform treatment and discharge decisions\" U \"Consultation with physician\"))"
     },
     {
         "name": "hpf8",
         "type": "raw",
         "formula": "(NOT \"Consultation with anesthesiologist\" U \"Consultation with orthopaedic surgeon\")"
+    },
+    {
+        "name": "hpf9",
+        "type": "raw",
+        "formula": "G (\"Mark: presenting to non-surgical hospital\" -> F \"Medically stabilize patient while waiting for transfer\")"
     }
 ]

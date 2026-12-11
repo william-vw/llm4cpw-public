@@ -22,7 +22,7 @@
     {
         "name": "copd4",
         "type": "raw",
-        "formula": "(NOT \"Conduct baseline blood work\" U \"Perform physical examination\")"
+        "formula": "(F \"Conduct baseline blood work\" AND (NOT \"Conduct baseline blood work\" U \"Perform physical examination\"))"
     },
     {
         "name": "copd5",

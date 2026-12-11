@@ -1,4 +1,4 @@
-"Give antibiotics" may only occur after "Perform chest x-ray" takes place.
+"Give antibiotics" may only occur after "Perform chest x-ray" potentially takes place.
 
 "Give antibiotics" may only occur after "PCR testing for Legionella" potentially takes place.
 

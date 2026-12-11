@@ -1,0 +1,381 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text></text>
+    </name>
+    <page id="n0">
+      <place id="exi_Gateway_07095g0">
+        <name>
+          <text>exi_Gateway_07095g0</text>
+        </name>
+      </place>
+      <place id="Flow_1urzoqv">
+        <name>
+          <text>Flow_1urzoqv</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_1tx3brs">
+        <name>
+          <text>ent_Gateway_1tx3brs</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_0efuwgc">
+        <name>
+          <text>ent_Gateway_0efuwgc</text>
+        </name>
+      </place>
+      <place id="exi_Gateway_1s291ef">
+        <name>
+          <text>exi_Gateway_1s291ef</text>
+        </name>
+      </place>
+      <place id="exi_Gateway_03abwau">
+        <name>
+          <text>exi_Gateway_03abwau</text>
+        </name>
+      </place>
+      <place id="ent_Activity_0qpi1t6">
+        <name>
+          <text>ent_Activity_0qpi1t6</text>
+        </name>
+      </place>
+      <place id="ent_Activity_0p3bzk6">
+        <name>
+          <text>ent_Activity_0p3bzk6</text>
+        </name>
+      </place>
+      <place id="Flow_1igm7uu">
+        <name>
+          <text>Flow_1igm7uu</text>
+        </name>
+      </place>
+      <place id="Flow_0kjt0lf">
+        <name>
+          <text>Flow_0kjt0lf</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_19vbmb9">
+        <name>
+          <text>ent_Gateway_19vbmb9</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_1k6pc9n">
+        <name>
+          <text>ent_Gateway_1k6pc9n</text>
+        </name>
+      </place>
+      <place id="exi_Gateway_1w94lin">
+        <name>
+          <text>exi_Gateway_1w94lin</text>
+        </name>
+      </place>
+      <place id="exi_Gateway_060zghm">
+        <name>
+          <text>exi_Gateway_060zghm</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_05kajsn">
+        <name>
+          <text>ent_Gateway_05kajsn</text>
+        </name>
+      </place>
+      <place id="sink">
+        <name>
+          <text>sink</text>
+        </name>
+      </place>
+      <place id="ent_Activity_0ja0l0j">
+        <name>
+          <text>ent_Activity_0ja0l0j</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_18v40dr">
+        <name>
+          <text>ent_Gateway_18v40dr</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_16vqwjq">
+        <name>
+          <text>ent_Gateway_16vqwjq</text>
+        </name>
+      </place>
+      <place id="ent_Activity_0bygra1">
+        <name>
+          <text>ent_Activity_0bygra1</text>
+        </name>
+      </place>
+      <place id="exi_Gateway_1vziozx">
+        <name>
+          <text>exi_Gateway_1vziozx</text>
+        </name>
+      </place>
+      <place id="ent_Activity_0pcwolc">
+        <name>
+          <text>ent_Activity_0pcwolc</text>
+        </name>
+      </place>
+      <place id="source">
+        <name>
+          <text>source</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="exi_Gateway_1pcamce">
+        <name>
+          <text>exi_Gateway_1pcamce</text>
+        </name>
+      </place>
+      <place id="exi_Gateway_0lv0n0l">
+        <name>
+          <text>exi_Gateway_0lv0n0l</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_0kp9ttl">
+        <name>
+          <text>ent_Gateway_0kp9ttl</text>
+        </name>
+      </place>
+      <transition id="Activity_0ja0l0j">
+        <name>
+          <text>Gram staining</text>
+        </name>
+      </transition>
+      <transition id="Activity_0bygra1">
+        <name>
+          <text>Oxygen saturation</text>
+        </name>
+      </transition>
+      <transition id="Gateway_0kp9ttl">
+        <name>
+          <text>Gateway_0kp9ttl</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4e93d1f1-9111-4b12-93fd-81a518f1eb8b"/>
+      </transition>
+      <transition id="c582e21e-6db3-44a2-bbf2-e39bb4eb2abc">
+        <name>
+          <text>c582e21e-6db3-44a2-bbf2-e39bb4eb2abc</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5f374bd4-a825-488a-b3e2-b2d52a0e9674"/>
+      </transition>
+      <transition id="Activity_0pcwolc">
+        <name>
+          <text>Give antibiotics</text>
+        </name>
+      </transition>
+      <transition id="Activity_1uj8qzn">
+        <name>
+          <text>Blood cultures</text>
+        </name>
+      </transition>
+      <transition id="Activity_0plpdyy">
+        <name>
+          <text>Urine antigen testing</text>
+        </name>
+      </transition>
+      <transition id="d0b4c045-9d41-4fd6-8aa8-e72a320a05db">
+        <name>
+          <text>d0b4c045-9d41-4fd6-8aa8-e72a320a05db</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="617b5fd6-1e3d-4e3e-a859-17021aa7a166"/>
+      </transition>
+      <transition id="Activity_0p3bzk6">
+        <name>
+          <text>Routine blood work: CBC, electrolytes, renal function tests</text>
+        </name>
+      </transition>
+      <transition id="Activity_0ra1tsg">
+        <name>
+          <text>Sputum culture</text>
+        </name>
+      </transition>
+      <transition id="Activity_15kb9ms">
+        <name>
+          <text>Mark: sepsis onset</text>
+        </name>
+      </transition>
+      <transition id="Activity_1h19ppx">
+        <name>
+          <text>Blood gases, lactate, liver enzyme and liverfunction tests</text>
+        </name>
+      </transition>
+      <transition id="sfl_Flow_14y8wna">
+        <name>
+          <text>sfl_Flow_14y8wna</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c6c583b8-1f72-4aef-86b2-b833244f72b4"/>
+      </transition>
+      <transition id="sfl_Flow_1xturlm">
+        <name>
+          <text>sfl_Flow_1xturlm</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="8de90bf9-a6e2-477e-a415-09d1144a2d05"/>
+      </transition>
+      <transition id="Activity_03x24az">
+        <name>
+          <text>PCR testing for Legionella</text>
+        </name>
+      </transition>
+      <transition id="sfl_Flow_0qwen2f">
+        <name>
+          <text>sfl_Flow_0qwen2f</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a2168139-e72a-4550-88bb-8c372ad8989d"/>
+      </transition>
+      <transition id="sfl_Flow_1jfd9ov">
+        <name>
+          <text>sfl_Flow_1jfd9ov</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4b338393-2c28-4e62-84a6-e95f49c81903"/>
+      </transition>
+      <transition id="sfl_Flow_1dx9bv4">
+        <name>
+          <text>sfl_Flow_1dx9bv4</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f1af1bb6-9429-4a01-acd0-b7f5ec7842ec"/>
+      </transition>
+      <transition id="sfl_Flow_1pfta46">
+        <name>
+          <text>sfl_Flow_1pfta46</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7538efcc-88bc-450d-8f7e-e097abacb595"/>
+      </transition>
+      <transition id="sfl_Flow_0w6nde9">
+        <name>
+          <text>sfl_Flow_0w6nde9</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f24f5b07-1485-4d28-a892-e7492315dbae"/>
+      </transition>
+      <transition id="Activity_0qpi1t6">
+        <name>
+          <text>Perform chest x-ray</text>
+        </name>
+      </transition>
+      <transition id="Activity_1hyor0c">
+        <name>
+          <text>Check for sepsis onset</text>
+        </name>
+      </transition>
+      <transition id="Gateway_1tx3brs">
+        <name>
+          <text>Gateway_1tx3brs</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c27d05c4-6dec-420a-89f2-0069972f6d05"/>
+      </transition>
+      <transition id="65b432a5-1e82-40ad-bf6a-c84590c5f6d1">
+        <name>
+          <text>65b432a5-1e82-40ad-bf6a-c84590c5f6d1</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6abf5d1e-07bb-419a-98b6-3aadd27b8111"/>
+      </transition>
+      <transition id="sfl_Flow_087cdix">
+        <name>
+          <text>sfl_Flow_087cdix</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d63d0bb1-2842-4104-90d0-3edabef2124e"/>
+      </transition>
+      <transition id="Activity_03s59t1">
+        <name>
+          <text>Give antibiotics</text>
+        </name>
+      </transition>
+      <transition id="sfl_Flow_0e5lnfi">
+        <name>
+          <text>sfl_Flow_0e5lnfi</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f29d33f6-48c7-4ad0-b327-4621b6603a4a"/>
+      </transition>
+      <transition id="sfl_Flow_1ixb92w">
+        <name>
+          <text>sfl_Flow_1ixb92w</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2896cbda-ed27-4fa3-81b4-aeac0724e559"/>
+      </transition>
+      <transition id="sfl_Flow_14c4u7n">
+        <name>
+          <text>sfl_Flow_14c4u7n</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d6235206-90b2-4e8f-b1ba-ea52c1065d9c"/>
+      </transition>
+      <arc id="5850591232" source="exi_Gateway_1vziozx" target="Activity_03x24az"/>
+      <arc id="5850471952" source="exi_Gateway_0lv0n0l" target="sfl_Flow_0e5lnfi"/>
+      <arc id="5850589328" source="sfl_Flow_087cdix" target="exi_Gateway_1vziozx"/>
+      <arc id="5850536480" source="exi_Gateway_1pcamce" target="sfl_Flow_1ixb92w"/>
+      <arc id="5850584624" source="sfl_Flow_0e5lnfi" target="ent_Activity_0p3bzk6"/>
+      <arc id="5850591792" source="ent_Gateway_1k6pc9n" target="65b432a5-1e82-40ad-bf6a-c84590c5f6d1"/>
+      <arc id="5850588208" source="sfl_Flow_0e5lnfi" target="exi_Gateway_1pcamce"/>
+      <arc id="5850534464" source="exi_Gateway_0lv0n0l" target="sfl_Flow_14c4u7n"/>
+      <arc id="5850580032" source="sfl_Flow_1pfta46" target="ent_Gateway_0kp9ttl"/>
+      <arc id="5850423920" source="ent_Activity_0ja0l0j" target="Activity_0ja0l0j"/>
+      <arc id="5850591344" source="source" target="Activity_1hyor0c"/>
+      <arc id="5850587312" source="Activity_0bygra1" target="Flow_0kjt0lf"/>
+      <arc id="5850587760" source="c582e21e-6db3-44a2-bbf2-e39bb4eb2abc" target="exi_Gateway_060zghm"/>
+      <arc id="5846981264" source="ent_Activity_0qpi1t6" target="Activity_0qpi1t6"/>
+      <arc id="5846983840" source="ent_Activity_0p3bzk6" target="Activity_0p3bzk6"/>
+      <arc id="5850424480" source="ent_Activity_0bygra1" target="Activity_0bygra1"/>
+      <arc id="5850591904" source="ent_Gateway_05kajsn" target="65b432a5-1e82-40ad-bf6a-c84590c5f6d1"/>
+      <arc id="5850588320" source="Activity_0plpdyy" target="ent_Gateway_0efuwgc"/>
+      <arc id="5850542752" source="Flow_0kjt0lf" target="65b432a5-1e82-40ad-bf6a-c84590c5f6d1"/>
+      <arc id="5850590784" source="exi_Gateway_03abwau" target="Activity_0plpdyy"/>
+      <arc id="5850589888" source="Gateway_1tx3brs" target="exi_Gateway_03abwau"/>
+      <arc id="5850582720" source="sfl_Flow_1ixb92w" target="ent_Gateway_05kajsn"/>
+      <arc id="5850580704" source="sfl_Flow_0w6nde9" target="ent_Gateway_0efuwgc"/>
+      <arc id="5850590896" source="exi_Gateway_1w94lin" target="Activity_15kb9ms"/>
+      <arc id="5850589776" source="Gateway_1tx3brs" target="exi_Gateway_0lv0n0l"/>
+      <arc id="5850590448" source="ent_Gateway_18v40dr" target="d0b4c045-9d41-4fd6-8aa8-e72a320a05db"/>
+      <arc id="5850583280" source="sfl_Flow_14c4u7n" target="ent_Gateway_18v40dr"/>
+      <arc id="5850586864" source="65b432a5-1e82-40ad-bf6a-c84590c5f6d1" target="ent_Gateway_18v40dr"/>
+      <arc id="5850589440" source="sfl_Flow_0qwen2f" target="ent_Gateway_1k6pc9n"/>
+      <arc id="5850470160" source="exi_Gateway_1vziozx" target="sfl_Flow_14y8wna"/>
+      <arc id="5850584848" source="sfl_Flow_0e5lnfi" target="exi_Gateway_1s291ef"/>
+      <arc id="5850591008" source="exi_Gateway_07095g0" target="Activity_1uj8qzn"/>
+      <arc id="5850545440" source="Flow_1urzoqv" target="65b432a5-1e82-40ad-bf6a-c84590c5f6d1"/>
+      <arc id="5850587424" source="Activity_0pcwolc" target="ent_Gateway_1tx3brs"/>
+      <arc id="5850590000" source="sfl_Flow_1dx9bv4" target="ent_Gateway_0efuwgc"/>
+      <arc id="5850586416" source="Activity_03x24az" target="ent_Gateway_19vbmb9"/>
+      <arc id="5850588992" source="sfl_Flow_1xturlm" target="ent_Gateway_16vqwjq"/>
+      <arc id="5850532672" source="exi_Gateway_07095g0" target="sfl_Flow_1xturlm"/>
+      <arc id="5850585408" source="sfl_Flow_087cdix" target="exi_Gateway_07095g0"/>
+      <arc id="5846990672" source="ent_Gateway_0kp9ttl" target="Gateway_0kp9ttl"/>
+      <arc id="5850584400" source="Activity_1h19ppx" target="ent_Gateway_05kajsn"/>
+      <arc id="5850591568" source="ent_Gateway_19vbmb9" target="c582e21e-6db3-44a2-bbf2-e39bb4eb2abc"/>
+      <arc id="5850530656" source="exi_Gateway_1s291ef" target="sfl_Flow_0qwen2f"/>
+      <arc id="5850590560" source="ent_Gateway_16vqwjq" target="c582e21e-6db3-44a2-bbf2-e39bb4eb2abc"/>
+      <arc id="5846985072" source="ent_Activity_0pcwolc" target="Activity_0pcwolc"/>
+      <arc id="5850467696" source="exi_Gateway_03abwau" target="sfl_Flow_1jfd9ov"/>
+      <arc id="5850471280" source="exi_Gateway_03abwau" target="sfl_Flow_1dx9bv4"/>
+      <arc id="5850589552" source="Gateway_0kp9ttl" target="ent_Gateway_1tx3brs"/>
+      <arc id="5850586752" source="sfl_Flow_087cdix" target="ent_Activity_0qpi1t6"/>
+      <arc id="5850585632" source="sfl_Flow_0e5lnfi" target="ent_Activity_0bygra1"/>
+      <arc id="5846986640" source="ent_Gateway_1tx3brs" target="Gateway_1tx3brs"/>
+      <arc id="5850591120" source="ent_Gateway_0efuwgc" target="d0b4c045-9d41-4fd6-8aa8-e72a320a05db"/>
+      <arc id="5850480016" source="exi_Gateway_060zghm" target="sfl_Flow_1pfta46"/>
+      <arc id="5850587536" source="d0b4c045-9d41-4fd6-8aa8-e72a320a05db" target="sink"/>
+      <arc id="5850582944" source="Activity_0qpi1t6" target="Flow_1igm7uu"/>
+      <arc id="5850590112" source="sfl_Flow_1jfd9ov" target="ent_Gateway_0efuwgc"/>
+      <arc id="5850544544" source="exi_Gateway_03abwau" target="sfl_Flow_0w6nde9"/>
+      <arc id="5850585744" source="Activity_0ja0l0j" target="ent_Gateway_1k6pc9n"/>
+      <arc id="5850589104" source="Activity_15kb9ms" target="ent_Activity_0pcwolc"/>
+      <arc id="5850590224" source="Activity_03s59t1" target="ent_Gateway_0kp9ttl"/>
+      <arc id="5850591680" source="exi_Gateway_1pcamce" target="Activity_1h19ppx"/>
+      <arc id="5850588096" source="sfl_Flow_14y8wna" target="ent_Gateway_19vbmb9"/>
+      <arc id="5850590672" source="exi_Gateway_060zghm" target="Activity_03s59t1"/>
+      <arc id="5850533344" source="exi_Gateway_1w94lin" target="sfl_Flow_087cdix"/>
+      <arc id="5850590336" source="Activity_1hyor0c" target="exi_Gateway_1w94lin"/>
+      <arc id="5850589664" source="Activity_0p3bzk6" target="Flow_1urzoqv"/>
+      <arc id="5850589216" source="Activity_1uj8qzn" target="ent_Gateway_16vqwjq"/>
+      <arc id="5850591456" source="exi_Gateway_1s291ef" target="Activity_0ra1tsg"/>
+      <arc id="5850473968" source="Flow_1igm7uu" target="c582e21e-6db3-44a2-bbf2-e39bb4eb2abc"/>
+      <arc id="5850585072" source="Activity_0ra1tsg" target="ent_Activity_0ja0l0j"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>
