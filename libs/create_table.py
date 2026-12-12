@@ -3,14 +3,16 @@ import pandas as pd
 
 def create_table(df, incl_optim_prmt, merge_std=False, decimals=3, std_decimals=2,
                  incl_diffs=False):
-    """Clean a result table: readable row labels, optional optimised-prompt row.
+    """Clean a result table: readable row labels, optional optimised-prompt rows.
     The result is inverted (qbp names as rows, prompt variants as columns) and ends with an
     "overall" row: the average per prompt condition (column) over all qbp rows.
 
     df : columns are qbp names under a "mean"/"std" level, optionally under a
          leading metric level, e.g. "struct_sim" (dropped); index is either
          (incl_model_guide, incl_knowl, optim_prmt) or already the row labels.
-    incl_optim_prmt : keep the "+ optimised prompt" row if True, else drop it.
+    incl_optim_prmt : keep the two "(optimised)" rows if True, else drop them. An
+         optimised prompt has optimised constraints, so it comes without (0, 1, 1) or
+         with (1, 1, 1) modelling guidelines.
     merge_std : if True, combine mean and std into one "mean (std)" string per cell
          (trailing zeros dropped); otherwise keep separate mean and std columns.
     decimals : decimals the mean values are rounded to.
@@ -28,7 +30,8 @@ def create_table(df, incl_optim_prmt, merge_std=False, decimals=3, std_decimals=
         (1, 0, 0): "+ guidelines",
         (0, 1, 0): "+ constraints",
         (1, 1, 0): "+ guidelines & constraints",
-        (1, 1, 1): "+ optimised prompt",
+        (0, 1, 1): "+ constraints (optimised)",
+        (1, 1, 1): "+ guidelines & constraints (optimised)",
     }
 
     table = df.copy()
@@ -38,8 +41,8 @@ def create_table(df, incl_optim_prmt, merge_std=False, decimals=3, std_decimals=
         table.index = [labels.get(idx, idx) for idx in table.index]
     table.index.name = None
 
-    if not incl_optim_prmt and "+ optimised prompt" in table.index:
-        table = table.drop("+ optimised prompt")
+    if not incl_optim_prmt:
+        table = table.drop([labels[(0, 1, 1)], labels[(1, 1, 1)]], errors="ignore")
 
     # inverted: qbp names as rows, prompt variants as columns, plus an "overall" row
     # (per prompt condition, the average over the qbp rows; for std, the average of the stds)

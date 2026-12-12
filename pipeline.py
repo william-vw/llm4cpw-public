@@ -98,6 +98,8 @@ def parse_args():
     p.add_argument("--incl-vocab", action="store_true",
                    help="A vocabulary of task labels was included in the prompt (recorded in the db).")
 
+    p.add_argument("--optim-prmt", action="store_true",
+                   help="The prompt is an optimized one (recorded in the db).")
     p.add_argument("--no-struct", action="store_true",
                    help="Skip the structural comparison with the reference model (step 4).")
     p.add_argument("--no-cnstr", action="store_true",
@@ -424,7 +426,8 @@ def _make_job(eid, cpw, framework, run_idx, task_templates, gold_bpmn,
               target_runs, output_dir,
               verbose, gpt_direct_retry_mode="repair",
               incl_model_guide=False, incl_knowl=False, flag=None,
-              incl_vocab=False, no_struct=False, no_cnstr=False) -> dict:
+              incl_vocab=False, no_struct=False, no_cnstr=False,
+              optim_prmt=False) -> dict:
     return {
         "job_id":                   f"{eid}:{cpw}:attempt{run_idx}",
         "id":                       eid,
@@ -451,6 +454,7 @@ def _make_job(eid, cpw, framework, run_idx, task_templates, gold_bpmn,
         "incl_vocab":               incl_vocab,
         "no_struct":                no_struct,
         "no_cnstr":                 no_cnstr,
+        "optim_prmt":               optim_prmt,
         "flag":                     flag,
     }
 
@@ -512,6 +516,7 @@ def load_jobs(args) -> list:
                     incl_vocab=item.get("incl_vocab", args.incl_vocab),
                     no_struct=item.get("no_struct", args.no_struct),
                     no_cnstr=item.get("no_cnstr", args.no_cnstr),
+                    optim_prmt=item.get("optim_prmt", args.optim_prmt),
                     gpt_direct_retry_mode=item.get("gpt_direct_retry_mode", "repair")
                 ))
         return jobs
@@ -560,6 +565,7 @@ def run_one_job(job: dict) -> dict:
     incl_vocab      = int(bool(job.get("incl_vocab")))
     no_struct       = bool(job.get("no_struct"))
     no_cnstr        = bool(job.get("no_cnstr"))
+    optim_prmt      = int(bool(job.get("optim_prmt")))
 
     db_model  = model
     run_name  = f"{name_prefix}-{eid}-attempt{run_idx}"
@@ -635,7 +641,7 @@ def run_one_job(job: dict) -> dict:
             "incl_model_guide": incl_model_guide,
             "incl_knowl":       incl_knowl,
             "incl_vocab":       incl_vocab,
-            "optim_prmt":       0,
+            "optim_prmt":       optim_prmt,
             "flag":             flag,
             **_usage(),
         }
@@ -903,7 +909,7 @@ def run_one_job(job: dict) -> dict:
         "incl_model_guide": incl_model_guide,
         "incl_knowl":       incl_knowl,
         "incl_vocab":       incl_vocab,
-        "optim_prmt":       0,
+        "optim_prmt":       optim_prmt,
         "flag":             flag,
         **_usage(),
     }
@@ -1135,7 +1141,7 @@ def main():
                             "incl_model_guide": int(bool(job.get("incl_model_guide"))),
                             "incl_knowl":       int(bool(job.get("incl_knowl"))),
                             "incl_vocab":       int(bool(job.get("incl_vocab"))),
-                            "optim_prmt":       0,
+                            "optim_prmt":       int(bool(job.get("optim_prmt"))),
                             "flag":             job.get("flag"),
                             **summarize_usage("gen", job.get("gen_calls", [])),
                             **summarize_usage("map", job.get("map_calls", [])),

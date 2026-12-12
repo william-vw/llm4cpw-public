@@ -2,17 +2,17 @@
     {
         "name": "cap1",
         "type": "raw",
-        "formula": "G (F \"Perform chest x-ray\" -> (NOT \"Give antibiotics\" U \"Perform chest x-ray\"))"
+        "formula": "A ((NOT F \"Mark: sepsis onset\") -> ( G (F \"Perform chest x-ray\" -> (NOT \"Give antibiotics\" U \"Perform chest x-ray\"))))"
     },
     {
         "name": "cap2",
         "type": "raw",
-        "formula": "G (F \"PCR testing for Legionella\" -> (NOT \"Give antibiotics\" U \"PCR testing for Legionella\"))"
+        "formula": "A ((NOT F \"Mark: sepsis onset\") -> (G (F \"PCR testing for Legionella\" -> (NOT \"Give antibiotics\" U \"PCR testing for Legionella\"))))"
     },
     {
         "name": "cap4",
         "type": "raw",
-        "formula": "G (F \"Blood cultures\" -> (NOT \"Give antibiotics\" U \"Blood cultures\"))"
+        "formula": "A ((NOT F \"Mark: sepsis onset\") -> (G (F \"Blood cultures\" -> (NOT \"Give antibiotics\" U \"Blood cultures\"))))"
     },
     {
         "name": "cap6_1",

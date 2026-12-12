@@ -34,3 +34,6 @@ However, do not split an activity if the text lists multiple ways of performing 
 Keep activity labels close to the wording in the source text. 
 Retain timing, frequency, threshold, and contextual information in activity labels or gateway conditions.
 Do not replace full terms with acronyms unless the acronym appears in the source text.
+
+8. Loops
+Avoid loops. Instead, repeat activities if needed.

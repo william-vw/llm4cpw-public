@@ -79,6 +79,8 @@ def main(sys_config, cpw, prompt_config, verbose=False, runs=NR_RUNS, flag=None)
     if flag:
         # keep the folder name filesystem-safe; the db stores the flag unchanged
         id += "-" + re.sub(r"[^\w.-]+", "_", flag)
+    if prompt_config.get('optim_prmt'):
+        id += "-opt"
 
     # choose the instruction template
     tmpl_suffix = ""
@@ -99,6 +101,13 @@ def main(sys_config, cpw, prompt_config, verbose=False, runs=NR_RUNS, flag=None)
         if not has_content(tasks_path):
             print(f"Cannot include tasks: {tasks_path} is missing or empty.")
             return 1
+
+    # an optimized prompt takes the constraint statements from <cpw>-op.txt
+    knowl_suffix = "-op" if prompt_config.get('optim_prmt') else ""
+    knowl_path = os.path.join('data', 'prmt', "knowledge", f"{cpw}{knowl_suffix}.txt")
+    if prompt_config['incl_knowl'] and not has_content(knowl_path):
+        print(f"Cannot include knowledge statements: {knowl_path} is missing or empty.")
+        return 1
 
     # root                             = "out"
     root                             = os.path.join("out")
@@ -130,6 +139,7 @@ def main(sys_config, cpw, prompt_config, verbose=False, runs=NR_RUNS, flag=None)
     instruct_config = dict(INSTRUCT_TMPL_CONFIG)
     instructions_path = os.path.join('data', 'prmt', "knowledge", "instructs", f"{cpw}.instruct.txt")
     omitted = []
+    instruct_config["{knowledge statements}"] = knowl_path
     if prompt_config['incl_vocab']:
         instruct_config[TASKS_PLACEHOLDER] = tasks_path
     else:
@@ -193,6 +203,8 @@ def main(sys_config, cpw, prompt_config, verbose=False, runs=NR_RUNS, flag=None)
         cmd.append("--incl-knowl")
     if prompt_config['incl_vocab']:
         cmd.append("--incl-vocab")
+    if prompt_config.get('optim_prmt'):
+        cmd.append("--optim-prmt")
     if prompt_config.get('no_struct'):
         cmd.append("--no-struct")
     if prompt_config.get('no_cnstr'):
@@ -238,6 +250,7 @@ def parse_args():
     p.add_argument("-mg", "--incl_model_guide", type=bool, nargs='?', const=True, default=False, help="Include modelling guidelines")
     p.add_argument("-ks", "--incl_knowl", type=bool, nargs='?', const=True, default=False, help="Include knowledge statements")
     p.add_argument("-vo", "--incl_vocab", type=bool, nargs='?', const=True, default=False, help="Include the vocabulary of task labels (data/prmt/knowledge/tasks/<cpw>.tasks.txt)")
+    p.add_argument("-op", "--optim_prmt", action="store_true", help="The prompt is optimized: with -ks, the constraint statements are read from data/prmt/knowledge/<cpw>-op.txt; recorded in the 'optim_prmt' column of the results db, and '-opt' is appended to the run folder name")
     p.add_argument("-s", "--system", help=f"System identifier, i.e., one of {','.join(MANIFESTS.keys())}")
     p.add_argument("-m", "--model", help=f"Foundational model suffixed by effort (e.g., gpt-5.4-medium)")
     p.add_argument("-r", "--runs", type=int, default=NR_RUNS, help=f"Number of successful runs per CPW (default {NR_RUNS})")
@@ -252,7 +265,7 @@ if __name__ == "__main__":
     args = parse_args()
     sys_config = { 'system': args.system, 'model': args.model }
     prompt_config = { 'incl_model_guide': args.incl_model_guide, 'incl_knowl': args.incl_knowl, 'incl_vocab': args.incl_vocab,
-                     'no_struct': args.no_struct, 'no_cnstr': args.no_cnstr }
+                     'optim_prmt': args.optim_prmt, 'no_struct': args.no_struct, 'no_cnstr': args.no_cnstr }
 
     cpws = [cpw.strip() for cpw in args.cpw.split(",") if cpw.strip()]
     exit_code = 0
