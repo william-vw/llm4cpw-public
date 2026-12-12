@@ -1,0 +1,13 @@
+Label from A,Best match in B,Labels in B
+"Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination","Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination",
+Echocardiogram,Echocardiogram,
+"Monitor heart rate, blood pressure, oxygen saturation until stabilized","Monitor heart rate, blood pressure, oxygen saturation until stabilized",
+Calculate acute heart failure risk score to estimate 7-day mortality,,
+Risk assessment / stratification,Risk assessment / stratification,
+Treat in ED,Treat in ED,
+Treat in outpatient setting,Treat in outpatient settings,
+Discharge home without inpatient admission,Discharge home,
+Conduct primary care follow-up visit within days of discharge,Arrange follow-up with primary care within days,
+Admit to inpatient care with normal nurse-to-patient staffing,Admit to inpatient unit (normal nurse-to-patient staffing),
+Use transfer pathway to a higher-level provider,,invasive ventilation
+Provide noninvasive or invasive ventilation and/or admit to ICU with higher nurse-to-patient staffing,Transfer to ICU (high nurse-to-patient staffing),noninvasive ventilation

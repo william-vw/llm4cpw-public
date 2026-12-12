@@ -1,0 +1,18 @@
+Label from A,Best match in B,Labels in B
+Order a chest X-ray to confirm CAP,,
+Obtain chest X-ray and report findings,Perform chest x-ray,
+Check for sepsis onset,Check for sepsis onset,
+Mark: sepsis onset,Mark: sepsis onset,
+Give antibiotics without waiting for chest X-ray results,Give antibiotics,
+Wait for chest X-ray results before giving antibiotics,,
+Review chest X-ray results to assess diagnosis,,
+Give indicated antibiotics,Give antibiotics,
+"Assess severity, admission requirements and indications for diagnostic tests",,
+"Measure oxygen saturation and obtain CBC, electrolytes and renal function tests","Routine blood work: CBC, electrolytes, renal function tests",Oxygen saturation
+"Consider blood gases, lactate, liver enzymes and liver function tests","Blood gases, lactate, liver enzyme and liver function tests",
+"Consider sputum culture, especially if using targeted antibiotics",,
+Obtain sputum for culture,Sputum culture,
+Consider Gram staining the sputum sample,Gram staining,
+Obtain blood cultures,Blood cultures,
+Obtain urine antigen test,Urine antigen testing,
+Consider Legionella PCR testing,PCR testing for Legionella,

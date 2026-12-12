@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="http://www.example.com/bpmn">
+  <process id="AcuteHeartFailureRiskStratification" name="Emergency heart failure risk stratification and disposition" isExecutable="false">
+    <documentation>Ontario hospitals should develop and consistently apply a common risk assessment tool or process suitable for multiple conditions, including heart failure. Each hospital should maintain a pathway for transfer to a higher-level provider.</documentation>
+
+    <startEvent id="Presentation" name="Patient presents to the ED with acute heart failure"/>
+    <parallelGateway id="BeginInitialEvaluation" gatewayDirection="Diverging"/>
+    <task id="InitialTests" name="Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination"/>
+    <exclusiveGateway id="CheckEcho" name="Is a recent echocardiogram available?" gatewayDirection="Diverging"/>
+    <task id="ObtainEcho" name="Echocardiogram"/>
+    <exclusiveGateway id="EchoReady" name="Recent or newly obtained echocardiogram available" gatewayDirection="Converging"/>
+    <task id="MonitorVitals" name="Monitor heart rate, blood pressure, oxygen saturation until stabilized">
+      <documentation>Measure these vital signs frequently.</documentation>
+    </task>
+    <parallelGateway id="CompleteInitialEvaluation" gatewayDirection="Converging"/>
+    <task id="ScoreRisk" name="Calculate acute heart failure risk score to estimate 7-day mortality">
+      <documentation>For example, use the Emergency Heart Failure Mortality Risk Grade (EHMRG). Predicted mortality increases with the score.</documentation>
+    </task>
+    <task id="AssessRisk" name="Risk assessment / stratification">
+      <documentation>Apply the standardized assessment. Consider respiratory distress, hypoxemia, severity of pulmonary edema, poor response to furosemide administered in the ED, hemodynamic compromise, significant arrhythmias, and positive troponin. Integrate the mortality risk estimate, response to initial ED treatment, care needs, advance directives, severe dementia, and the estimated impact of admission on life expectancy.</documentation>
+    </task>
+    <exclusiveGateway id="SelectIntensity" name="What intensity of care is indicated?" gatewayDirection="Diverging"/>
+
+    <exclusiveGateway id="SelectLowSetting" name="Which low-intensity treatment setting is appropriate?" gatewayDirection="Diverging"/>
+    <task id="TreatED" name="Treat in ED"/>
+    <task id="TreatOutpatient" name="Treat in outpatient setting"/>
+    <exclusiveGateway id="CompleteLowTreatment" name="ED or outpatient treatment completed" gatewayDirection="Converging"/>
+    <task id="Discharge" name="Discharge home without inpatient admission"/>
+    <task id="FollowUp" name="Conduct primary care follow-up visit within days of discharge"/>
+
+    <task id="Ward" name="Admit to inpatient care with normal nurse-to-patient staffing"/>
+
+    <exclusiveGateway id="CheckCapability" name="Can the required high-intensity care be provided locally?" gatewayDirection="Diverging"/>
+    <task id="Transfer" name="Use transfer pathway to a higher-level provider"/>
+    <exclusiveGateway id="ProviderReady" name="Local or receiving high-intensity provider available" gatewayDirection="Converging"/>
+    <task id="HighCare" name="Provide noninvasive or invasive ventilation and/or admit to ICU with higher nurse-to-patient staffing"/>
+
+    <exclusiveGateway id="DispositionComplete" name="Selected care intensity pathway completed" gatewayDirection="Converging"/>
+    <endEvent id="End" name="Risk-stratified care pathway completed"/>
+
+    <sequenceFlow id="F01" sourceRef="Presentation" targetRef="BeginInitialEvaluation"/>
+    <sequenceFlow id="F02" sourceRef="BeginInitialEvaluation" targetRef="InitialTests"/>
+    <sequenceFlow id="F03" sourceRef="BeginInitialEvaluation" targetRef="CheckEcho"/>
+    <sequenceFlow id="F04" sourceRef="BeginInitialEvaluation" targetRef="MonitorVitals"/>
+    <sequenceFlow id="F05" name="No" sourceRef="CheckEcho" targetRef="ObtainEcho"/>
+    <sequenceFlow id="F06" name="Yes" sourceRef="CheckEcho" targetRef="EchoReady"/>
+    <sequenceFlow id="F07" sourceRef="ObtainEcho" targetRef="EchoReady"/>
+    <sequenceFlow id="F08" sourceRef="InitialTests" targetRef="CompleteInitialEvaluation"/>
+    <sequenceFlow id="F09" sourceRef="EchoReady" targetRef="CompleteInitialEvaluation"/>
+    <sequenceFlow id="F10" sourceRef="MonitorVitals" targetRef="CompleteInitialEvaluation"/>
+    <sequenceFlow id="F11" sourceRef="CompleteInitialEvaluation" targetRef="ScoreRisk"/>
+    <sequenceFlow id="F12" sourceRef="ScoreRisk" targetRef="AssessRisk"/>
+    <sequenceFlow id="F13" sourceRef="AssessRisk" targetRef="SelectIntensity"/>
+    <sequenceFlow id="F14" name="Low: low risk (e.g., EHMRG quintiles 1–2), responded to initial ED treatment, no other consideration precluding discharge" sourceRef="SelectIntensity" targetRef="SelectLowSetting"/>
+    <sequenceFlow id="F15" name="ED" sourceRef="SelectLowSetting" targetRef="TreatED"/>
+    <sequenceFlow id="F16" name="Outpatient" sourceRef="SelectLowSetting" targetRef="TreatOutpatient"/>
+    <sequenceFlow id="F17" sourceRef="TreatED" targetRef="CompleteLowTreatment"/>
+    <sequenceFlow id="F18" sourceRef="TreatOutpatient" targetRef="CompleteLowTreatment"/>
+    <sequenceFlow id="F19" sourceRef="CompleteLowTreatment" targetRef="Discharge"/>
+    <sequenceFlow id="F20" sourceRef="Discharge" targetRef="FollowUp"/>
+    <sequenceFlow id="F21" sourceRef="FollowUp" targetRef="DispositionComplete"/>
+    <sequenceFlow id="F22" name="Average: admission indicated (e.g., EHMRG quintiles 3–5) and normal inpatient staffing sufficient" sourceRef="SelectIntensity" targetRef="Ward"/>
+    <sequenceFlow id="F23" sourceRef="Ward" targetRef="DispositionComplete"/>
+    <sequenceFlow id="F24" name="High: ventilation and/or ICU care required" sourceRef="SelectIntensity" targetRef="CheckCapability"/>
+    <sequenceFlow id="F25" name="No" sourceRef="CheckCapability" targetRef="Transfer"/>
+    <sequenceFlow id="F26" name="Yes" sourceRef="CheckCapability" targetRef="ProviderReady"/>
+    <sequenceFlow id="F27" sourceRef="Transfer" targetRef="ProviderReady"/>
+    <sequenceFlow id="F28" sourceRef="ProviderReady" targetRef="HighCare"/>
+    <sequenceFlow id="F29" sourceRef="HighCare" targetRef="DispositionComplete"/>
+    <sequenceFlow id="F30" sourceRef="DispositionComplete" targetRef="End"/>
+  </process>
+</definitions>

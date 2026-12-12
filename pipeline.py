@@ -50,6 +50,7 @@ from libs.bpmn_to import bpmn_to_svg
 # sys.path.insert(0, "..")
 from libs.bpmn_utils import add_incoming_outgoing, add_dummy_di
 from libs.template import instantiate_files
+from reduce_model import REDUCE_CPW, experiment_reduced_model
 from libs.cmp4proc.ltl.lola.ltl_check import check_constraints as check_ltl_cnstrs
 from libs.cmp4proc.activ_cnstr.activ_cnstr_check import check_constraints as check_activ_cnstrs
 from rdflib import Graph, Literal, Namespace, RDF, RDFS
@@ -96,6 +97,11 @@ def parse_args():
 
     p.add_argument("--incl-vocab", action="store_true",
                    help="A vocabulary of task labels was included in the prompt (recorded in the db).")
+
+    p.add_argument("--no-struct", action="store_true",
+                   help="Skip the structural comparison with the reference model (step 4).")
+    p.add_argument("--no-cnstr", action="store_true",
+                   help="Skip the constraint checking (steps 5 and 5b).")
 
     return p.parse_args()
 
@@ -413,12 +419,12 @@ def run_gpt_direct(task_file, model: str, code_root: str,
 
 def _make_job(eid, cpw, framework, run_idx, task_templates, gold_bpmn,
               gold_bpmn_filename, ltl_cnstr, ltl_cnstr_filename, 
-              cnstr_ontology, test, name, model, mapping_model,
+              cnstr_ontology, name, model, mapping_model,
               only_successful, max_retry_multiplier,
               target_runs, output_dir,
               verbose, gpt_direct_retry_mode="repair",
               incl_model_guide=False, incl_knowl=False, flag=None,
-              incl_vocab=False) -> dict:
+              incl_vocab=False, no_struct=False, no_cnstr=False) -> dict:
     return {
         "job_id":                   f"{eid}:{cpw}:attempt{run_idx}",
         "id":                       eid,
@@ -431,7 +437,6 @@ def _make_job(eid, cpw, framework, run_idx, task_templates, gold_bpmn,
         "ltl_cnstr":                ltl_cnstr,
         "ltl_cnstr_filename":       ltl_cnstr_filename,
         "cnstr_ontology":           cnstr_ontology,
-        "test":                     test,
         "name":                     name,
         "model":                    model,
         "mapping_model":            mapping_model,
@@ -444,6 +449,8 @@ def _make_job(eid, cpw, framework, run_idx, task_templates, gold_bpmn,
         "incl_model_guide":         incl_model_guide,
         "incl_knowl":               incl_knowl,
         "incl_vocab":               incl_vocab,
+        "no_struct":                no_struct,
+        "no_cnstr":                 no_cnstr,
         "flag":                     flag,
     }
 
@@ -491,7 +498,6 @@ def load_jobs(args) -> list:
                     ltl_cnstr=item.get("ltl_cnstr"),
                     ltl_cnstr_filename=item.get("ltl_cnstr_filename"),
                     cnstr_ontology=item.get("cnstr_ontology"),
-                    test=item.get("test", None),
                     name=item.get("name", "PipelineProject"),
                     model=item.get("model", None),
                     mapping_model=item.get("mapping_model", None),
@@ -504,6 +510,8 @@ def load_jobs(args) -> list:
                     incl_knowl=item.get("incl_knowl", args.incl_knowl),
                     flag=item.get("flag", args.flag),
                     incl_vocab=item.get("incl_vocab", args.incl_vocab),
+                    no_struct=item.get("no_struct", args.no_struct),
+                    no_cnstr=item.get("no_cnstr", args.no_cnstr),
                     gpt_direct_retry_mode=item.get("gpt_direct_retry_mode", "repair")
                 ))
         return jobs
@@ -544,13 +552,14 @@ def run_one_job(job: dict) -> dict:
     ltl_cnstr       = job.get("ltl_cnstr")
     ltl_cnstr_filename       = job.get("ltl_cnstr_filename")
     cnstr_ontology  = job.get("cnstr_ontology")
-    test            = job.get("test")
     output_dir      = job.get("output_dir")
     verbose         = job.get("verbose")
     incl_model_guide = int(bool(job.get("incl_model_guide")))
     incl_knowl      = int(bool(job.get("incl_knowl")))
     flag            = job.get("flag")
     incl_vocab      = int(bool(job.get("incl_vocab")))
+    no_struct       = bool(job.get("no_struct"))
+    no_cnstr        = bool(job.get("no_cnstr"))
 
     db_model  = model
     run_name  = f"{name_prefix}-{eid}-attempt{run_idx}"
@@ -584,6 +593,9 @@ def run_one_job(job: dict) -> dict:
     cpw_succ_cnstrs = None
     cpw_total_cnstrs      = None
     cpw_score       = None
+    # (stay None for the steps that are skipped, --no-struct / --no-cnstr)
+    node_sim = struct_sim = ged = None
+    ltl_score = ltl_conf = cnstr_score = cnstr_conf = None
 
     # ── Scaffold for early-exit returns ─────────────────────────────────────
     def _result(status: str, error: str = None) -> dict:
@@ -631,48 +643,39 @@ def run_one_job(job: dict) -> dict:
     # ── Step 1: Generate BPMN ─────────────────────────────────────────────
     jprint("── Step 1: Generate BPMN ─────────────────────────────────────────────")
     t0_gen = time.time()
-    if test is not None:
-        if not os.path.isfile(test):
-            jprint(f"✗ Test BPMN not found: {test}")
-            return _result("failed_generation", f"test_bpmn_not_found: {test}")
-        # work on a copy in the run folder so that derived files (pnml, lola, svg) land there
-        gen_bpmn = os.path.join(run_dir, os.path.basename(test))
-        shutil.copyfile(test, gen_bpmn)
-        jprint(f"✔ Loaded test: {test}")
-    else:
+    try:
+        retry_mode = job.get("gpt_direct_retry_mode", "repair")
+        code_root  = os.path.dirname(os.path.abspath(__file__))
+        gen_bpmn, _ = run_gpt_direct(
+            task_file, model, code_root, run_dir, verbose, retry_mode=retry_mode,
+            usage_log=gen_calls
+        )
+        gen_bpmn_svg = f"{gen_bpmn[:-5]}.svg"
         try:
-            retry_mode = job.get("gpt_direct_retry_mode", "repair")
-            code_root  = os.path.dirname(os.path.abspath(__file__))
-            gen_bpmn, _ = run_gpt_direct(
-                task_file, model, code_root, run_dir, verbose, retry_mode=retry_mode,
-                usage_log=gen_calls
-            )
-            gen_bpmn_svg = f"{gen_bpmn[:-5]}.svg"
-            try:
-                bpmn_to_svg(gen_bpmn, gen_bpmn_svg)
-            except Exception as e:
-                jprint(f"✗ Conversion to SVG failed: {e}")
-                return _result("failed_conv_svg", str(e))
-    
-        except subprocess.CalledProcessError as e:
-            # stderr is merged into stdout (see _run_streaming); the error comes last
-            lines = [l for l in (e.output or "").splitlines()
-                     if l.strip() and not l.startswith(("LLM_USAGE:", "GPT_DIRECT_RETRIES:"))]
-            msg = "\n".join(lines[-5:])[-2000:] or f"exit code {e.returncode}"
-            jprint(f"✗ Generation subprocess failed:\n{msg}")
-            return _result("failed_generation", f"subprocess_error: {msg}")
-        except subprocess.TimeoutExpired:
-            jprint("✗ Generation timed out.")
-            return _result("failed_generation", "timeout")
+            bpmn_to_svg(gen_bpmn, gen_bpmn_svg)
         except Exception as e:
-            jprint(f"✗ Generation error: {e}")
-            return _result("failed_generation", str(e))
+            jprint(f"✗ Conversion to SVG failed: {e}")
+            return _result("failed_conv_svg", str(e))
+    
+    except subprocess.CalledProcessError as e:
+        # stderr is merged into stdout (see _run_streaming); the error comes last
+        lines = [l for l in (e.output or "").splitlines()
+                 if l.strip() and not l.startswith(("LLM_USAGE:", "GPT_DIRECT_RETRIES:"))]
+        msg = "\n".join(lines[-5:])[-2000:] or f"exit code {e.returncode}"
+        jprint(f"✗ Generation subprocess failed:\n{msg}")
+        return _result("failed_generation", f"subprocess_error: {msg}")
+    except subprocess.TimeoutExpired:
+        jprint("✗ Generation timed out.")
+        return _result("failed_generation", "timeout")
+    except Exception as e:
+        jprint(f"✗ Generation error: {e}")
+        return _result("failed_generation", str(e))
 
-        if not gen_bpmn or not os.path.exists(gen_bpmn):
-            jprint("✗ Generated BPMN path is missing or does not exist.")
-            return _result("failed_generation", "bpmn_file_not_found")
+    if not gen_bpmn or not os.path.exists(gen_bpmn):
+        jprint("✗ Generated BPMN path is missing or does not exist.")
+        return _result("failed_generation", "bpmn_file_not_found")
 
-        jprint(f"✔ Generated: {gen_bpmn}")
+    jprint(f"✔ Generated: {gen_bpmn}")
 
     gen_seconds = round(time.time() - t0_gen, 2)
 
@@ -685,165 +688,183 @@ def run_one_job(job: dict) -> dict:
         return _result("ok_no_gold")
 
     map_seconds = -1
-    if test is not None:
-        # test mode: the given BPMN is checked as-is (no mapping, fixing or layout)
-        mapped_bpmn = gen_bpmn
-        jprint("✔ Test mode: skipping mapping, BPMN fixing and layout")
-    else:
-        # ── Step 2: Activity mapping ──────────────────────────────────────────
-        jprint("── Step 2: Activity mapping ──────────────────────────────────────────")
-        t0_map = time.time()
-        mapped_bpmn = None
+    # ── Step 2: Activity mapping ──────────────────────────────────────────
+    jprint("── Step 2: Activity mapping ──────────────────────────────────────────")
+    t0_map = time.time()
+    mapped_bpmn = None
+    try:
+        mapped = gen_bpmn.replace(".bpmn", "_mapped.bpmn")
+        _safe_makedirs(mapped)
+        align(gen_bpmn, gold_bpmn, mapped, model=mapping_model, verbose=False, print_map=True,
+              usage_log=map_calls)
+        if not os.path.exists(mapped):
+            raise FileNotFoundError(f"Mapped BPMN not created at: {mapped}")
+        mapped_bpmn = mapped
+        jprint(f"✔ Mapped:    {mapped}")
+    except Exception as e:
+        jprint(f"✗ Activity mapping failed: {e}")
+        return _result("failed_mapping", str(e))
+
+    map_seconds = round(time.time() - t0_map, 2)
+
+    # -- Step 3: fixing BPMN XML --
+    jprint("── Step 3: Fix BPMN XML ─────────────────")
+    # downstream code requires gateway elements to have incoming and outgoing elements
+    # we don't ask the LLM since this is technically duplication and we don't want to add a potential source of errors
+    jprint("- Fixing gateways")
+
+    try:
+        t0_fix = time.time()
+        mapped_fixed_bpmn = f"{mapped_bpmn[:-5]}_fixed.bpmn"
+        add_incoming_outgoing(mapped_bpmn, mapped_fixed_bpmn)
+        fix_seconds = round(time.time() - t0_fix, 2)
+    except Exception as e:
+        jprint(f"✗ Fixing BPMN XML failed: {e}")
+        return _result("failed_fix_bmpn", str(e))
+
+    # add layout to BPMN files
+    jprint("- Adding layout")
+    mapped_layout_bpmn = f"{mapped_fixed_bpmn[:-5]}_layout.bpmn"
+    try:
+        t0_layout = time.time()
+        add_dummy_di(mapped_fixed_bpmn, mapped_layout_bpmn)
+        layout_seconds = round(time.time() - t0_layout, 2)
+        jprint(f"Layout saved to {mapped_layout_bpmn}")
+    except Exception as e:
+        jprint(f"✗ Adding layout failed: {e}")
+        return _result("failed_add_layout", str(e))
+
+    mapped_bpmn = mapped_layout_bpmn
+
+    # ── Step 3b: Reduced model (SPECIFIC TO OUR EXPERIMENT) ───────────────
+    # Only for the CPW "Stroke 4": besides the mapped model, save a copy without the activities listed in
+    # data/prmt/knowledge/reduce/Stroke4.reduce.txt (+ its SVG), as <mapped model>-reduced.bpmn in the same folder
+    # (see reduce_model.py). This is not part of the general pipeline. The constraints (step 5) are checked on the
+    # reduced model; the structural comparison (step 4) and the SVG conversion (step 6) use the full mapped model.
+    cnstr_bpmn = mapped_bpmn  # the model the constraints are checked on
+    if cpw == REDUCE_CPW:
+        jprint("── Step 3b: Reduced model (specific to our Stroke 4 experiment) ──────")
         try:
-            mapped = gen_bpmn.replace(".bpmn", "_mapped.bpmn")
-            _safe_makedirs(mapped)
-            align(gen_bpmn, gold_bpmn, mapped, model=mapping_model, verbose=False, print_map=True,
-                  usage_log=map_calls)
-            if not os.path.exists(mapped):
-                raise FileNotFoundError(f"Mapped BPMN not created at: {mapped}")
-            mapped_bpmn = mapped
-            jprint(f"✔ Mapped:    {mapped}")
+            reduced_bpmn, n_act, n_pairs = experiment_reduced_model(mapped_bpmn)
+            jprint(f"✔ Reduced model ({n_act} activities, {sum(n_pairs.values())} gateway pairs removed): "
+                   f"{reduced_bpmn} (+ SVG)")
+            cnstr_bpmn = reduced_bpmn
+            jprint("→ (our experiment) constraints are checked on the reduced model")
         except Exception as e:
-            jprint(f"✗ Activity mapping failed: {e}")
-            return _result("failed_mapping", str(e))
-
-        map_seconds = round(time.time() - t0_map, 2)
-
-        # -- Step 3: fixing BPMN XML --
-        jprint("── Step 3: Fix BPMN XML ─────────────────")
-        # downstream code requires gateway elements to have incoming and outgoing elements
-        # we don't ask the LLM since this is technically duplication and we don't want to add a potential source of errors
-        jprint("- Fixing gateways")
-
-        try:
-            t0_fix = time.time()
-            mapped_fixed_bpmn = f"{mapped_bpmn[:-5]}_fixed.bpmn"
-            add_incoming_outgoing(mapped_bpmn, mapped_fixed_bpmn)
-            fix_seconds = round(time.time() - t0_fix, 2)
-        except Exception as e:
-            jprint(f"✗ Fixing BPMN XML failed: {e}")
-            return _result("failed_fix_bmpn", str(e))
-
-        # add layout to BPMN files
-        jprint("- Adding layout")
-        mapped_layout_bpmn = f"{mapped_fixed_bpmn[:-5]}_layout.bpmn"
-        try:
-            t0_layout = time.time()
-            add_dummy_di(mapped_fixed_bpmn, mapped_layout_bpmn)
-            layout_seconds = round(time.time() - t0_layout, 2)
-            jprint(f"Layout saved to {mapped_layout_bpmn}")
-        except Exception as e:
-            jprint(f"✗ Adding layout failed: {e}")
-            return _result("failed_add_layout", str(e))
-
-        mapped_bpmn = mapped_layout_bpmn
+            # no fallback to the full model: the constraint results would not be those of our experiment
+            jprint(f"✗ Creating the reduced model failed: {e}")
+            return _result("failed_reduce_model", str(e))
 
     # ── Step 4: Similarity ─────────────────────────────────────
     jprint("── Step 4: Similarity ─────────────────────────────────────")
-    # With knowledge constraints in the prompt (incl_knowl, set by batch_runner), 
-    # compare against the reference model with reified activities (<name>_reif.bpmn), if any
-    has_cnstrs = bool(incl_knowl)
-    sim_ref = gold_bpmn
-    if has_cnstrs:
-        reif_bpmn = os.path.splitext(gold_bpmn)[0] + "_reif.bpmn"
-        if os.path.exists(reif_bpmn):
-            sim_ref = reif_bpmn
-            jprint(f"→ Using reified reference model: {reif_bpmn}")
-    t0_struct = time.time()
-    jprint(f"comparing: {sim_ref}, {mapped_bpmn}")
-    (node_sim, struct_sim, ged, diff), _ = calc_struct_simil(sim_ref, mapped_bpmn, **{
-        'verbose': False, 
-        'all_equiv_gw_evt_mappings': False,
-        'incl_gw_dir': True,
-        'simil_matrix_folder': "out"
-    })[0]
+    if no_struct:
+        jprint("✔ Skipping structural comparison (--no-struct)")
+    else:
+        # With knowledge constraints in the prompt (incl_knowl, set by batch_runner), 
+        # compare against the reference model with reified activities (<name>_reif.bpmn), if any
+        has_cnstrs = bool(incl_knowl)
+        sim_ref = gold_bpmn
+        if has_cnstrs:
+            reif_bpmn = os.path.splitext(gold_bpmn)[0] + "_reif.bpmn"
+            if os.path.exists(reif_bpmn):
+                sim_ref = reif_bpmn
+                jprint(f"→ Using reified reference model: {reif_bpmn}")
+        t0_struct = time.time()
+        jprint(f"comparing: {sim_ref}, {mapped_bpmn}")
+        (node_sim, struct_sim, ged, diff), _ = calc_struct_simil(sim_ref, mapped_bpmn, **{
+            'verbose': False, 
+            'all_equiv_gw_evt_mappings': False,
+            'incl_gw_dir': True,
+            'simil_matrix_folder': "out"
+        })[0]
     
-    struct_sim_seconds = round(time.time() - t0_struct, 2)
-    jprint(f"→ Structural similarity: {struct_sim}")
-    out_folder = os.path.dirname(mapped_bpmn)
-    try:
-        t0_render = time.time()
-        render_diff(sim_ref, mapped_bpmn, diff, backend='pm4py', show_output=False, 
-                    diag1_out=os.path.join(out_folder, "cmp_ref.svg"), 
-                    diag2_out=os.path.join(out_folder, "cmp_out.svg"))
-        render_diff_seconds = round(time.time() - t0_render, 2)
-    except Exception as e:
-        jprint(f"✗ Calculating similarity failed: {e}")
-        return _result("failed_calc_simil", str(e))
+        struct_sim_seconds = round(time.time() - t0_struct, 2)
+        jprint(f"→ Structural similarity: {struct_sim}")
+        out_folder = os.path.dirname(mapped_bpmn)
+        try:
+            t0_render = time.time()
+            render_diff(sim_ref, mapped_bpmn, diff, backend='pm4py', show_output=False, 
+                        diag1_out=os.path.join(out_folder, "cmp_ref.svg"), 
+                        diag2_out=os.path.join(out_folder, "cmp_out.svg"))
+            render_diff_seconds = round(time.time() - t0_render, 2)
+        except Exception as e:
+            jprint(f"✗ Calculating similarity failed: {e}")
+            return _result("failed_calc_simil", str(e))
 
     # ── Step 5: Constraint conformance ─────────────────────────────────
 
     jprint("── Step 5: Constraint conformance ─────────────────────────────────────")
+    if cnstr_bpmn != mapped_bpmn:
+        jprint(f"(on the reduced model, specific to our Stroke 4 experiment: {cnstr_bpmn})")
+    if no_cnstr:
+        jprint("✔ Skipping constraint checking (--no-cnstr)")
+    else:
+        # get constraint category from label
+        def _label_cat(name): # in case of underscore, drop the part afterwards
+            stripped = name.rsplit("_", 1)[0] if "_" in name else name
+            return stripped # if cpw_cnstrs.get(stripped) == "PrioritizedConditional" else name
 
-    # get constraint category from label
-    def _label_cat(name): # in case of underscore, drop the part afterwards
-        stripped = name.rsplit("_", 1)[0] if "_" in name else name
-        return stripped # if cpw_cnstrs.get(stripped) == "PrioritizedConditional" else name
+        # LTL constraints
+        try:
+            t0_ltl = time.time()
+            ltl_res = check_ltl_cnstrs(cnstr_bpmn, ltl_cnstr)
+            # this is the fine-grained score; not per constraint category, but per individual constraint
+            ltl_score = ltl_res.score(); ltl_conf = ltl_res.summary()
+            ltl_seconds = round(time.time() - t0_ltl, 2)
+            jprint(f"LTL time: {ltl_seconds}s")
+            jprint(f"→ LTL score: {ltl_score}")
+            jprint(f"→ LTL conformance: {ltl_conf}")
+        except Exception as e:
+            jprint(f"✗ LTL constraint check failed: {e}")
+            return _result("failed_ltl_check", str(e))
 
-    # LTL constraints
-    try:
-        t0_ltl = time.time()
-        ltl_res = check_ltl_cnstrs(mapped_bpmn, ltl_cnstr)
-        # this is the fine-grained score; not per constraint category, but per individual constraint
-        ltl_score = ltl_res.score(); ltl_conf = ltl_res.summary()
-        ltl_seconds = round(time.time() - t0_ltl, 2)
-        jprint(f"LTL time: {ltl_seconds}s")
-        jprint(f"→ LTL score: {ltl_score}")
-        jprint(f"→ LTL conformance: {ltl_conf}")
-    except Exception as e:
-        jprint(f"✗ LTL constraint check failed: {e}")
-        return _result("failed_ltl_check", str(e))
+        # other constraints
+        try:
+            if not cnstr_ontology:
+                raise ValueError("no constraints ontology given (cnstr_ontology)")
+            t0_cnstr = time.time()
+            cnstr_res = check_activ_cnstrs(cnstr_ontology, cnstr_bpmn, cpw)
+            # this is the fine-grained score; not per constraint category, but per individual constraint
+            cnstr_score = cnstr_res.score(); cnstr_conf = cnstr_res.summary()
+            cnstr_seconds = round(time.time() - t0_cnstr, 2)
+            jprint(f"→ Constraints (other) score: {cnstr_score}")
+            jprint(f"→ Constraints (other) conformance: {cnstr_conf}")
+        except Exception as e:
+            jprint(f"✗ Constraint check (other) failed: {e}")
+            return _result("failed_cnstr_check", str(e))
 
-    # other constraints
-    try:
-        if not cnstr_ontology:
-            raise ValueError("no constraints ontology given (cnstr_ontology)")
-        t0_cnstr = time.time()
-        cnstr_res = check_activ_cnstrs(cnstr_ontology, mapped_bpmn, cpw)
-        # this is the fine-grained score; not per constraint category, but per individual constraint
-        cnstr_score = cnstr_res.score(); cnstr_conf = cnstr_res.summary()
-        cnstr_seconds = round(time.time() - t0_cnstr, 2)
-        jprint(f"→ Constraints (other) score: {cnstr_score}")
-        jprint(f"→ Constraints (other) conformance: {cnstr_conf}")
-    except Exception as e:
-        jprint(f"✗ Constraint check (other) failed: {e}")
-        return _result("failed_cnstr_check", str(e))
+        # ── Step 5b: Overall constraint score (ltl + cnstr) ────────────────
+        jprint("── Step 5b: Overall constraint score ─────────────────────────────────")
+        try:
+            # returns constraint categories for this CPW
+            cpw_cnstrs = load_constraint_map(cnstr_ontology, cpw)
+            # e.g. for CAP: {"cap1": "DecisionalDependency",
+            # "cap2": "DecisionalDependency", "cap3": "DecisionalDependency", "cap4": "Conflict",
+            # "cap5": "EntryPoint", "cap6": "PrioritizedConditional"}
 
-    # ── Step 5b: Overall constraint score (ltl + cnstr) ────────────────
-    jprint("── Step 5b: Overall constraint score ─────────────────────────────────")
-    try:
-        # returns constraint categories for this CPW
-        cpw_cnstrs = load_constraint_map(cnstr_ontology, cpw)
-        # e.g. for CAP: {"cap1": "DecisionalDependency",
-        # "cap2": "DecisionalDependency", "cap3": "DecisionalDependency", "cap4": "Conflict",
-        # "cap5": "EntryPoint", "cap6": "PrioritizedConditional"}
+            cpw_total_cnstrs = len(cpw_cnstrs)
 
-        cpw_total_cnstrs = len(cpw_cnstrs)
-
-        # get (unique) failed constraint categories for this CPW
-        # (set of categories; if an individual of a category failed, entire category failed)
-        failed_cat = {_label_cat(r.name) for res in (ltl_res, cnstr_res) for r in res.filter_results(False)}
-        # (assume that failed_cat is in cpw_cnstrs)
-        cpw_succ_cnstrs = cpw_total_cnstrs - len(failed_cat)
-        cpw_score = cpw_succ_cnstrs / cpw_total_cnstrs if cpw_total_cnstrs else 1.0
-        jprint(f"→ Overall: {cpw_succ_cnstrs}/{cpw_total_cnstrs} constraints hold (score {cpw_score})")
-    except Exception as e:
-        jprint(f"✗ Overall constraint score failed: {e}")
-        return _result("failed_cpw_score", str(e))
+            # get (unique) failed constraint categories for this CPW
+            # (set of categories; if an individual of a category failed, entire category failed)
+            failed_cat = {_label_cat(r.name) for res in (ltl_res, cnstr_res) for r in res.filter_results(False)}
+            # (assume that failed_cat is in cpw_cnstrs)
+            cpw_succ_cnstrs = cpw_total_cnstrs - len(failed_cat)
+            cpw_score = cpw_succ_cnstrs / cpw_total_cnstrs if cpw_total_cnstrs else 1.0
+            jprint(f"→ Overall: {cpw_succ_cnstrs}/{cpw_total_cnstrs} constraints hold (score {cpw_score})")
+        except Exception as e:
+            jprint(f"✗ Overall constraint score failed: {e}")
+            return _result("failed_cpw_score", str(e))
 
     # ── Step 6: Convert to SVG ──────────────────────────────────
     jprint("── Step 6: Convert BPMN to SVG ─────────────────")
-    if test is not None:
-        jprint("✔ Test mode: skipping SVG conversion")
-    else:
-        mapped_bpmn_svg = f"{mapped_bpmn[:-5]}.svg"
-        try:
-            t0_svg = time.time()
-            bpmn_to_svg(mapped_bpmn, mapped_bpmn_svg)
-            svg_seconds = round(time.time() - t0_svg, 2)
-        except Exception as e:
-            jprint(f"✗ Conversion to SVG failed: {e}")
-            return _result("failed_conv_svg", str(e))
+    mapped_bpmn_svg = f"{mapped_bpmn[:-5]}.svg"
+    try:
+        t0_svg = time.time()
+        bpmn_to_svg(mapped_bpmn, mapped_bpmn_svg)
+        svg_seconds = round(time.time() - t0_svg, 2)
+    except Exception as e:
+        jprint(f"✗ Conversion to SVG failed: {e}")
+        return _result("failed_conv_svg", str(e))
 
     # ── All done ─────────────────────────────────────────────────────────
     return {

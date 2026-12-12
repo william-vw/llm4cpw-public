@@ -67,7 +67,7 @@ def has_content(path):
     return os.path.isfile(path) and os.path.getsize(path) > 0
 
 
-def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS, flag=None):
+def main(sys_config, cpw, prompt_config, verbose=False, runs=NR_RUNS, flag=None):
     system = sys_config['system']; model = sys_config['model']
     id = f"{cpw}-{system}_{model.replace("-", "_")}".lower()
     if prompt_config['incl_model_guide']:
@@ -166,10 +166,6 @@ def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS,
     cur_man["ltl_cnstr"]            = os.path.join("data", "prmt", "knowledge", "cnstrs", cur_man["ltl_cnstr_filename"])
     cur_man["cnstr_ontology"]       = os.path.join("data", "prmt", "knowledge", "cnstrs", "constraints.owl")
 
-    # setup test
-    if test is not None:
-        cur_man["test"]             = test
-
     # experiment-specific files
     manifest_path                   = os.path.join(exp_dir, "batch_manifest.json")
     #results_db                      = os.path.join(exp_dir, f"{cpw}.sqlite")
@@ -197,6 +193,10 @@ def main(sys_config, cpw, prompt_config, verbose=False, test=None, runs=NR_RUNS,
         cmd.append("--incl-knowl")
     if prompt_config['incl_vocab']:
         cmd.append("--incl-vocab")
+    if prompt_config.get('no_struct'):
+        cmd.append("--no-struct")
+    if prompt_config.get('no_cnstr'):
+        cmd.append("--no-cnstr")
     if ONLY_SUCCESSFUL:
         cmd.append("--only-successful")
     if flag is not None:
@@ -238,11 +238,12 @@ def parse_args():
     p.add_argument("-mg", "--incl_model_guide", type=bool, nargs='?', const=True, default=False, help="Include modelling guidelines")
     p.add_argument("-ks", "--incl_knowl", type=bool, nargs='?', const=True, default=False, help="Include knowledge statements")
     p.add_argument("-vo", "--incl_vocab", type=bool, nargs='?', const=True, default=False, help="Include the vocabulary of task labels (data/prmt/knowledge/tasks/<cpw>.tasks.txt)")
-    p.add_argument("-t", "--test", help="Path to a BPMN file to check directly (structural similarity + conformance only)", required=False, default=None)
     p.add_argument("-s", "--system", help=f"System identifier, i.e., one of {','.join(MANIFESTS.keys())}")
     p.add_argument("-m", "--model", help=f"Foundational model suffixed by effort (e.g., gpt-5.4-medium)")
     p.add_argument("-r", "--runs", type=int, default=NR_RUNS, help=f"Number of successful runs per CPW (default {NR_RUNS})")
     p.add_argument("-v", "--verbose", type=bool, nargs='?', const=True, default=False, help="Print detailed step stdouts (pipeline)")
+    p.add_argument("--no-struct", action="store_true", help="Skip the structural comparison with the reference model")
+    p.add_argument("--no-cnstr", action="store_true", help="Skip the constraint checking (LTL and other constraints)")
     p.add_argument("-f", "--flag", default=None, help="Free-form flag stored in the 'flag' column of each run in the results db")
     return p.parse_args()
 
@@ -250,11 +251,12 @@ def parse_args():
 if __name__ == "__main__":
     args = parse_args()
     sys_config = { 'system': args.system, 'model': args.model }
-    prompt_config = { 'incl_model_guide': args.incl_model_guide, 'incl_knowl': args.incl_knowl, 'incl_vocab': args.incl_vocab }
+    prompt_config = { 'incl_model_guide': args.incl_model_guide, 'incl_knowl': args.incl_knowl, 'incl_vocab': args.incl_vocab,
+                     'no_struct': args.no_struct, 'no_cnstr': args.no_cnstr }
 
     cpws = [cpw.strip() for cpw in args.cpw.split(",") if cpw.strip()]
     exit_code = 0
     for cpw in cpws:
         print(f"\n\n=== CPW: {cpw} ===")
-        exit_code = main(sys_config, cpw, prompt_config, args.verbose, args.test, args.runs, args.flag) or exit_code
+        exit_code = main(sys_config, cpw, prompt_config, args.verbose, args.runs, args.flag) or exit_code
     sys.exit(exit_code)

@@ -1,0 +1,18 @@
+Label from A,Best match in B,Labels in B
+Check for sepsis onset,Check for sepsis onset,
+Mark: sepsis onset,Mark: sepsis onset,
+Give antibiotics,Give antibiotics,
+Perform chest x-ray,Perform chest x-ray,
+Wait for chest x-ray results before giving antibiotics,,Give antibiotics
+"Assess severity, admission and ICU requirements, and SIRS criteria",,
+Blood cultures,Blood cultures,
+Consider PCR testing for Legionella,,
+PCR testing for Legionella,PCR testing for Legionella,
+"Measure oxygen saturation and obtain CBC, electrolytes and renal function tests","Routine blood work: CBC, electrolytes, renal function tests",
+"Consider blood gases, lactate, liver enzymes and liver function tests","Blood gases, lactate, liver enzyme and liver function tests",
+Consider sputum culture,,
+Obtain sputum culture,Sputum culture,
+Consider Gram staining of sputum,Gram staining,
+Perform urine antigen testing,Urine antigen testing,
+Assess response to drug therapy after 48–72 hours,,
+Perform urine antigen testing for nonresponse,,

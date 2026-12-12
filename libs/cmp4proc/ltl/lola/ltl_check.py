@@ -721,14 +721,17 @@ def run_lola(
             text=True,
         )
 
-        match = re.search(r"result:\s*(yes|no)", result.stderr, flags=re.IGNORECASE)
+        # LoLA splits e.g. a top-level AND into subformulas and prints a
+        # "result:" line for each, then one for the whole formula -- the
+        # overall verdict is the last one.
+        matches = re.findall(r"result:\s*(yes|no)", result.stderr, flags=re.IGNORECASE)
 
-        if match is None:
+        if not matches:
             raise RuntimeError(
                 "Could not parse LoLA's result from its output:\n\n" + result.stderr
             )
 
-        holds = match.group(1).lower() == "yes"
+        holds = matches[-1].lower() == "yes"
         witness = Path(path_file).read_text(encoding="utf-8")
 
         return holds, witness, result.stderr

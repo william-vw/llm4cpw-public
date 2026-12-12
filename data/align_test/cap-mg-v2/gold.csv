@@ -1,0 +1,14 @@
+Label from A,Best match in B,Labels in B
+Obtain a chest x-ray to confirm the diagnosis of CAP,Perform chest x-ray,
+Mark: sepsis onset,Mark: sepsis onset,
+Wait for results of the chest x-ray,,Check for sepsis onset
+Give antibiotics,Give antibiotics,
+"Measure oxygen saturation and obtain routine blood work: CBC, electrolytes, and renal function tests","Routine blood work: CBC, electrolytes, renal function tests",Give antibiotics
+"Consider blood gases, lactate, liver enzyme and liver function tests","Blood gases, lactate, liver enzyme and liver function tests",
+Consider a sputum culture,Sputum culture,
+Consider Gram staining,Gram staining,Oxygen saturation
+Obtain blood cultures,Blood cultures,
+Perform urine antigen testing,Urine antigen testing,
+Consider PCR testing for Legionella,PCR testing for Legionella,
+,,
+,,

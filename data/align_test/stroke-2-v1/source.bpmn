@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="http://www.example.com/bpmn">
+  <process id="Module2EarlyTreatment" name="Early treatment of TIA or minor nondisabling stroke" isExecutable="false">
+    <documentation>Scope: Module 2 recommendations 2.1–2.4. Recommendations 2.5–2.8 do not apply to TIA or minor nondisabling stroke. OHTAC also recommends establishing accreditation standards for TIA/minor stroke care to ensure equitable access to appropriate, high-quality care regardless of the location of initial presentation; this is a system-level recommendation rather than a step in an individual patient's care.</documentation>
+    <startEvent id="Start" name="Patient presents with TIA or minor nondisabling stroke"/>
+    <parallelGateway id="EarlySplit"/>
+    <task id="MeasureGlucose" name="Measure random blood glucose"/>
+    <exclusiveGateway id="GlucoseDecision" name="What is the first random glucose result?"/>
+    <task id="CorrectHypoglycemia" name="Correct hypoglycemia immediately"/>
+    <task id="RepeatGlucose" name="Repeat blood glucose measurement"/>
+    <exclusiveGateway id="GlucoseJoin" name="Initial glucose result addressed"/>
+    <task id="MeasureTemp" name="Evaluate temperature with routine vital signs every 4 hours for the first 48 hours"/>
+    <exclusiveGateway id="TempDecision" name="Is temperature above 37.5 °C?"/>
+    <parallelGateway id="FeverSplit"/>
+    <task id="ReduceTemp" name="Initiate temperature-reducing measures"/>
+    <task id="InvestigateInfection" name="Investigate potential infection"/>
+    <parallelGateway id="FeverJoin"/>
+    <task id="TreatFever" name="Initiate antipyretic and antimicrobial therapy as required"/>
+    <exclusiveGateway id="TempJoin" name="Temperature reading assessed and managed"/>
+    <exclusiveGateway id="MonitoringDecision" name="Is another 4-hourly temperature check due within the first 48 hours?"/>
+    <task id="Prevention" name="Provide appropriate cross-continuum secondary prevention assessments and therapies whether admitted or discharged (Modules 5 and 10)"/>
+    <task id="AssessPresentation" name="Determine symptom onset, TIA risk features, minor stroke status, and need for emergency evaluation">
+      <documentation>High-risk TIA features include a hemispheric event (sudden hemiparesis, speech difficulty, or monocular vision loss) and/or high-risk conditions such as atrial fibrillation, especially if inadequately anticoagulated, or ipsilateral carotid atherosclerosis with more than 50% stenosis. Minor stroke includes very mild persistent symptoms or no residual symptoms with a small asymptomatic infarct on imaging.</documentation>
+    </task>
+    <exclusiveGateway id="UrgentDecision" name="Does the TIA presentation warrant ED evaluation for possible admission?"/>
+    <task id="EmergencyEvaluation" name="Evaluate in the ED and consider hospital admission">
+      <documentation>Examples include fluctuating or crescendo hemibody motor weakness, sensory loss, or speech difficulty. Motor weakness may affect one segment (face, arm, or leg); highest-risk sensory loss involves at least two contiguous segments (face/arm or arm/leg) on one side.</documentation>
+    </task>
+    <exclusiveGateway id="UrgentJoin" name="Need for ED admission assessment addressed"/>
+    <exclusiveGateway id="RiskDecision" name="Is this a high-risk TIA or minor stroke rather than a TIA without high-risk features?"/>
+    <exclusiveGateway id="LateDecision" name="Was medical attention sought more than 48 hours after symptom onset?"/>
+    <task id="LateReferral" name="Refer for evaluation at a specialized TIA/minor stroke clinic or outpatient stroke-prevention clinic within 24 hours of initial presentation"/>
+    <exclusiveGateway id="AccessDecision" name="Would delay in accessing a specialized clinic endanger the patient?"/>
+    <task id="ClinicCare" name="Arrange immediate evaluation and treatment at a specialized TIA/minor stroke clinic">
+      <documentation>The clinic has stroke expertise and resources for brain and vascular imaging, heart monitoring, and laboratory tests in one place to initiate rapid treatment.</documentation>
+    </task>
+    <task id="EDCare" name="Provide evaluation in an appropriately resourced ED and consider inpatient stroke-prevention evaluation and management"/>
+    <exclusiveGateway id="AccessJoin" name="Safe immediate evaluation setting selected"/>
+    <task id="HighPriority" name="Prioritize brain CT and eligible antiplatelet initiation as soon as possible and no later than 24 hours after symptom onset"/>
+    <exclusiveGateway id="LateJoin" name="High-risk or minor stroke evaluation pathway established"/>
+    <task id="LowPriority" name="Arrange brain CT and eligible antiplatelet initiation as soon as possible and no later than 24 hours after initial presentation"/>
+    <exclusiveGateway id="RiskJoin" name="Risk-specific setting and timing established"/>
+    <task id="BrainCT" name="Perform brain CT to assess for intracranial hemorrhage"/>
+    <exclusiveGateway id="EligibleDecision" name="Has imaging excluded hemorrhage, with no antiplatelet contraindication and no antiplatelet agent at presentation?"/>
+    <exclusiveGateway id="AgentDecision" name="Which immediate antiplatelet regimen is selected?"/>
+    <task id="ASA" name="Load ASA 160 mg, then give enteric-coated ASA 81–325 mg daily (usually 81 mg/day)"/>
+    <task id="Clopidogrel" name="Load clopidogrel 300 mg, then give 75 mg daily"/>
+    <task id="Dipyridamole" name="Load ASA 160 mg, then give extended-release dipyridamole 200 mg/ASA 25 mg twice daily"/>
+    <exclusiveGateway id="AgentJoin" name="Immediate antiplatelet regimen selected and initiated"/>
+    <exclusiveGateway id="EligibleJoin" name="Antiplatelet initiation decision addressed"/>
+    <exclusiveGateway id="FollowDecision" name="Is this a TIA without high-risk features?"/>
+    <task id="OutpatientFollow" name="Refer to an outpatient stroke-prevention clinic for comprehensive evaluation and management within 1 month of symptom onset">
+      <documentation>Examples include a provincial stroke-prevention clinic or a community neurology or internal medicine clinic with a stroke-prevention focus.</documentation>
+    </task>
+    <task id="TailorTreatment" name="Provide further stroke-prevention treatments tailored to the patient"/>
+    <exclusiveGateway id="FollowJoin" name="Risk-specific prevention pathway addressed"/>
+    <parallelGateway id="EarlyJoin"/>
+    <endEvent id="End" name="Early treatment pathway complete"/>
+    <sequenceFlow id="f01" sourceRef="Start" targetRef="EarlySplit"/>
+    <sequenceFlow id="f02" sourceRef="EarlySplit" targetRef="MeasureGlucose"/>
+    <sequenceFlow id="f03" sourceRef="MeasureGlucose" targetRef="GlucoseDecision"/>
+    <sequenceFlow id="f04" sourceRef="GlucoseDecision" targetRef="CorrectHypoglycemia" name="Hypoglycemia"/>
+    <sequenceFlow id="f05" sourceRef="GlucoseDecision" targetRef="RepeatGlucose" name="Above 11 mmol/L"/>
+    <sequenceFlow id="f06" sourceRef="GlucoseDecision" targetRef="GlucoseJoin" name="Neither"/>
+    <sequenceFlow id="f07" sourceRef="CorrectHypoglycemia" targetRef="GlucoseJoin"/>
+    <sequenceFlow id="f08" sourceRef="RepeatGlucose" targetRef="GlucoseJoin"/>
+    <sequenceFlow id="f09" sourceRef="GlucoseJoin" targetRef="EarlyJoin"/>
+    <exclusiveGateway id="MonitoringJoin" name="Initial or next scheduled temperature check"/>
+    <sequenceFlow id="f10" sourceRef="EarlySplit" targetRef="MonitoringJoin"/>
+    <sequenceFlow id="f11" sourceRef="MonitoringJoin" targetRef="MeasureTemp"/>
+    <sequenceFlow id="f12" sourceRef="MeasureTemp" targetRef="TempDecision"/>
+    <sequenceFlow id="f13" sourceRef="TempDecision" targetRef="FeverSplit" name="Above 37.5 °C"/>
+    <sequenceFlow id="f14" sourceRef="TempDecision" targetRef="TempJoin" name="At or below 37.5 °C"/>
+    <sequenceFlow id="f15" sourceRef="FeverSplit" targetRef="ReduceTemp"/>
+    <sequenceFlow id="f16" sourceRef="FeverSplit" targetRef="InvestigateInfection"/>
+    <sequenceFlow id="f17" sourceRef="ReduceTemp" targetRef="FeverJoin"/>
+    <sequenceFlow id="f18" sourceRef="InvestigateInfection" targetRef="FeverJoin"/>
+    <sequenceFlow id="f19" sourceRef="FeverJoin" targetRef="TreatFever"/>
+    <sequenceFlow id="f20" sourceRef="TreatFever" targetRef="TempJoin"/>
+    <sequenceFlow id="f21" sourceRef="TempJoin" targetRef="MonitoringDecision"/>
+    <sequenceFlow id="f22" sourceRef="MonitoringDecision" targetRef="MonitoringJoin" name="Yes, at next scheduled check"/>
+    <sequenceFlow id="f23" sourceRef="MonitoringDecision" targetRef="EarlyJoin" name="No"/>
+    <sequenceFlow id="f24" sourceRef="EarlySplit" targetRef="Prevention"/>
+    <sequenceFlow id="f25" sourceRef="Prevention" targetRef="EarlyJoin"/>
+    <sequenceFlow id="f26" sourceRef="EarlySplit" targetRef="AssessPresentation"/>
+    <sequenceFlow id="f27" sourceRef="AssessPresentation" targetRef="UrgentDecision"/>
+    <sequenceFlow id="f28" sourceRef="UrgentDecision" targetRef="EmergencyEvaluation" name="Yes"/>
+    <sequenceFlow id="f29" sourceRef="UrgentDecision" targetRef="UrgentJoin" name="No"/>
+    <sequenceFlow id="f30" sourceRef="EmergencyEvaluation" targetRef="UrgentJoin"/>
+    <sequenceFlow id="f31" sourceRef="UrgentJoin" targetRef="RiskDecision"/>
+    <sequenceFlow id="f32" sourceRef="RiskDecision" targetRef="LateDecision" name="High-risk TIA or minor stroke"/>
+    <sequenceFlow id="f33" sourceRef="RiskDecision" targetRef="LowPriority" name="TIA without high-risk features"/>
+    <sequenceFlow id="f34" sourceRef="LateDecision" targetRef="LateReferral" name="More than 48 hours"/>
+    <sequenceFlow id="f35" sourceRef="LateDecision" targetRef="AccessDecision" name="Within 48 hours"/>
+    <sequenceFlow id="f36" sourceRef="AccessDecision" targetRef="EDCare" name="Unsafe delay"/>
+    <sequenceFlow id="f37" sourceRef="AccessDecision" targetRef="ClinicCare" name="No unsafe delay"/>
+    <sequenceFlow id="f38" sourceRef="EDCare" targetRef="AccessJoin"/>
+    <sequenceFlow id="f39" sourceRef="ClinicCare" targetRef="AccessJoin"/>
+    <sequenceFlow id="f40" sourceRef="AccessJoin" targetRef="HighPriority"/>
+    <sequenceFlow id="f41" sourceRef="HighPriority" targetRef="LateJoin"/>
+    <sequenceFlow id="f42" sourceRef="LateReferral" targetRef="LateJoin"/>
+    <sequenceFlow id="f43" sourceRef="LateJoin" targetRef="RiskJoin"/>
+    <sequenceFlow id="f44" sourceRef="LowPriority" targetRef="RiskJoin"/>
+    <sequenceFlow id="f45" sourceRef="RiskJoin" targetRef="BrainCT"/>
+    <sequenceFlow id="f46" sourceRef="BrainCT" targetRef="EligibleDecision"/>
+    <task id="RouteAssessment" name="Offer rectal or gastric ASA if necessary for an ASA-containing regimen, including after failed swallowing screening"/>
+    <sequenceFlow id="f47" sourceRef="EligibleDecision" targetRef="RouteAssessment" name="Yes"/>
+    <sequenceFlow id="f48" sourceRef="RouteAssessment" targetRef="AgentDecision"/>
+    <sequenceFlow id="f49" sourceRef="EligibleDecision" targetRef="EligibleJoin" name="No new regimen under this recommendation"/>
+    <sequenceFlow id="f50" sourceRef="AgentDecision" targetRef="ASA" name="ASA"/>
+    <sequenceFlow id="f51" sourceRef="AgentDecision" targetRef="Clopidogrel" name="Clopidogrel"/>
+    <sequenceFlow id="f52" sourceRef="AgentDecision" targetRef="Dipyridamole" name="Extended-release dipyridamole/ASA"/>
+    <sequenceFlow id="f53" sourceRef="ASA" targetRef="AgentJoin"/>
+    <sequenceFlow id="f54" sourceRef="Clopidogrel" targetRef="AgentJoin"/>
+    <sequenceFlow id="f55" sourceRef="Dipyridamole" targetRef="AgentJoin"/>
+    <sequenceFlow id="f56" sourceRef="AgentJoin" targetRef="EligibleJoin"/>
+    <sequenceFlow id="f57" sourceRef="EligibleJoin" targetRef="FollowDecision"/>
+    <sequenceFlow id="f58" sourceRef="FollowDecision" targetRef="OutpatientFollow" name="Yes"/>
+    <sequenceFlow id="f59" sourceRef="FollowDecision" targetRef="TailorTreatment" name="No, high-risk TIA or minor stroke"/>
+    <sequenceFlow id="f60" sourceRef="OutpatientFollow" targetRef="FollowJoin"/>
+    <sequenceFlow id="f61" sourceRef="TailorTreatment" targetRef="FollowJoin"/>
+    <sequenceFlow id="f62" sourceRef="FollowJoin" targetRef="EarlyJoin"/>
+    <sequenceFlow id="f63" sourceRef="EarlyJoin" targetRef="End"/>
+  </process>
+</definitions>

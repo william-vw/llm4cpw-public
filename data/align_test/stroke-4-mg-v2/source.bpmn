@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+ xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+ xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+ xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+ targetNamespace="http://www.example.com/bpmn">
+ <process id="EarlyStrokeAssessment" name="Early assessment of a stroke patient" isExecutable="false">
+  <startEvent id="Start"/>
+  <parallelGateway id="Assessments"/>
+  <task id="ABC" name="Rapidly evaluate airway, breathing and circulation"/>
+  <task id="Neurology" name="Examine for focal neurological deficits and assess severity on a standardized stroke scale (NIHSS or CNS)"/>
+  <task id="ECG" name="Perform ECG for atrial fibrillation and other acute arrhythmias without delaying acute treatment"/>
+  <task id="Blood" name="Obtain CBC including platelet count, electrolytes, creatinine, glucose, INR and partial thromboplastin time"/>
+  <exclusiveGateway id="TroponinIndication" name="Is troponin testing clinically indicated?"/>
+  <task id="Troponin" name="Obtain troponin test"/>
+  <exclusiveGateway id="TroponinMerge" name="Troponin indication addressed"/>
+  <exclusiveGateway id="ChestIndication" name="Is a chest x-ray being obtained?"/>
+  <task id="Chest" name="Obtain chest x-ray without delaying assessment for thrombolysis"/>
+  <exclusiveGateway id="ChestMerge" name="Chest x-ray pathway complete"/>
+  <exclusiveGateway id="Window" name="Suspected acute stroke within the acute treatment time window?"/>
+  <task id="Image" name="Obtain rapid brain imaging (non-contrast CT or MRI) and CTA; door to CT/CTA less than 25 minutes"/>
+  <task id="Read" name="Have a provider with brain imaging expertise immediately interpret the brain imaging"/>
+  <parallelGateway id="TreatmentAssessments"/>
+  <task id="Lysis" name="Assess for thrombolysis"/>
+  <exclusiveGateway id="AdvancedIndication" name="Acute ischemic stroke clinically eligible for acute stroke treatments?"/>
+  <exclusiveGateway id="AdvancedChoice" name="Which advanced CT imaging approach is under consideration?"/>
+  <task id="Multiphase" name="Consider CT with multiphase CTA"/>
+  <task id="Perfusion" name="Consider perfusion CT"/>
+  <exclusiveGateway id="AdvancedChoiceMerge" name="Advanced CT option considered"/>
+  <exclusiveGateway id="AdvancedMerge" name="Advanced imaging eligibility addressed"/>
+  <exclusiveGateway id="EVTIndication" name="Potentially disabling acute neurological symptoms and clinical and imaging criteria met, with presentation within 6 hours of onset or treatment feasible within 12 hours of onset?"/>
+  <task id="EVT" name="Consider endovascular therapy"/>
+  <exclusiveGateway id="EVTMerge" name="Endovascular therapy criteria addressed"/>
+  <parallelGateway id="TreatmentAssessmentsDone"/>
+  <exclusiveGateway id="TreatIndication" name="Is acute treatment indicated?"/>
+  <task id="Treat" name="Initiate indicated acute treatment without waiting for ECG"/>
+  <exclusiveGateway id="TreatMerge" name="Acute treatment indication addressed"/>
+  <exclusiveGateway id="WindowMerge" name="Acute treatment window pathway complete"/>
+  <exclusiveGateway id="Subtype" name="ICH, TIA or ischemic stroke presenting beyond 48 hours, or other presentation?"/>
+  <task id="LateImage" name="Obtain vascular imaging of brain and neck arteries as soon as possible"/>
+  <parallelGateway id="ICHWorkup"/>
+  <task id="ICHEmergency" name="Promptly recognize ICH as a medical emergency and obtain immediate evaluation by a physician with stroke management expertise"/>
+  <task id="Anticoagulants" name="Ask about anticoagulant therapy during acute ICH evaluation"/>
+  <exclusiveGateway id="ICHImaging" name="Selected for ICH angiography, and if so which modality?"/>
+  <task id="ICHCTA" name="Obtain CTA as soon as possible for selected ICH patient"/>
+  <task id="ICHMRA" name="Obtain MRA as soon as possible for selected ICH patient"/>
+  <exclusiveGateway id="ICHImageMerge" name="Selective ICH imaging addressed"/>
+  <parallelGateway id="ICHWorkupDone"/>
+  <exclusiveGateway id="SubtypeMerge" name="Presentation-specific examinations addressed"/>
+  <exclusiveGateway id="Stroke" name="Stroke patient requiring swallowing precautions?"/>
+  <task id="NPO" name="Make patient NPO initially"/>
+  <exclusiveGateway id="Alert" name="Patient not alert within the first 24 hours?"/>
+  <task id="Monitor" name="Monitor patient closely until clinically appropriate to screen swallowing"/>
+  <exclusiveGateway id="AlertMerge" name="Clinically appropriate time for swallowing screen"/>
+  <task id="Screen" name="Screen swallowing with a simple, valid, reliable bedside protocol before oral medication, fluid or food"/>
+  <exclusiveGateway id="Dysphagia" name="Features indicating dysphagia or pulmonary aspiration?"/>
+  <task id="FullAssessment" name="Obtain full clinical swallowing assessment by a speech-language pathologist or appropriately trained specialist"/>
+  <task id="Advice" name="Advise on swallowing ability and required consistency of diet and fluids"/>
+  <exclusiveGateway id="DysphagiaMerge" name="Swallowing findings addressed"/>
+  <exclusiveGateway id="StrokeMerge" name="Stroke swallowing precautions addressed"/>
+  <task id="PreventionAssessment" name="Provide appropriate cross-continuum secondary prevention assessments regardless of admission or ED discharge"/>
+  <task id="PreventionTherapy" name="Provide appropriate cross-continuum secondary prevention therapies regardless of admission or ED discharge"/>
+  <parallelGateway id="AssessmentsDone"/>
+  <endEvent id="End"/>
+  <sequenceFlow id="f01" sourceRef="Start" targetRef="Assessments"/>
+  <sequenceFlow id="f02" sourceRef="Assessments" targetRef="ABC"/>
+  <sequenceFlow id="f03" sourceRef="ABC" targetRef="AssessmentsDone"/>
+  <sequenceFlow id="f04" sourceRef="Assessments" targetRef="Neurology"/>
+  <sequenceFlow id="f05" sourceRef="Neurology" targetRef="AssessmentsDone"/>
+  <sequenceFlow id="f06" sourceRef="Assessments" targetRef="ECG"/>
+  <sequenceFlow id="f07" sourceRef="ECG" targetRef="AssessmentsDone"/>
+  <sequenceFlow id="f08" sourceRef="Assessments" targetRef="Blood"/>
+  <sequenceFlow id="f09" sourceRef="Blood" targetRef="AssessmentsDone"/>
+  <sequenceFlow id="f10" sourceRef="Assessments" targetRef="TroponinIndication"/>
+  <sequenceFlow id="f11" sourceRef="TroponinIndication" targetRef="Troponin" name="Yes"/>
+  <sequenceFlow id="f12" sourceRef="TroponinIndication" targetRef="TroponinMerge" name="No"/>
+  <sequenceFlow id="f13" sourceRef="Troponin" targetRef="TroponinMerge"/>
+  <sequenceFlow id="f14" sourceRef="TroponinMerge" targetRef="AssessmentsDone"/>
+  <sequenceFlow id="f15" sourceRef="Assessments" targetRef="ChestIndication"/>
+  <sequenceFlow id="f16" sourceRef="ChestIndication" targetRef="Chest" name="Yes"/>
+  <sequenceFlow id="f17" sourceRef="ChestIndication" targetRef="ChestMerge" name="No"/>
+  <sequenceFlow id="f18" sourceRef="Chest" targetRef="ChestMerge"/>
+  <sequenceFlow id="f19" sourceRef="ChestMerge" targetRef="AssessmentsDone"/>
+  <sequenceFlow id="f20" sourceRef="Assessments" targetRef="Window"/>
+  <sequenceFlow id="f21" sourceRef="Window" targetRef="Image" name="Yes"/>
+  <sequenceFlow id="f22" sourceRef="Window" targetRef="WindowMerge" name="No"/>
+  <sequenceFlow id="f23" sourceRef="Image" targetRef="Read"/>
+  <sequenceFlow id="f24" sourceRef="Read" targetRef="TreatmentAssessments"/>
+  <sequenceFlow id="f25" sourceRef="TreatmentAssessments" targetRef="Lysis"/>
+  <sequenceFlow id="f26" sourceRef="Lysis" targetRef="TreatmentAssessmentsDone"/>
+  <sequenceFlow id="f27" sourceRef="TreatmentAssessments" targetRef="AdvancedIndication"/>
+  <sequenceFlow id="f28" sourceRef="AdvancedIndication" targetRef="AdvancedChoice" name="Yes"/>
+  <sequenceFlow id="f29" sourceRef="AdvancedIndication" targetRef="AdvancedMerge" name="No"/>
+  <sequenceFlow id="f30" sourceRef="AdvancedChoice" targetRef="Multiphase" name="Multiphase CTA"/>
+  <sequenceFlow id="f31" sourceRef="AdvancedChoice" targetRef="Perfusion" name="Perfusion CT"/>
+  <sequenceFlow id="f32" sourceRef="Multiphase" targetRef="AdvancedChoiceMerge"/>
+  <sequenceFlow id="f33" sourceRef="Perfusion" targetRef="AdvancedChoiceMerge"/>
+  <sequenceFlow id="f34" sourceRef="AdvancedChoiceMerge" targetRef="AdvancedMerge"/>
+  <sequenceFlow id="f35" sourceRef="AdvancedMerge" targetRef="TreatmentAssessmentsDone"/>
+  <sequenceFlow id="f36" sourceRef="TreatmentAssessments" targetRef="EVTIndication"/>
+  <sequenceFlow id="f37" sourceRef="EVTIndication" targetRef="EVT" name="Yes"/>
+  <sequenceFlow id="f38" sourceRef="EVTIndication" targetRef="EVTMerge" name="No"/>
+  <sequenceFlow id="f39" sourceRef="EVT" targetRef="EVTMerge"/>
+  <sequenceFlow id="f40" sourceRef="EVTMerge" targetRef="TreatmentAssessmentsDone"/>
+  <sequenceFlow id="f41" sourceRef="TreatmentAssessmentsDone" targetRef="TreatIndication"/>
+  <sequenceFlow id="f42" sourceRef="TreatIndication" targetRef="Treat" name="Yes"/>
+  <sequenceFlow id="f43" sourceRef="TreatIndication" targetRef="TreatMerge" name="No"/>
+  <sequenceFlow id="f44" sourceRef="Treat" targetRef="TreatMerge"/>
+  <sequenceFlow id="f45" sourceRef="TreatMerge" targetRef="WindowMerge"/>
+  <sequenceFlow id="f46" sourceRef="WindowMerge" targetRef="AssessmentsDone"/>
+  <sequenceFlow id="f47" sourceRef="Assessments" targetRef="Subtype"/>
+  <sequenceFlow id="f48" sourceRef="Subtype" targetRef="LateImage" name="TIA or ischemic stroke presenting beyond 48 hours"/>
+  <sequenceFlow id="f49" sourceRef="LateImage" targetRef="SubtypeMerge"/>
+  <sequenceFlow id="f50" sourceRef="Subtype" targetRef="ICHWorkup" name="ICH"/>
+  <sequenceFlow id="f51" sourceRef="Subtype" targetRef="SubtypeMerge" name="Other presentation"/>
+  <sequenceFlow id="f52" sourceRef="ICHWorkup" targetRef="ICHEmergency"/>
+  <sequenceFlow id="f53" sourceRef="ICHWorkup" targetRef="Anticoagulants"/>
+  <sequenceFlow id="f54" sourceRef="ICHWorkup" targetRef="ICHImaging"/>
+  <sequenceFlow id="f55" sourceRef="ICHImaging" targetRef="ICHCTA" name="Selected for CTA"/>
+  <sequenceFlow id="f56" sourceRef="ICHImaging" targetRef="ICHMRA" name="Selected for MRA"/>
+  <sequenceFlow id="f57" sourceRef="ICHImaging" targetRef="ICHImageMerge" name="Not selected"/>
+  <sequenceFlow id="f58" sourceRef="ICHCTA" targetRef="ICHImageMerge"/>
+  <sequenceFlow id="f59" sourceRef="ICHMRA" targetRef="ICHImageMerge"/>
+  <sequenceFlow id="f60" sourceRef="ICHImageMerge" targetRef="ICHWorkupDone"/>
+  <sequenceFlow id="f61" sourceRef="ICHEmergency" targetRef="ICHWorkupDone"/>
+  <sequenceFlow id="f62" sourceRef="Anticoagulants" targetRef="ICHWorkupDone"/>
+  <sequenceFlow id="f63" sourceRef="ICHWorkupDone" targetRef="SubtypeMerge"/>
+  <sequenceFlow id="f64" sourceRef="SubtypeMerge" targetRef="AssessmentsDone"/>
+  <sequenceFlow id="f65" sourceRef="Assessments" targetRef="Stroke"/>
+  <sequenceFlow id="f66" sourceRef="Stroke" targetRef="NPO" name="Yes"/>
+  <sequenceFlow id="f67" sourceRef="Stroke" targetRef="StrokeMerge" name="No"/>
+  <sequenceFlow id="f68" sourceRef="NPO" targetRef="Alert"/>
+  <sequenceFlow id="f69" sourceRef="Alert" targetRef="Monitor" name="Not alert"/>
+  <sequenceFlow id="f70" sourceRef="Alert" targetRef="AlertMerge" name="Alert"/>
+  <sequenceFlow id="f71" sourceRef="Monitor" targetRef="AlertMerge"/>
+  <sequenceFlow id="f72" sourceRef="AlertMerge" targetRef="Screen"/>
+  <sequenceFlow id="f73" sourceRef="Screen" targetRef="Dysphagia"/>
+  <sequenceFlow id="f74" sourceRef="Dysphagia" targetRef="FullAssessment" name="Yes"/>
+  <sequenceFlow id="f75" sourceRef="Dysphagia" targetRef="DysphagiaMerge" name="No"/>
+  <sequenceFlow id="f76" sourceRef="FullAssessment" targetRef="Advice"/>
+  <sequenceFlow id="f77" sourceRef="Advice" targetRef="DysphagiaMerge"/>
+  <sequenceFlow id="f78" sourceRef="DysphagiaMerge" targetRef="StrokeMerge"/>
+  <sequenceFlow id="f79" sourceRef="StrokeMerge" targetRef="AssessmentsDone"/>
+  <sequenceFlow id="f80" sourceRef="Assessments" targetRef="PreventionAssessment"/>
+  <sequenceFlow id="f81" sourceRef="PreventionAssessment" targetRef="AssessmentsDone"/>
+  <sequenceFlow id="f82" sourceRef="Assessments" targetRef="PreventionTherapy"/>
+  <sequenceFlow id="f83" sourceRef="PreventionTherapy" targetRef="AssessmentsDone"/>
+  <sequenceFlow id="f84" sourceRef="AssessmentsDone" targetRef="End"/>
+ </process>
+</definitions>

@@ -1,6 +1,3 @@
-Admit to hospital
-Assess level of care required
 Check vitals
-Conduct baseline blood work
 Perform physical examination
 Trial immediate resuscitation

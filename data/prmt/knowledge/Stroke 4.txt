@@ -2,10 +2,6 @@
 
 "Give patients appropriate cross-continuum secondary prevention assessments and therapies" should be the last task in the process.
 
-"Evaluate patients for endovascular therapy" may only occur after "Expert healthcare provider interpretation of the brain imaging" potentially takes place.
-
-"Evaluate patients for endovascular therapy" may only occur after "Neurological examination to determine focal neurological deficits and assess stroke severity on a standardized stroke scale (NIHSS or CNS for stroke)" takes place.
-
 "Screen swallowing ability when clinically appropriate" may only occur after "Monitor patient closely" potentially takes place.
 
 "Screen swallowing ability as part of initial assessment and before initiating oral medication, fluid, or food" may only occur after "Make patient NPO (nothing by mouth) initially" potentially takes place.

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="http://www.example.com/bpmn">
+  <process id="COPD_Exacerbation" isExecutable="false">
+    <startEvent id="Presentation" name="Patient presents to the emergency department with suspected COPD exacerbation"/>
+    <parallelGateway id="AssessmentSplit"/>
+    <task id="Vitals" name="Check vital signs, assess for hypoventilation, check level of consciousness and cognition, and assess for purulent sputum"/>
+    <task id="Oximetry" name="Check blood-oxygen saturation by pulse oximetry"/>
+    <exclusiveGateway id="GasDecision" name="Low oxygen saturation on oximetry or suspected acute respiratory failure, and arterial blood gases appropriate?"/>
+    <task id="Gases" name="Check arterial blood gases"/>
+    <exclusiveGateway id="GasMerge" name="Arterial blood gases indicated or not indicated"/>
+    <task id="Exam" name="Perform physical examination"/>
+    <exclusiveGateway id="Need" name="Resuscitation need"/>
+    <task id="Mark" name="Mark: resuscitation need"/>
+    <exclusiveGateway id="NeedMerge" name="Resuscitation need present or absent"/>
+    <task id="Resuscitation" name="Trial immediate resuscitation on initial presentation at the emergency department"/>
+    <task id="History" name="Check patient history"/>
+    <task id="Meds" name="Document and reconcile medications currently used by the patient"/>
+    <exclusiveGateway id="XrayDecision" name="Patient too unwell to leave the emergency department?"/>
+    <task id="Portable" name="Perform portable chest x-ray"/>
+    <task id="Standard" name="Perform posteroanterior and lateral chest x-ray"/>
+    <exclusiveGateway id="XrayMerge" name="Portable or standard chest x-ray performed"/>
+    <exclusiveGateway id="PneumoDecision" name="Concern for pneumothorax?"/>
+    <task id="Expiratory" name="Obtain expiratory chest x-ray view"/>
+    <exclusiveGateway id="PneumoMerge" name="Expiratory view indicated or not indicated"/>
+    <task id="Baseline" name="Conduct baseline blood work: complete blood count, electrolytes and creatinine"/>
+    <exclusiveGateway id="BunDecision" name="Blood urea nitrogen testing available?"/>
+    <task id="Bun" name="Include blood urea nitrogen in baseline blood work"/>
+    <exclusiveGateway id="BunMerge" name="Blood urea nitrogen testing available or unavailable"/>
+    <task id="ECG" name="Perform electrocardiogram to check for arrhythmias, myocardial ischemia and right ventricular strain"/>
+    <exclusiveGateway id="CultureDecision" name="Pneumonia or suspected sepsis?"/>
+    <task id="Cultures" name="Draw blood cultures"/>
+    <exclusiveGateway id="CultureMerge" name="Blood cultures indicated or not indicated"/>
+    <exclusiveGateway id="MarkerDecision" name="Cardiac disorder suspected and cardiac markers appropriate?"/>
+    <task id="Markers" name="Examine cardiac markers"/>
+    <exclusiveGateway id="MarkerMerge" name="Cardiac markers indicated or not indicated"/>
+    <task id="Wishes" name="Identify patient wishes regarding goals of care and/or limitations of treatment (code status)"/>
+    <exclusiveGateway id="OtherDecision" name="Other diagnostic interventions appropriate for suspected diagnoses or comorbidities?"/>
+    <task id="OtherTests" name="Perform other diagnostic interventions to identify or rule out suspected diagnoses or comorbidities"/>
+    <exclusiveGateway id="OtherMerge" name="Other diagnostic interventions indicated or not indicated"/>
+    <parallelGateway id="AssessmentJoin"/>
+    <parallelGateway id="FollowupSplit"/>
+    <task id="Reevaluate" name="Re-evaluate for admission after initial management using clinical judgment, local resources and NICE and/or GOLD criteria as a guide">
+      <documentation>Consider response to initial management; home support and ability to cope; breathlessness, resting dyspnea or marked symptom increase; general condition and underlying COPD severity; reduced activity; cyanosis, worsening peripheral edema or other new signs; decreased consciousness or acute confusion; long-term oxygen therapy; social circumstances and older age; rapid onset or frequent exacerbations; significant comorbidities; SaO2 below 90%, pH and PaO2; and chest x-ray changes.</documentation>
+    </task>
+    <exclusiveGateway id="AdmitDecision" name="Hospital admission required?"/>
+    <task id="Admit" name="Admit patient to hospital"/>
+    <exclusiveGateway id="AdmitMerge" name="Hospital admission required or not required"/>
+    <exclusiveGateway id="SpiroDecision" name="No prior objective documentation of COPD through spirometry?"/>
+    <task id="Spiro" name="Perform spirometry once the patient has stabilized"/>
+    <exclusiveGateway id="SpiroMerge" name="Prior spirometric documentation absent or present"/>
+    <parallelGateway id="FollowupJoin"/>
+    <endEvent id="End"/>
+    <sequenceFlow id="f01" sourceRef="Presentation" targetRef="AssessmentSplit"/>
+    <sequenceFlow id="f02" sourceRef="AssessmentSplit" targetRef="Vitals"/>
+    <sequenceFlow id="f03" sourceRef="Vitals" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f04" sourceRef="AssessmentSplit" targetRef="Oximetry"/>
+    <sequenceFlow id="f05" sourceRef="Oximetry" targetRef="GasDecision"/>
+    <sequenceFlow id="f06" name="Yes" sourceRef="GasDecision" targetRef="Gases"/>
+    <sequenceFlow id="f07" name="No" sourceRef="GasDecision" targetRef="GasMerge"/>
+    <sequenceFlow id="f08" sourceRef="Gases" targetRef="GasMerge"/>
+    <sequenceFlow id="f09" sourceRef="GasMerge" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f10" sourceRef="AssessmentSplit" targetRef="Exam"/>
+    <sequenceFlow id="f11" sourceRef="Exam" targetRef="Need"/>
+    <sequenceFlow id="f12" name="Present" sourceRef="Need" targetRef="Mark"/>
+    <sequenceFlow id="f13" name="Absent" sourceRef="Need" targetRef="NeedMerge"/>
+    <sequenceFlow id="f14" sourceRef="Mark" targetRef="NeedMerge"/>
+    <sequenceFlow id="f15" sourceRef="NeedMerge" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f16" sourceRef="AssessmentSplit" targetRef="Resuscitation"/>
+    <sequenceFlow id="f17" sourceRef="Resuscitation" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f18" sourceRef="AssessmentSplit" targetRef="History"/>
+    <sequenceFlow id="f19" sourceRef="History" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f20" sourceRef="AssessmentSplit" targetRef="Meds"/>
+    <sequenceFlow id="f21" sourceRef="Meds" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f22" sourceRef="AssessmentSplit" targetRef="XrayDecision"/>
+    <sequenceFlow id="f23" name="Yes" sourceRef="XrayDecision" targetRef="Portable"/>
+    <sequenceFlow id="f24" name="No" sourceRef="XrayDecision" targetRef="Standard"/>
+    <sequenceFlow id="f25" sourceRef="Portable" targetRef="XrayMerge"/>
+    <sequenceFlow id="f26" sourceRef="Standard" targetRef="XrayMerge"/>
+    <sequenceFlow id="f27" sourceRef="XrayMerge" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f28" sourceRef="AssessmentSplit" targetRef="PneumoDecision"/>
+    <sequenceFlow id="f29" name="Yes" sourceRef="PneumoDecision" targetRef="Expiratory"/>
+    <sequenceFlow id="f30" name="No" sourceRef="PneumoDecision" targetRef="PneumoMerge"/>
+    <sequenceFlow id="f31" sourceRef="Expiratory" targetRef="PneumoMerge"/>
+    <sequenceFlow id="f32" sourceRef="PneumoMerge" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f33" sourceRef="AssessmentSplit" targetRef="Baseline"/>
+    <sequenceFlow id="f34" sourceRef="Baseline" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f35" sourceRef="AssessmentSplit" targetRef="BunDecision"/>
+    <sequenceFlow id="f36" name="Yes" sourceRef="BunDecision" targetRef="Bun"/>
+    <sequenceFlow id="f37" name="No" sourceRef="BunDecision" targetRef="BunMerge"/>
+    <sequenceFlow id="f38" sourceRef="Bun" targetRef="BunMerge"/>
+    <sequenceFlow id="f39" sourceRef="BunMerge" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f40" sourceRef="AssessmentSplit" targetRef="ECG"/>
+    <sequenceFlow id="f41" sourceRef="ECG" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f42" sourceRef="AssessmentSplit" targetRef="CultureDecision"/>
+    <sequenceFlow id="f43" name="Yes" sourceRef="CultureDecision" targetRef="Cultures"/>
+    <sequenceFlow id="f44" name="No" sourceRef="CultureDecision" targetRef="CultureMerge"/>
+    <sequenceFlow id="f45" sourceRef="Cultures" targetRef="CultureMerge"/>
+    <sequenceFlow id="f46" sourceRef="CultureMerge" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f47" sourceRef="AssessmentSplit" targetRef="MarkerDecision"/>
+    <sequenceFlow id="f48" name="Yes" sourceRef="MarkerDecision" targetRef="Markers"/>
+    <sequenceFlow id="f49" name="No" sourceRef="MarkerDecision" targetRef="MarkerMerge"/>
+    <sequenceFlow id="f50" sourceRef="Markers" targetRef="MarkerMerge"/>
+    <sequenceFlow id="f51" sourceRef="MarkerMerge" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f52" sourceRef="AssessmentSplit" targetRef="Wishes"/>
+    <sequenceFlow id="f53" sourceRef="Wishes" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f54" sourceRef="AssessmentSplit" targetRef="OtherDecision"/>
+    <sequenceFlow id="f55" name="Yes" sourceRef="OtherDecision" targetRef="OtherTests"/>
+    <sequenceFlow id="f56" name="No" sourceRef="OtherDecision" targetRef="OtherMerge"/>
+    <sequenceFlow id="f57" sourceRef="OtherTests" targetRef="OtherMerge"/>
+    <sequenceFlow id="f58" sourceRef="OtherMerge" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="f59" sourceRef="AssessmentJoin" targetRef="FollowupSplit"/>
+    <sequenceFlow id="f60" sourceRef="FollowupSplit" targetRef="Reevaluate"/>
+    <sequenceFlow id="f61" sourceRef="Reevaluate" targetRef="AdmitDecision"/>
+    <sequenceFlow id="f62" name="Yes" sourceRef="AdmitDecision" targetRef="Admit"/>
+    <sequenceFlow id="f63" name="No" sourceRef="AdmitDecision" targetRef="AdmitMerge"/>
+    <sequenceFlow id="f64" sourceRef="Admit" targetRef="AdmitMerge"/>
+    <sequenceFlow id="f65" sourceRef="AdmitMerge" targetRef="FollowupJoin"/>
+    <sequenceFlow id="f66" sourceRef="FollowupSplit" targetRef="SpiroDecision"/>
+    <sequenceFlow id="f67" name="No prior documentation" sourceRef="SpiroDecision" targetRef="Spiro"/>
+    <sequenceFlow id="f68" name="Prior documentation available" sourceRef="SpiroDecision" targetRef="SpiroMerge"/>
+    <sequenceFlow id="f69" sourceRef="Spiro" targetRef="SpiroMerge"/>
+    <sequenceFlow id="f70" sourceRef="SpiroMerge" targetRef="FollowupJoin"/>
+    <sequenceFlow id="f71" sourceRef="FollowupJoin" targetRef="End"/>
+  </process>
+</definitions>

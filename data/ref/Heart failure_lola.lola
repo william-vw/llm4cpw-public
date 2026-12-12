@@ -21,18 +21,18 @@ PLACE
     p19_exi_XG_RiskGroup,
     p20_sink,
     p21_source,
-    evt_t14_Risk_assessment_/_stratification,
-    evt_t9_Transfer_to_ICU_high_nurse-to-patient_staffing,
-    evt_t11_Serum_creatinine_and_electrolyte_levels_troponin_measurements_complete_blood_count_electrocardiogram_chest_x-ray_examination,
-    evt_t2_invasive_ventilation,
-    evt_t7_Admit_to_inpatient_unit_normal_nurse-to-patient_staffing,
-    evt_t12_Arrange_follow-up_with_primary_care_within_days,
-    evt_t8_Echocardiogram,
-    evt_t15_Discharge_home,
-    evt_t3_Treat_in_outpatient_settings,
-    evt_t10_noninvasive_ventilation,
-    evt_t13_Monitor_heart_rate_blood_pressure_oxygen_saturation_until_stabilized,
-    evt_t16_Treat_in_ED,
+    evt_t10_Serum_creatinine_and_electrolyte_levels_troponin_measurements_complete_blood_count_electrocardiogram_chest_x-ray_examination,
+    evt_t8_Transfer_to_ICU_high_nurse-to-patient_staffing,
+    evt_t1_invasive_ventilation,
+    evt_t7_Echocardiogram,
+    evt_t9_noninvasive_ventilation,
+    evt_t13_Risk_assessment_/_stratification,
+    evt_t6_Admit_to_inpatient_unit_normal_nurse-to-patient_staffing,
+    evt_t15_Treat_in_ED,
+    evt_t12_Monitor_heart_rate_blood_pressure_oxygen_saturation_until_stabilized,
+    evt_t11_Arrange_follow-up_with_primary_care_within_days,
+    evt_t2_Treat_in_outpatient_settings,
+    evt_t14_Discharge_home,
     end_tick_a,
     end_tick_b;
 
@@ -41,72 +41,72 @@ MARKING
     end_tick_a: 1;
 
 TRANSITION t0
-    CONSUME p21_source: 1;
-    PRODUCE p9_ent_T_Labs: 1, p11_ent_T_Monitor: 1, p18_exi_XG_Echo: 1;
-
-TRANSITION t1
     CONSUME p4_ent_Gateway_08z0q3a: 1, p7_ent_Gateway_0k80b0l: 1;
     PRODUCE p8_ent_Gateway_0xdpgkt: 1;
 
-TRANSITION t2_invasive_ventilation
+TRANSITION t1_invasive_ventilation
     CONSUME p15_exi_Gateway_0rftpko: 1;
-    PRODUCE evt_t2_invasive_ventilation: 1;
+    PRODUCE evt_t1_invasive_ventilation: 1;
 
-TRANSITION t3_Treat_in_outpatient_settings
+TRANSITION t2_Treat_in_outpatient_settings
     CONSUME p17_exi_Gateway_1ka7c91: 1;
-    PRODUCE evt_t3_Treat_in_outpatient_settings: 1;
+    PRODUCE evt_t2_Treat_in_outpatient_settings: 1;
 
-TRANSITION t4_Gateway_0dhp7yv
+TRANSITION t3_Gateway_0dhp7yv
     CONSUME p5_ent_Gateway_0dhp7yv: 1;
     PRODUCE p4_ent_Gateway_08z0q3a: 1;
 
-TRANSITION t5_Gateway_0h1qfus
+TRANSITION t4_Gateway_0h1qfus
     CONSUME p6_ent_Gateway_0h1qfus: 1;
     PRODUCE p10_ent_T_Low_Followup: 1, p13_ent: 1;
 
-TRANSITION t6_Gateway_0xdpgkt
+TRANSITION t5_Gateway_0xdpgkt
     CONSUME p8_ent_Gateway_0xdpgkt: 1;
     PRODUCE p20_sink: 1;
 
-TRANSITION t7_Admit_to_inpatient_unit_normal_nurse-to-patient_staffing
+TRANSITION t6_Admit_to_inpatient_unit_normal_nurse-to-patient_staffing
     CONSUME p19_exi_XG_RiskGroup: 1;
-    PRODUCE evt_t7_Admit_to_inpatient_unit_normal_nurse-to-patient_staffing: 1;
+    PRODUCE evt_t6_Admit_to_inpatient_unit_normal_nurse-to-patient_staffing: 1;
 
-TRANSITION t8_Echocardiogram
+TRANSITION t7_Echocardiogram
     CONSUME p18_exi_XG_Echo: 1;
-    PRODUCE evt_t8_Echocardiogram: 1;
+    PRODUCE evt_t7_Echocardiogram: 1;
 
-TRANSITION t9_Transfer_to_ICU_high_nurse-to-patient_staffing
+TRANSITION t8_Transfer_to_ICU_high_nurse-to-patient_staffing
     CONSUME p16_exi_Gateway_1078buc: 1;
-    PRODUCE evt_t9_Transfer_to_ICU_high_nurse-to-patient_staffing: 1;
+    PRODUCE evt_t8_Transfer_to_ICU_high_nurse-to-patient_staffing: 1;
 
-TRANSITION t10_noninvasive_ventilation
+TRANSITION t9_noninvasive_ventilation
     CONSUME p15_exi_Gateway_0rftpko: 1;
-    PRODUCE evt_t10_noninvasive_ventilation: 1;
+    PRODUCE evt_t9_noninvasive_ventilation: 1;
 
-TRANSITION t11_Serum_creatinine_and_electrolyte_levels_troponin_measurements_complete_blood_count_electrocardiogram_chest_x-ray_examination
+TRANSITION t10_Serum_creatinine_and_electrolyte_levels_troponin_measurements_complete_blood_count_electrocardiogram_chest_x-ray_examination
     CONSUME p9_ent_T_Labs: 1;
-    PRODUCE evt_t11_Serum_creatinine_and_electrolyte_levels_troponin_measurements_complete_blood_count_electrocardiogram_chest_x-ray_examination: 1;
+    PRODUCE evt_t10_Serum_creatinine_and_electrolyte_levels_troponin_measurements_complete_blood_count_electrocardiogram_chest_x-ray_examination: 1;
 
-TRANSITION t12_Arrange_follow-up_with_primary_care_within_days
+TRANSITION t11_Arrange_follow-up_with_primary_care_within_days
     CONSUME p10_ent_T_Low_Followup: 1;
-    PRODUCE evt_t12_Arrange_follow-up_with_primary_care_within_days: 1;
+    PRODUCE evt_t11_Arrange_follow-up_with_primary_care_within_days: 1;
 
-TRANSITION t13_Monitor_heart_rate_blood_pressure_oxygen_saturation_until_stabilized
+TRANSITION t12_Monitor_heart_rate_blood_pressure_oxygen_saturation_until_stabilized
     CONSUME p11_ent_T_Monitor: 1;
-    PRODUCE evt_t13_Monitor_heart_rate_blood_pressure_oxygen_saturation_until_stabilized: 1;
+    PRODUCE evt_t12_Monitor_heart_rate_blood_pressure_oxygen_saturation_until_stabilized: 1;
 
-TRANSITION t14_Risk_assessment_/_stratification
+TRANSITION t13_Risk_assessment_/_stratification
     CONSUME p0_F19: 1, p1_F9: 1, p12_ent: 1;
-    PRODUCE evt_t14_Risk_assessment_/_stratification: 1;
+    PRODUCE evt_t13_Risk_assessment_/_stratification: 1;
 
-TRANSITION t15_Discharge_home
+TRANSITION t14_Discharge_home
     CONSUME p13_ent: 1;
-    PRODUCE evt_t15_Discharge_home: 1;
+    PRODUCE evt_t14_Discharge_home: 1;
 
-TRANSITION t16_Treat_in_ED
+TRANSITION t15_Treat_in_ED
     CONSUME p17_exi_Gateway_1ka7c91: 1;
-    PRODUCE evt_t16_Treat_in_ED: 1;
+    PRODUCE evt_t15_Treat_in_ED: 1;
+
+TRANSITION t16
+    CONSUME p21_source: 1;
+    PRODUCE p9_ent_T_Labs: 1, p11_ent_T_Monitor: 1, p18_exi_XG_Echo: 1;
 
 TRANSITION t17
     CONSUME p2_Flow_0w02as7: 1, p3_Flow_1iiynpu: 1;
@@ -136,53 +136,53 @@ TRANSITION t23_sfl
     CONSUME p18_exi_XG_Echo: 1;
     PRODUCE p12_ent: 1;
 
-TRANSITION reset_t14_Risk_assessment_/_stratification
-    CONSUME evt_t14_Risk_assessment_/_stratification: 1;
-    PRODUCE p19_exi_XG_RiskGroup: 1;
-
-TRANSITION reset_t9_Transfer_to_ICU_high_nurse-to-patient_staffing
-    CONSUME evt_t9_Transfer_to_ICU_high_nurse-to-patient_staffing: 1;
-    PRODUCE p7_ent_Gateway_0k80b0l: 1;
-
-TRANSITION reset_t11_Serum_creatinine_and_electrolyte_levels_troponin_measurements_complete_blood_count_electrocardiogram_chest_x-ray_examination
-    CONSUME evt_t11_Serum_creatinine_and_electrolyte_levels_troponin_measurements_complete_blood_count_electrocardiogram_chest_x-ray_examination: 1;
+TRANSITION reset_t10_Serum_creatinine_and_electrolyte_levels_troponin_measurements_complete_blood_count_electrocardiogram_chest_x-ray_examination
+    CONSUME evt_t10_Serum_creatinine_and_electrolyte_levels_troponin_measurements_complete_blood_count_electrocardiogram_chest_x-ray_examination: 1;
     PRODUCE p1_F9: 1;
 
-TRANSITION reset_t2_invasive_ventilation
-    CONSUME evt_t2_invasive_ventilation: 1;
+TRANSITION reset_t8_Transfer_to_ICU_high_nurse-to-patient_staffing
+    CONSUME evt_t8_Transfer_to_ICU_high_nurse-to-patient_staffing: 1;
+    PRODUCE p7_ent_Gateway_0k80b0l: 1;
+
+TRANSITION reset_t1_invasive_ventilation
+    CONSUME evt_t1_invasive_ventilation: 1;
     PRODUCE p5_ent_Gateway_0dhp7yv: 1;
 
-TRANSITION reset_t7_Admit_to_inpatient_unit_normal_nurse-to-patient_staffing
-    CONSUME evt_t7_Admit_to_inpatient_unit_normal_nurse-to-patient_staffing: 1;
-    PRODUCE p8_ent_Gateway_0xdpgkt: 1;
-
-TRANSITION reset_t12_Arrange_follow-up_with_primary_care_within_days
-    CONSUME evt_t12_Arrange_follow-up_with_primary_care_within_days: 1;
-    PRODUCE p3_Flow_1iiynpu: 1;
-
-TRANSITION reset_t8_Echocardiogram
-    CONSUME evt_t8_Echocardiogram: 1;
+TRANSITION reset_t7_Echocardiogram
+    CONSUME evt_t7_Echocardiogram: 1;
     PRODUCE p12_ent: 1;
 
-TRANSITION reset_t15_Discharge_home
-    CONSUME evt_t15_Discharge_home: 1;
-    PRODUCE p2_Flow_0w02as7: 1;
-
-TRANSITION reset_t3_Treat_in_outpatient_settings
-    CONSUME evt_t3_Treat_in_outpatient_settings: 1;
-    PRODUCE p6_ent_Gateway_0h1qfus: 1;
-
-TRANSITION reset_t10_noninvasive_ventilation
-    CONSUME evt_t10_noninvasive_ventilation: 1;
+TRANSITION reset_t9_noninvasive_ventilation
+    CONSUME evt_t9_noninvasive_ventilation: 1;
     PRODUCE p5_ent_Gateway_0dhp7yv: 1;
 
-TRANSITION reset_t13_Monitor_heart_rate_blood_pressure_oxygen_saturation_until_stabilized
-    CONSUME evt_t13_Monitor_heart_rate_blood_pressure_oxygen_saturation_until_stabilized: 1;
+TRANSITION reset_t13_Risk_assessment_/_stratification
+    CONSUME evt_t13_Risk_assessment_/_stratification: 1;
+    PRODUCE p19_exi_XG_RiskGroup: 1;
+
+TRANSITION reset_t6_Admit_to_inpatient_unit_normal_nurse-to-patient_staffing
+    CONSUME evt_t6_Admit_to_inpatient_unit_normal_nurse-to-patient_staffing: 1;
+    PRODUCE p8_ent_Gateway_0xdpgkt: 1;
+
+TRANSITION reset_t15_Treat_in_ED
+    CONSUME evt_t15_Treat_in_ED: 1;
+    PRODUCE p6_ent_Gateway_0h1qfus: 1;
+
+TRANSITION reset_t12_Monitor_heart_rate_blood_pressure_oxygen_saturation_until_stabilized
+    CONSUME evt_t12_Monitor_heart_rate_blood_pressure_oxygen_saturation_until_stabilized: 1;
     PRODUCE p0_F19: 1;
 
-TRANSITION reset_t16_Treat_in_ED
-    CONSUME evt_t16_Treat_in_ED: 1;
+TRANSITION reset_t11_Arrange_follow-up_with_primary_care_within_days
+    CONSUME evt_t11_Arrange_follow-up_with_primary_care_within_days: 1;
+    PRODUCE p3_Flow_1iiynpu: 1;
+
+TRANSITION reset_t2_Treat_in_outpatient_settings
+    CONSUME evt_t2_Treat_in_outpatient_settings: 1;
     PRODUCE p6_ent_Gateway_0h1qfus: 1;
+
+TRANSITION reset_t14_Discharge_home
+    CONSUME evt_t14_Discharge_home: 1;
+    PRODUCE p2_Flow_0w02as7: 1;
 
 TRANSITION t_end_loop
     CONSUME p20_sink: 1, end_tick_a: 1;

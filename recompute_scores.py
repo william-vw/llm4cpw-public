@@ -15,6 +15,10 @@ pipeline.py (Step 4 and Step 5/5b):
 The reference model / constraint files are chosen as batch_runner.py + pipeline.py
 choose them (<cpw>.bpmn; with knowledge statements, <cpw>_reif.bpmn is preferred when present).
 
+For the CPW "Stroke 4" the constraints of runs are checked on a reduced model (SPECIFIC TO OUR EXPERIMENT; the
+same as in pipeline.py: see reduce_model.py), which is re-created next to the mapped model; the structural
+similarity still compares the full mapped model. This does not apply to --target ref, --cpw and --bpmn.
+
 With --target ref, the constraint compliance of the reference models in a folder (--ref-dir, default data/ref) is
 checked instead (structural similarity is meaningless for them, so only the constraint steps run). The db is not
 touched; the results are printed, and saved as JSON with --json-out.
@@ -65,6 +69,7 @@ sys.path.insert(0, str(HERE))
 from rdflib import Graph, Literal, Namespace, RDF, RDFS  # noqa: E402
 from libs.cmp4proc.bpmn_comparison.struct_simil import calculate_similarity as calc_struct_simil  # noqa: E402
 from libs.cmp4proc.bpmn_highlighter import render_diff  # noqa: E402
+from reduce_model import REDUCE_CPW, experiment_reduced_model  # noqa: E402
 from libs.cmp4proc.ltl.lola.ltl_check import check_constraints as check_ltl_cnstrs  # noqa: E402
 from libs.cmp4proc.activ_cnstr.activ_cnstr_check import check_constraints as check_activ_cnstrs  # noqa: E402
 
@@ -289,7 +294,14 @@ def recompute_runs(args, do_struct, do_cnstr):
             if do_struct:
                 upd.update(compute_struct(ref, bpmn, args.render))
             if do_cnstr:
-                upd.update(compute_constraints(bpmn, cpw, ltl_path, ontology))
+                cnstr_bpmn = bpmn
+                if cpw == REDUCE_CPW:
+                    # SPECIFIC TO OUR EXPERIMENT (as in pipeline.py, step 3b): for Stroke 4, the constraints are
+                    # checked on the reduced model (re-created from the mapped model, so that it is up to date)
+                    cnstr_bpmn, n_act, _ = experiment_reduced_model(bpmn)
+                    print(f"      (our experiment) constraints checked on the reduced model "
+                          f"({n_act} activities removed): {cnstr_bpmn}")
+                upd.update(compute_constraints(cnstr_bpmn, cpw, ltl_path, ontology))
         except Exception as e:
             print(f"FAIL  {label}: {e}")
             traceback.print_exc()

@@ -1,0 +1,20 @@
+Label from A,Best match in B,Labels in B
+Activate the hip fracture care pathway with perioperative goals by day of stay,,
+Have an ED physician see the patient,Consultation with physician,
+Obtain orthopedic surgeon consultation,Consultation with orthopaedic surgeon,
+Notify anesthesiology and internal medicine of the patient,Make anesthesiologist aware of the patient,Consultation with internist
+Obtain anesthesiology or internal medicine consultation as indicated,Consultation with anesthesiologist,
+"Assess and document the fall, injuries, clinical risks, and comorbidities",Assess and document relevant information to inform treatment and discharge decisions,
+Obtain and document appropriate blood tests and X-rays in the ED,Perform x-ray,
+"Document functional, cognitive, and social status for treatment and discharge planning",,Make internist aware of the patient
+"Reconcile and document current medications, including anticoagulants, on a standardized ED form",Perform medication reconciliation within the ED,
+Manage hydration and pain and reduce delirium and pressure sore risks in the ED,"Manage patient hydration, pain, risk of delirium and risk of pressure sores within the ED",
+Mark: presenting to non-surgical hospital,Mark: presenting to non-surgical hospital,
+Arrange expeditious transfer to a surgical hospital under the formal transfer protocol,Transfer patient expeditiously to a surgical hospital for operation based on formal protocol,
+Medically stabilize the patient while awaiting transfer,Medically stabilize patient while waiting for transfer,
+Admit the patient locally while awaiting transfer,Admit patient,
+Transfer the patient to the surgical hospital,,
+Receive the transferred patient for inpatient operative care,,
+Perform hip fracture surgery within 48 hours of initial presentation,Provide surgery within 48 hours of the patient's initial presentation,
+Repatriate the patient to the local hospital after surgery under the formal protocol,Repatriate the patient to the local hospital following surgery,
+Admit the patient from the ED for inpatient surgical care,,

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="http://www.example.com/bpmn">
+  <process id="HipFractureEDCare" name="Care of a patient presenting to the ED with a hip fracture" isExecutable="false">
+    <startEvent id="Arrival" name="Patient presents to the ED with a hip fracture"/>
+    <parallelGateway id="BeginEDCare"/>
+    <task id="Physician" name="Patient seen by a physician in the ED (target: 90% within 1 hour of arrival)"/>
+    <task id="Orthopedics" name="Provide orthopedic surgeon consultation (target: 90% within 2 hours of ED arrival)"/>
+    <task id="Notify" name="Make anesthesiologists / internist aware of the patient"/>
+    <exclusiveGateway id="ConsultNeeded" name="Is anesthesiology / internal medicine consultation needed?"/>
+    <task id="Consult" name="Provide the needed anesthesiology / internal medicine consultation"/>
+    <exclusiveGateway id="ConsultJoin" name="Anesthesiology / internal medicine consultation need addressed"/>
+    <task id="Assessment" name="Assess and document clinical, functional, mental and social status and diagnostic findings in the ED to inform treatment and discharge decisions">
+      <documentation>Include reason for the fall, fluid balance, pressure sore risk, hydration and nutrition, pain, temperature, collateral injuries, appropriate blood work and X-rays, comorbid conditions, current drug therapy including anticoagulants, continence, pre-fracture functional ability and mobility, and physical and functional level. Assess mental state relative to pre-morbid functioning using a validated screening tool such as MMSE, MOCA, or CAM. Document social circumstances including caregiver status, existing community supports, and family involvement.</documentation>
+    </task>
+    <task id="Reconcile" name="Complete medication reconciliation in the ED using a standardized form"/>
+    <task id="Hydration" name="Manage hydration in the ED"/>
+    <task id="Pain" name="Manage pain in the ED"/>
+    <task id="Delirium" name="Manage delirium risk in the ED"/>
+    <task id="Pressure" name="Manage pressure sore risk in the ED"/>
+    <parallelGateway id="CompleteEDCare"/>
+    <task id="Admission" name="Admit patient to inpatient care (target: 90% within 4 hours spent in the ED)"/>
+    <exclusiveGateway id="Site" name="Presenting to non-surgical hospital?"/>
+    <task id="Mark" name="Mark: presenting to non-surgical hospital"/>
+    <task id="Stabilize" name="Medically stabilize patient while awaiting expeditious transfer"/>
+    <task id="Transfer" name="Transfer patient expeditiously to a surgical hospital for operation"/>
+    <task id="Surgery" name="Provide surgery within 48 hours of initial presentation to the non-surgical hospital"/>
+    <task id="Repatriate" name="Repatriate patient to the local hospital after surgery"/>
+    <exclusiveGateway id="SiteJoin" name="Hospital-specific care completed"/>
+    <endEvent id="End"/>
+    <sequenceFlow id="F01" sourceRef="Arrival" targetRef="BeginEDCare"/>
+    <sequenceFlow id="F02" sourceRef="BeginEDCare" targetRef="Physician"/>
+    <sequenceFlow id="F03" sourceRef="BeginEDCare" targetRef="Orthopedics"/>
+    <sequenceFlow id="F04" sourceRef="BeginEDCare" targetRef="Notify"/>
+    <sequenceFlow id="F05" sourceRef="Notify" targetRef="ConsultNeeded"/>
+    <sequenceFlow id="F06" name="Needed" sourceRef="ConsultNeeded" targetRef="Consult"/>
+    <sequenceFlow id="F07" name="Not needed" sourceRef="ConsultNeeded" targetRef="ConsultJoin"/>
+    <sequenceFlow id="F08" sourceRef="Consult" targetRef="ConsultJoin"/>
+    <sequenceFlow id="F09" sourceRef="BeginEDCare" targetRef="Assessment"/>
+    <sequenceFlow id="F10" sourceRef="BeginEDCare" targetRef="Reconcile"/>
+    <sequenceFlow id="F11" sourceRef="BeginEDCare" targetRef="Hydration"/>
+    <sequenceFlow id="F12" sourceRef="BeginEDCare" targetRef="Pain"/>
+    <sequenceFlow id="F13" sourceRef="BeginEDCare" targetRef="Delirium"/>
+    <sequenceFlow id="F14" sourceRef="BeginEDCare" targetRef="Pressure"/>
+    <sequenceFlow id="F15" sourceRef="Physician" targetRef="CompleteEDCare"/>
+    <sequenceFlow id="F16" sourceRef="Orthopedics" targetRef="CompleteEDCare"/>
+    <sequenceFlow id="F17" sourceRef="ConsultJoin" targetRef="CompleteEDCare"/>
+    <sequenceFlow id="F18" sourceRef="Assessment" targetRef="CompleteEDCare"/>
+    <sequenceFlow id="F19" sourceRef="Reconcile" targetRef="CompleteEDCare"/>
+    <sequenceFlow id="F20" sourceRef="Hydration" targetRef="CompleteEDCare"/>
+    <sequenceFlow id="F21" sourceRef="Pain" targetRef="CompleteEDCare"/>
+    <sequenceFlow id="F22" sourceRef="Delirium" targetRef="CompleteEDCare"/>
+    <sequenceFlow id="F23" sourceRef="Pressure" targetRef="CompleteEDCare"/>
+    <sequenceFlow id="F24" sourceRef="CompleteEDCare" targetRef="Admission"/>
+    <sequenceFlow id="F25" sourceRef="Admission" targetRef="Site"/>
+    <sequenceFlow id="F26" name="Non-surgical hospital" sourceRef="Site" targetRef="Mark"/>
+    <sequenceFlow id="F27" name="Surgical hospital" sourceRef="Site" targetRef="SiteJoin"/>
+    <sequenceFlow id="F28" sourceRef="Mark" targetRef="Stabilize"/>
+    <sequenceFlow id="F29" sourceRef="Stabilize" targetRef="Transfer"/>
+    <sequenceFlow id="F30" sourceRef="Transfer" targetRef="Surgery"/>
+    <sequenceFlow id="F31" sourceRef="Surgery" targetRef="Repatriate"/>
+    <sequenceFlow id="F32" sourceRef="Repatriate" targetRef="SiteJoin"/>
+    <sequenceFlow id="F33" sourceRef="SiteJoin" targetRef="End"/>
+  </process>
+</definitions>

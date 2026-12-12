@@ -36,31 +36,31 @@ PLACE
     p34_exi_Gateway_1vbjyd9,
     p35_sink,
     p36_source,
-    evt_t21_evaluation_should_occur_at_an_appropriately_resourced_ED,
-    evt_t24_Other_stroke-prevention_treatments_tailored_to_each_patient,
-    evt_t13_Enteric_coated_ASA_81–325_mg_daily,
-    evt_t15_Evaluate_in_the_ED_to_be_considered_for_admission_to_hospital,
-    evt_t25_Repeat_blood_glucose_measurement,
     evt_t10_Correct_hypoglycemia_immediately,
-    evt_t12_investigate_potential_infection,
-    evt_t16_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies,
-    evt_t1_Perform_glucose_measurement,
-    evt_t6_patient_should_be_referred_to_an_outpatient_clinic_with_stroke-prevention_services,
-    evt_t2_patient_should_be_referred_for_evaluation_at_a_specialized_TIA/minor_stroke_clinic,
-    evt_t20_Referral_to_an_outpatient_clinic_with_stroke-prevention_services_for_comprehensive_evaluation_and_management_within_1_month_of_symptom_onset,
-    evt_t22_Continue_with_Clopidogrel_75_mg_daily,
-    evt_t3_Brain_CT_scan,
-    evt_t14_Gastric_ASA_should_be_offered,
-    evt_t8_Aspirin_ASA_160_mg_as_a_loading_dose,
-    evt_t18_Consider_inpatient_evaluation_and_management_for_stroke_prevention,
-    evt_t4_initiate_temperature-reducing_measures,
-    evt_t9_Rectal_ASA_should_be_offered,
-    evt_t19_initiate_antipyretic_therapy,
-    evt_t17_Clopidogrel_300_mg_as_a_loading_dose,
-    evt_t5_Immediate_care_should_be_provided_at_a_specialized_TIA/minor_stroke_clinic,
-    evt_t23_Extended-release_dipyridamole_200_mg/ASA_25_mg_bid,
-    evt_t7_initiate_antimicrobial_therapy,
     evt_t11_Evaluate_temperature_as_part_of_routine_vital_signs_every_4_hours_for_first_48_hours,
+    evt_t17_Clopidogrel_300_mg_as_a_loading_dose,
+    evt_t8_Aspirin_ASA_160_mg_as_a_loading_dose,
+    evt_t6_patient_should_be_referred_to_an_outpatient_clinic_with_stroke-prevention_services,
+    evt_t5_Immediate_care_should_be_provided_at_a_specialized_TIA/minor_stroke_clinic,
+    evt_t22_Continue_with_Clopidogrel_75_mg_daily,
+    evt_t2_patient_should_be_referred_for_evaluation_at_a_specialized_TIA/minor_stroke_clinic,
+    evt_t23_Extended-release_dipyridamole_200_mg/ASA_25_mg_bid,
+    evt_t19_initiate_antipyretic_therapy,
+    evt_t21_evaluation_should_occur_at_an_appropriately_resourced_ED,
+    evt_t13_Enteric_coated_ASA_81–325_mg_daily,
+    evt_t1_Perform_glucose_measurement,
+    evt_t3_Brain_CT_scan,
+    evt_t4_initiate_temperature-reducing_measures,
+    evt_t12_investigate_potential_infection,
+    evt_t18_Consider_inpatient_evaluation_and_management_for_stroke_prevention,
+    evt_t9_Rectal_ASA_should_be_offered,
+    evt_t15_Evaluate_in_the_ED_to_be_considered_for_admission_to_hospital,
+    evt_t20_Referral_to_an_outpatient_clinic_with_stroke-prevention_services_for_comprehensive_evaluation_and_management_within_1_month_of_symptom_onset,
+    evt_t25_Repeat_blood_glucose_measurement,
+    evt_t16_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies,
+    evt_t7_initiate_antimicrobial_therapy,
+    evt_t14_Gastric_ASA_should_be_offered,
+    evt_t24_Other_stroke-prevention_treatments_tailored_to_each_patient,
     end_tick_a,
     end_tick_b;
 
@@ -69,8 +69,8 @@ MARKING
     end_tick_a: 1;
 
 TRANSITION t0
-    CONSUME p0_Flow_0iyej3i: 1, p1_Flow_1u2n9j0: 1, p9_ent_Gateway_0mmwu53: 1, p11_ent_Gateway_0u3mm9b: 1;
-    PRODUCE p18_ent_Gateway_1q7fvdo: 1;
+    CONSUME p36_source: 1;
+    PRODUCE p2_ent_Activity_06e0hxs: 1, p4_ent_Activity_11aod7z: 1, p26_exi_Gateway_0qnyged: 1, p31_exi_Gateway_1f59etw: 1;
 
 TRANSITION t1_Perform_glucose_measurement
     CONSUME p2_ent_Activity_06e0hxs: 1;
@@ -197,8 +197,8 @@ TRANSITION t31_Gateway_1sf04z5
     PRODUCE p13_ent_Gateway_0w634w0: 1;
 
 TRANSITION t32
-    CONSUME p36_source: 1;
-    PRODUCE p2_ent_Activity_06e0hxs: 1, p4_ent_Activity_11aod7z: 1, p26_exi_Gateway_0qnyged: 1, p31_exi_Gateway_1f59etw: 1;
+    CONSUME p0_Flow_0iyej3i: 1, p1_Flow_1u2n9j0: 1, p9_ent_Gateway_0mmwu53: 1, p11_ent_Gateway_0u3mm9b: 1;
+    PRODUCE p18_ent_Gateway_1q7fvdo: 1;
 
 TRANSITION t33_sfl_Flow_0br2iz8
     CONSUME p24_exi_Gateway_0q27gcc: 1;
@@ -256,105 +256,105 @@ TRANSITION t46_sfl_Flow_1wc1wjf
     CONSUME p26_exi_Gateway_0qnyged: 1;
     PRODUCE p20_ent_Gateway_1uzinu8: 1;
 
-TRANSITION reset_t21_evaluation_should_occur_at_an_appropriately_resourced_ED
-    CONSUME evt_t21_evaluation_should_occur_at_an_appropriately_resourced_ED: 1;
-    PRODUCE p6_ent_Activity_1c6s5um: 1;
-
-TRANSITION reset_t24_Other_stroke-prevention_treatments_tailored_to_each_patient
-    CONSUME evt_t24_Other_stroke-prevention_treatments_tailored_to_each_patient: 1;
-    PRODUCE p12_ent_Gateway_0vuhiq1: 1;
-
-TRANSITION reset_t13_Enteric_coated_ASA_81–325_mg_daily
-    CONSUME evt_t13_Enteric_coated_ASA_81–325_mg_daily: 1;
-    PRODUCE p15_ent_Gateway_15npwp0: 1;
-
-TRANSITION reset_t15_Evaluate_in_the_ED_to_be_considered_for_admission_to_hospital
-    CONSUME evt_t15_Evaluate_in_the_ED_to_be_considered_for_admission_to_hospital: 1;
-    PRODUCE p8_ent_Gateway_0izv3u5: 1;
-
-TRANSITION reset_t25_Repeat_blood_glucose_measurement
-    CONSUME evt_t25_Repeat_blood_glucose_measurement: 1;
-    PRODUCE p17_ent_Gateway_1n80g9l: 1;
-
 TRANSITION reset_t10_Correct_hypoglycemia_immediately
     CONSUME evt_t10_Correct_hypoglycemia_immediately: 1;
     PRODUCE p10_ent_Gateway_0o5mbyt: 1;
 
-TRANSITION reset_t12_investigate_potential_infection
-    CONSUME evt_t12_investigate_potential_infection: 1;
-    PRODUCE p1_Flow_1u2n9j0: 1;
-
-TRANSITION reset_t16_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies
-    CONSUME evt_t16_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies: 1;
-    PRODUCE p35_sink: 1;
-
-TRANSITION reset_t1_Perform_glucose_measurement
-    CONSUME evt_t1_Perform_glucose_measurement: 1;
-    PRODUCE p21_exi_Gateway_01prrg9: 1;
-
-TRANSITION reset_t6_patient_should_be_referred_to_an_outpatient_clinic_with_stroke-prevention_services
-    CONSUME evt_t6_patient_should_be_referred_to_an_outpatient_clinic_with_stroke-prevention_services: 1;
-    PRODUCE p14_ent_Gateway_13hgxyn: 1;
-
-TRANSITION reset_t2_patient_should_be_referred_for_evaluation_at_a_specialized_TIA/minor_stroke_clinic
-    CONSUME evt_t2_patient_should_be_referred_for_evaluation_at_a_specialized_TIA/minor_stroke_clinic: 1;
-    PRODUCE p14_ent_Gateway_13hgxyn: 1;
-
-TRANSITION reset_t20_Referral_to_an_outpatient_clinic_with_stroke-prevention_services_for_comprehensive_evaluation_and_management_within_1_month_of_symptom_onset
-    CONSUME evt_t20_Referral_to_an_outpatient_clinic_with_stroke-prevention_services_for_comprehensive_evaluation_and_management_within_1_month_of_symptom_onset: 1;
-    PRODUCE p12_ent_Gateway_0vuhiq1: 1;
-
-TRANSITION reset_t22_Continue_with_Clopidogrel_75_mg_daily
-    CONSUME evt_t22_Continue_with_Clopidogrel_75_mg_daily: 1;
-    PRODUCE p19_ent_Gateway_1sf04z5: 1;
-
-TRANSITION reset_t3_Brain_CT_scan
-    CONSUME evt_t3_Brain_CT_scan: 1;
-    PRODUCE p34_exi_Gateway_1vbjyd9: 1;
-
-TRANSITION reset_t14_Gastric_ASA_should_be_offered
-    CONSUME evt_t14_Gastric_ASA_should_be_offered: 1;
-    PRODUCE p16_ent_Gateway_1hm4jr4: 1;
-
-TRANSITION reset_t8_Aspirin_ASA_160_mg_as_a_loading_dose
-    CONSUME evt_t8_Aspirin_ASA_160_mg_as_a_loading_dose: 1;
-    PRODUCE p27_exi_Gateway_0urjjn3: 1;
-
-TRANSITION reset_t18_Consider_inpatient_evaluation_and_management_for_stroke_prevention
-    CONSUME evt_t18_Consider_inpatient_evaluation_and_management_for_stroke_prevention: 1;
-    PRODUCE p14_ent_Gateway_13hgxyn: 1;
-
-TRANSITION reset_t4_initiate_temperature-reducing_measures
-    CONSUME evt_t4_initiate_temperature-reducing_measures: 1;
-    PRODUCE p0_Flow_0iyej3i: 1;
-
-TRANSITION reset_t9_Rectal_ASA_should_be_offered
-    CONSUME evt_t9_Rectal_ASA_should_be_offered: 1;
-    PRODUCE p16_ent_Gateway_1hm4jr4: 1;
-
-TRANSITION reset_t19_initiate_antipyretic_therapy
-    CONSUME evt_t19_initiate_antipyretic_therapy: 1;
-    PRODUCE p9_ent_Gateway_0mmwu53: 1;
+TRANSITION reset_t11_Evaluate_temperature_as_part_of_routine_vital_signs_every_4_hours_for_first_48_hours
+    CONSUME evt_t11_Evaluate_temperature_as_part_of_routine_vital_signs_every_4_hours_for_first_48_hours: 1;
+    PRODUCE p24_exi_Gateway_0q27gcc: 1;
 
 TRANSITION reset_t17_Clopidogrel_300_mg_as_a_loading_dose
     CONSUME evt_t17_Clopidogrel_300_mg_as_a_loading_dose: 1;
     PRODUCE p7_ent_Activity_1lidpod: 1;
 
+TRANSITION reset_t8_Aspirin_ASA_160_mg_as_a_loading_dose
+    CONSUME evt_t8_Aspirin_ASA_160_mg_as_a_loading_dose: 1;
+    PRODUCE p27_exi_Gateway_0urjjn3: 1;
+
+TRANSITION reset_t6_patient_should_be_referred_to_an_outpatient_clinic_with_stroke-prevention_services
+    CONSUME evt_t6_patient_should_be_referred_to_an_outpatient_clinic_with_stroke-prevention_services: 1;
+    PRODUCE p14_ent_Gateway_13hgxyn: 1;
+
 TRANSITION reset_t5_Immediate_care_should_be_provided_at_a_specialized_TIA/minor_stroke_clinic
     CONSUME evt_t5_Immediate_care_should_be_provided_at_a_specialized_TIA/minor_stroke_clinic: 1;
+    PRODUCE p14_ent_Gateway_13hgxyn: 1;
+
+TRANSITION reset_t22_Continue_with_Clopidogrel_75_mg_daily
+    CONSUME evt_t22_Continue_with_Clopidogrel_75_mg_daily: 1;
+    PRODUCE p19_ent_Gateway_1sf04z5: 1;
+
+TRANSITION reset_t2_patient_should_be_referred_for_evaluation_at_a_specialized_TIA/minor_stroke_clinic
+    CONSUME evt_t2_patient_should_be_referred_for_evaluation_at_a_specialized_TIA/minor_stroke_clinic: 1;
     PRODUCE p14_ent_Gateway_13hgxyn: 1;
 
 TRANSITION reset_t23_Extended-release_dipyridamole_200_mg/ASA_25_mg_bid
     CONSUME evt_t23_Extended-release_dipyridamole_200_mg/ASA_25_mg_bid: 1;
     PRODUCE p15_ent_Gateway_15npwp0: 1;
 
+TRANSITION reset_t19_initiate_antipyretic_therapy
+    CONSUME evt_t19_initiate_antipyretic_therapy: 1;
+    PRODUCE p9_ent_Gateway_0mmwu53: 1;
+
+TRANSITION reset_t21_evaluation_should_occur_at_an_appropriately_resourced_ED
+    CONSUME evt_t21_evaluation_should_occur_at_an_appropriately_resourced_ED: 1;
+    PRODUCE p6_ent_Activity_1c6s5um: 1;
+
+TRANSITION reset_t13_Enteric_coated_ASA_81–325_mg_daily
+    CONSUME evt_t13_Enteric_coated_ASA_81–325_mg_daily: 1;
+    PRODUCE p15_ent_Gateway_15npwp0: 1;
+
+TRANSITION reset_t1_Perform_glucose_measurement
+    CONSUME evt_t1_Perform_glucose_measurement: 1;
+    PRODUCE p21_exi_Gateway_01prrg9: 1;
+
+TRANSITION reset_t3_Brain_CT_scan
+    CONSUME evt_t3_Brain_CT_scan: 1;
+    PRODUCE p34_exi_Gateway_1vbjyd9: 1;
+
+TRANSITION reset_t4_initiate_temperature-reducing_measures
+    CONSUME evt_t4_initiate_temperature-reducing_measures: 1;
+    PRODUCE p0_Flow_0iyej3i: 1;
+
+TRANSITION reset_t12_investigate_potential_infection
+    CONSUME evt_t12_investigate_potential_infection: 1;
+    PRODUCE p1_Flow_1u2n9j0: 1;
+
+TRANSITION reset_t18_Consider_inpatient_evaluation_and_management_for_stroke_prevention
+    CONSUME evt_t18_Consider_inpatient_evaluation_and_management_for_stroke_prevention: 1;
+    PRODUCE p14_ent_Gateway_13hgxyn: 1;
+
+TRANSITION reset_t9_Rectal_ASA_should_be_offered
+    CONSUME evt_t9_Rectal_ASA_should_be_offered: 1;
+    PRODUCE p16_ent_Gateway_1hm4jr4: 1;
+
+TRANSITION reset_t15_Evaluate_in_the_ED_to_be_considered_for_admission_to_hospital
+    CONSUME evt_t15_Evaluate_in_the_ED_to_be_considered_for_admission_to_hospital: 1;
+    PRODUCE p8_ent_Gateway_0izv3u5: 1;
+
+TRANSITION reset_t20_Referral_to_an_outpatient_clinic_with_stroke-prevention_services_for_comprehensive_evaluation_and_management_within_1_month_of_symptom_onset
+    CONSUME evt_t20_Referral_to_an_outpatient_clinic_with_stroke-prevention_services_for_comprehensive_evaluation_and_management_within_1_month_of_symptom_onset: 1;
+    PRODUCE p12_ent_Gateway_0vuhiq1: 1;
+
+TRANSITION reset_t25_Repeat_blood_glucose_measurement
+    CONSUME evt_t25_Repeat_blood_glucose_measurement: 1;
+    PRODUCE p17_ent_Gateway_1n80g9l: 1;
+
+TRANSITION reset_t16_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies
+    CONSUME evt_t16_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies: 1;
+    PRODUCE p35_sink: 1;
+
 TRANSITION reset_t7_initiate_antimicrobial_therapy
     CONSUME evt_t7_initiate_antimicrobial_therapy: 1;
     PRODUCE p11_ent_Gateway_0u3mm9b: 1;
 
-TRANSITION reset_t11_Evaluate_temperature_as_part_of_routine_vital_signs_every_4_hours_for_first_48_hours
-    CONSUME evt_t11_Evaluate_temperature_as_part_of_routine_vital_signs_every_4_hours_for_first_48_hours: 1;
-    PRODUCE p24_exi_Gateway_0q27gcc: 1;
+TRANSITION reset_t14_Gastric_ASA_should_be_offered
+    CONSUME evt_t14_Gastric_ASA_should_be_offered: 1;
+    PRODUCE p16_ent_Gateway_1hm4jr4: 1;
+
+TRANSITION reset_t24_Other_stroke-prevention_treatments_tailored_to_each_patient
+    CONSUME evt_t24_Other_stroke-prevention_treatments_tailored_to_each_patient: 1;
+    PRODUCE p12_ent_Gateway_0vuhiq1: 1;
 
 TRANSITION t_end_loop
     CONSUME p35_sink: 1, end_tick_a: 1;

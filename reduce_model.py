@@ -333,6 +333,35 @@ def reduce_model(tree, names):
     return activities, pairs
 
 
+def reduce_file(bpmn, out, names):
+    """Write a copy of the BPMN file `bpmn` to `out`, without the activities `names` (see reduce_model).
+    Returns (number of activities removed, {kind of gateway: number of pairs removed})."""
+    tree = etree.parse(str(bpmn))
+    result = reduce_model(tree, names)
+    tree.write(str(out), xml_declaration=True, encoding="UTF-8")
+    return result
+
+
+# ── Specific to our experiment ───────────────────────────────────────────────
+# For the CPW "Stroke 4", the constraints are checked on a reduced model: the mapped model without the activities
+# listed in data/prmt/knowledge/reduce/Stroke4.reduce.txt (one name per line). Used by pipeline.py (step 3b) and
+# recompute_scores.py, so that both do the same.
+REDUCE_CPW = "Stroke 4"
+REDUCE_NAMES_FILE = Path(__file__).resolve().parent / "data" / "prmt" / "knowledge" / "reduce" / "Stroke4.reduce.txt"
+
+
+def experiment_reduced_model(mapped_bpmn):
+    """(Specific to our experiment, see REDUCE_CPW.) Create `<mapped_bpmn>-reduced.bpmn` and its SVG next to
+    the mapped model. Returns (path of the reduced BPMN, activities removed, {gateway kind: pairs removed})."""
+    from libs.bpmn_to import bpmn_to_svg  # only needed here
+    mapped_bpmn = str(mapped_bpmn)
+    names = [line.strip() for line in REDUCE_NAMES_FILE.read_text(encoding="utf-8").splitlines() if line.strip()]
+    reduced = f"{mapped_bpmn[:-5]}-reduced.bpmn"
+    n_act, n_pairs = reduce_file(mapped_bpmn, reduced, names)
+    bpmn_to_svg(reduced, f"{reduced[:-5]}.svg")
+    return reduced, n_act, n_pairs
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("bpmn", help="the BPMN file")

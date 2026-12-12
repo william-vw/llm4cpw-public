@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+             targetNamespace="http://www.example.com/bpmn">
+  <process id="HipFractureCare" name="Hip fracture care from emergency presentation to surgical care and repatriation" isExecutable="false">
+    <documentation>Each hospital should maintain a hip fracture care pathway specifying perioperative patient goals by day of stay. Local Health Integration Networks and hospitals should ensure that every non-surgical hospital has a formal protocol for timely transfer to a surgical hospital and postoperative repatriation to the patient's local hospital.</documentation>
+    <startEvent id="Arrival" name="Patient presents to the ED with suspected hip fracture"/>
+    <parallelGateway id="PresentationSplit" gatewayDirection="Diverging"/>
+    <task id="Xray" name="Perform x-ray"/>
+    <task id="Physician" name="Consultation with physician">
+      <documentation>Target: 90% of patients are seen by a physician within 1 hour of ED arrival.</documentation>
+    </task>
+    <parallelGateway id="CareSplit" gatewayDirection="Diverging"/>
+    <task id="Orthopaedics" name="Consultation with orthopaedic surgeon">
+      <documentation>Target: 90% of patients receive this consultation within 2 hours of ED arrival.</documentation>
+    </task>
+    <task id="NotifyAnaesthesia" name="Notify anesthesiologist of the patient"/>
+    <exclusiveGateway id="AnaesthesiaDecision" name="Is consultation with an anesthesiologist needed?" gatewayDirection="Diverging"/>
+    <task id="Anaesthesia" name="Consultation with anesthesiologist"/>
+    <exclusiveGateway id="AnaesthesiaMerge" name="Anesthesiologist consultation completed or not needed" gatewayDirection="Converging"/>
+    <task id="NotifyMedicine" name="Notify internist of the patient"/>
+    <exclusiveGateway id="MedicineDecision" name="Is consultation with an internist needed?" gatewayDirection="Diverging"/>
+    <task id="Medicine" name="Consultation with internist"/>
+    <exclusiveGateway id="MedicineMerge" name="Internist consultation completed or not needed" gatewayDirection="Converging"/>
+    <task id="Assessment" name="Assess and document relevant information to inform treatment and discharge decisions">
+      <documentation>In the ED, document the reason for the fall, fluid balance, pressure sore risk, hydration and nutrition, pain, temperature, collateral injuries, appropriate blood work and x-ray findings. Assess comorbidities, current drugs including anticoagulants, continence, pre-fracture function and mobility, and current physical and functional level. Assess mental state relative to premorbid functioning using a validated tool such as MMSE, MoCA or CAM. Document social circumstances including caregiver status, existing community supports and family involvement.</documentation>
+    </task>
+    <task id="Reconciliation" name="Perform medication reconciliation within the ED">
+      <documentation>Complete medication reconciliation using a standardized form.</documentation>
+    </task>
+    <task id="Management" name="Manage patient hydration, pain, risk of delirium and risk of pressure sores within the ED"/>
+    <parallelGateway id="CareJoin" gatewayDirection="Converging"/>
+    <exclusiveGateway id="SiteDecision" name="Presenting to non-surgical hospital?" gatewayDirection="Diverging"/>
+    <task id="MarkNonSurgical" name="Mark: presenting to non-surgical hospital"/>
+    <task id="ArrangeTransfer" name="Arrange expeditious transfer under the formal surgical transfer protocol"/>
+    <task id="Stabilize" name="Medically stabilize patient while waiting for transfer"/>
+    <exclusiveGateway id="SiteMerge" name="Initial hospital is surgical or stabilization for transfer has taken place" gatewayDirection="Converging"/>
+    <parallelGateway id="PresentationJoin" gatewayDirection="Converging"/>
+    <task id="Admission" name="Admit patient to inpatient care">
+      <documentation>Target: 90% of patients are admitted within 4 hours spent in the ED.</documentation>
+    </task>
+    <exclusiveGateway id="TransferDecision" name="Was the initial hospital marked non-surgical?" gatewayDirection="Diverging"/>
+    <task id="Transfer" name="Transfer patient promptly to the receiving surgical hospital"/>
+    <exclusiveGateway id="TransferMerge" name="Patient at surgical hospital by initial presentation or transfer" gatewayDirection="Converging"/>
+    <task id="Operation" name="Perform hip fracture surgery">
+      <documentation>For patients admitted to non-surgical hospitals, surgery should take place within 48 hours of initial presentation, not within 48 hours of transfer.</documentation>
+    </task>
+    <exclusiveGateway id="ReturnDecision" name="Was the patient transferred from a non-surgical hospital?" gatewayDirection="Diverging"/>
+    <task id="Repatriate" name="Repatriate patient to the local hospital under the formal protocol"/>
+    <exclusiveGateway id="ReturnMerge" name="Repatriation completed or not required" gatewayDirection="Converging"/>
+    <endEvent id="Complete" name="Surgical care and any required repatriation completed"/>
+
+    <sequenceFlow id="F01" sourceRef="Arrival" targetRef="PresentationSplit"/>
+    <sequenceFlow id="F02" sourceRef="PresentationSplit" targetRef="Xray"/>
+    <sequenceFlow id="F03" sourceRef="Xray" targetRef="Physician"/>
+    <sequenceFlow id="F04" sourceRef="Physician" targetRef="CareSplit"/>
+    <sequenceFlow id="F05" sourceRef="CareSplit" targetRef="Orthopaedics"/>
+    <sequenceFlow id="F06" sourceRef="Orthopaedics" targetRef="NotifyAnaesthesia"/>
+    <sequenceFlow id="F07" sourceRef="NotifyAnaesthesia" targetRef="AnaesthesiaDecision"/>
+    <sequenceFlow id="F08" name="Needed" sourceRef="AnaesthesiaDecision" targetRef="Anaesthesia"/>
+    <sequenceFlow id="F09" name="Not needed" sourceRef="AnaesthesiaDecision" targetRef="AnaesthesiaMerge"/>
+    <sequenceFlow id="F10" sourceRef="Anaesthesia" targetRef="AnaesthesiaMerge"/>
+    <sequenceFlow id="F11" sourceRef="AnaesthesiaMerge" targetRef="CareJoin"/>
+    <sequenceFlow id="F12" sourceRef="CareSplit" targetRef="NotifyMedicine"/>
+    <sequenceFlow id="F13" sourceRef="NotifyMedicine" targetRef="MedicineDecision"/>
+    <sequenceFlow id="F14" name="Needed" sourceRef="MedicineDecision" targetRef="Medicine"/>
+    <sequenceFlow id="F15" name="Not needed" sourceRef="MedicineDecision" targetRef="MedicineMerge"/>
+    <sequenceFlow id="F16" sourceRef="Medicine" targetRef="MedicineMerge"/>
+    <sequenceFlow id="F17" sourceRef="MedicineMerge" targetRef="CareJoin"/>
+    <sequenceFlow id="F18" sourceRef="CareSplit" targetRef="Assessment"/>
+    <sequenceFlow id="F19" sourceRef="Assessment" targetRef="CareJoin"/>
+    <sequenceFlow id="F20" sourceRef="CareSplit" targetRef="Reconciliation"/>
+    <sequenceFlow id="F21" sourceRef="Reconciliation" targetRef="CareJoin"/>
+    <sequenceFlow id="F22" sourceRef="CareSplit" targetRef="Management"/>
+    <sequenceFlow id="F23" sourceRef="Management" targetRef="CareJoin"/>
+    <sequenceFlow id="F24" sourceRef="CareJoin" targetRef="PresentationJoin"/>
+    <sequenceFlow id="F25" sourceRef="PresentationSplit" targetRef="SiteDecision"/>
+    <sequenceFlow id="F26" name="Non-surgical hospital" sourceRef="SiteDecision" targetRef="MarkNonSurgical"/>
+    <sequenceFlow id="F27" name="Surgical hospital" sourceRef="SiteDecision" targetRef="SiteMerge"/>
+    <sequenceFlow id="F28" sourceRef="MarkNonSurgical" targetRef="ArrangeTransfer"/>
+    <sequenceFlow id="F29" sourceRef="ArrangeTransfer" targetRef="Stabilize"/>
+    <sequenceFlow id="F30" sourceRef="Stabilize" targetRef="SiteMerge"/>
+    <sequenceFlow id="F31" sourceRef="SiteMerge" targetRef="PresentationJoin"/>
+    <sequenceFlow id="F32" sourceRef="PresentationJoin" targetRef="Admission"/>
+    <sequenceFlow id="F33" sourceRef="Admission" targetRef="TransferDecision"/>
+    <sequenceFlow id="F34" name="Marked non-surgical" sourceRef="TransferDecision" targetRef="Transfer"/>
+    <sequenceFlow id="F35" name="Initially surgical" sourceRef="TransferDecision" targetRef="TransferMerge"/>
+    <sequenceFlow id="F36" sourceRef="Transfer" targetRef="TransferMerge"/>
+    <sequenceFlow id="F37" sourceRef="TransferMerge" targetRef="Operation"/>
+    <sequenceFlow id="F38" sourceRef="Operation" targetRef="ReturnDecision"/>
+    <sequenceFlow id="F39" name="Transferred" sourceRef="ReturnDecision" targetRef="Repatriate"/>
+    <sequenceFlow id="F40" name="Not transferred" sourceRef="ReturnDecision" targetRef="ReturnMerge"/>
+    <sequenceFlow id="F41" sourceRef="Repatriate" targetRef="ReturnMerge"/>
+    <sequenceFlow id="F42" sourceRef="ReturnMerge" targetRef="Complete"/>
+  </process>
+</definitions>

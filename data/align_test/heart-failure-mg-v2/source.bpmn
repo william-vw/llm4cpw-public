@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="http://www.example.com/bpmn">
+  <process id="HeartFailureRiskStratification" name="Acute heart failure risk stratification and disposition" isExecutable="false">
+    <startEvent id="Start" name="Patient presents to the ED"/>
+    <parallelGateway id="InitialCareSplit"/>
+    <task id="MonitorVitals" name="Frequently measure heart rate, blood pressure, and oxygen saturation until the patient is stabilized"/>
+    <parallelGateway id="AssessmentSplit"/>
+    <task id="InitialWorkup" name="Obtain serum creatinine and electrolyte levels, troponin, complete blood count, electrocardiogram, and chest x-ray"/>
+    <exclusiveGateway id="RecentEcho" name="Is a recent echocardiogram available?"/>
+    <task id="ObtainEcho" name="Obtain an echocardiogram"/>
+    <exclusiveGateway id="EchoJoin" name="Recent or newly obtained echocardiogram available"/>
+    <task id="InitialTreatment" name="Provide initial ED treatment and assess response to diuresis"/>
+    <parallelGateway id="AssessmentJoin"/>
+    <task id="RiskScore" name="Calculate an acute heart failure risk score (e.g., EHMRG) to estimate 7-day mortality risk"/>
+    <exclusiveGateway id="Intensity" name="What intensity of care is required given clinical risk, treatment response, and the risk score?">
+      <documentation>High-risk markers include respiratory distress, hypoxemia, severity of pulmonary edema, poor response to furosemide administered in the ED, hemodynamic compromise, significant arrhythmias, and positive troponin. As a guide, consider home discharge for low-risk patients (e.g., EHMRG quintiles 1–2) who respond to initial ED treatment, subject to other considerations such as advance directives, severe dementia, and the estimated impact of admission on life expectancy. Higher-risk patients (e.g., EHMRG quintiles 3–5) should be admitted.</documentation>
+    </exclusiveGateway>
+    <exclusiveGateway id="LowSetting" name="Where should low-intensity care be provided?"/>
+    <task id="EdCare" name="Treat in the ED without inpatient admission"/>
+    <task id="OutpatientCare" name="Treat in an outpatient setting without inpatient admission"/>
+    <exclusiveGateway id="LowSettingJoin" name="Low-intensity treatment setting selected"/>
+    <task id="Ward" name="Admit to inpatient care with normal nurse-to-patient staffing"/>
+    <parallelGateway id="HighSplit">
+      <documentation>High-intensity patients require ventilation, ICU admission, or both; at least one is required.</documentation>
+    </parallelGateway>
+    <exclusiveGateway id="VentNeeded" name="Is ventilation required?"/>
+    <task id="Ventilate" name="Provide ventilation (noninvasive or invasive)"/>
+    <exclusiveGateway id="VentJoin" name="Ventilation requirement addressed"/>
+    <exclusiveGateway id="IcuNeeded" name="Is intensive care unit admission required?"/>
+    <task id="Icu" name="Admit to an intensive care unit with higher nurse-to-patient staffing"/>
+    <exclusiveGateway id="IcuJoin" name="Intensive care admission requirement addressed"/>
+    <parallelGateway id="HighJoin"/>
+    <exclusiveGateway id="IntensityJoin" name="Required intensity of care provided"/>
+    <parallelGateway id="InitialCareJoin"/>
+    <exclusiveGateway id="HomeDisposition" name="Is the patient on the low-intensity discharge-home pathway?"/>
+    <task id="Discharge" name="Discharge home without inpatient admission"/>
+    <task id="FollowUp" name="Follow up with the primary care provider within days of ED discharge"/>
+    <exclusiveGateway id="DispositionJoin" name="Disposition pathway complete"/>
+    <endEvent id="End"/>
+    <sequenceFlow id="F01" sourceRef="Start" targetRef="InitialCareSplit"/>
+    <sequenceFlow id="F02" sourceRef="InitialCareSplit" targetRef="MonitorVitals"/>
+    <sequenceFlow id="F03" sourceRef="InitialCareSplit" targetRef="AssessmentSplit"/>
+    <sequenceFlow id="F04" sourceRef="AssessmentSplit" targetRef="InitialWorkup"/>
+    <sequenceFlow id="F05" sourceRef="AssessmentSplit" targetRef="RecentEcho"/>
+    <sequenceFlow id="F06" sourceRef="AssessmentSplit" targetRef="InitialTreatment"/>
+    <sequenceFlow id="F07" sourceRef="RecentEcho" targetRef="EchoJoin" name="Yes"/>
+    <sequenceFlow id="F08" sourceRef="RecentEcho" targetRef="ObtainEcho" name="No"/>
+    <sequenceFlow id="F09" sourceRef="ObtainEcho" targetRef="EchoJoin"/>
+    <sequenceFlow id="F10" sourceRef="EchoJoin" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="F11" sourceRef="InitialWorkup" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="F12" sourceRef="InitialTreatment" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="F13" sourceRef="AssessmentJoin" targetRef="RiskScore"/>
+    <sequenceFlow id="F14" sourceRef="RiskScore" targetRef="Intensity"/>
+    <sequenceFlow id="F15" sourceRef="Intensity" targetRef="LowSetting" name="Low intensity"/>
+    <sequenceFlow id="F16" sourceRef="LowSetting" targetRef="EdCare" name="ED"/>
+    <sequenceFlow id="F17" sourceRef="LowSetting" targetRef="OutpatientCare" name="Outpatient setting"/>
+    <sequenceFlow id="F18" sourceRef="EdCare" targetRef="LowSettingJoin"/>
+    <sequenceFlow id="F19" sourceRef="OutpatientCare" targetRef="LowSettingJoin"/>
+    <sequenceFlow id="F20" sourceRef="LowSettingJoin" targetRef="IntensityJoin"/>
+    <sequenceFlow id="F21" sourceRef="Intensity" targetRef="Ward" name="Average intensity"/>
+    <sequenceFlow id="F22" sourceRef="Ward" targetRef="IntensityJoin"/>
+    <sequenceFlow id="F23" sourceRef="Intensity" targetRef="HighSplit" name="High intensity: ventilation and/or intensive care admission required"/>
+    <sequenceFlow id="F24" sourceRef="HighSplit" targetRef="VentNeeded"/>
+    <sequenceFlow id="F25" sourceRef="HighSplit" targetRef="IcuNeeded"/>
+    <sequenceFlow id="F26" sourceRef="VentNeeded" targetRef="Ventilate" name="Yes"/>
+    <sequenceFlow id="F27" sourceRef="VentNeeded" targetRef="VentJoin" name="No"/>
+    <sequenceFlow id="F28" sourceRef="Ventilate" targetRef="VentJoin"/>
+    <sequenceFlow id="F29" sourceRef="IcuNeeded" targetRef="Icu" name="Yes"/>
+    <sequenceFlow id="F30" sourceRef="IcuNeeded" targetRef="IcuJoin" name="No"/>
+    <sequenceFlow id="F31" sourceRef="Icu" targetRef="IcuJoin"/>
+    <sequenceFlow id="F32" sourceRef="VentJoin" targetRef="HighJoin"/>
+    <sequenceFlow id="F33" sourceRef="IcuJoin" targetRef="HighJoin"/>
+    <sequenceFlow id="F34" sourceRef="HighJoin" targetRef="IntensityJoin"/>
+    <sequenceFlow id="F35" sourceRef="IntensityJoin" targetRef="InitialCareJoin"/>
+    <sequenceFlow id="F36" sourceRef="MonitorVitals" targetRef="InitialCareJoin"/>
+    <sequenceFlow id="F37" sourceRef="InitialCareJoin" targetRef="HomeDisposition"/>
+    <sequenceFlow id="F38" sourceRef="HomeDisposition" targetRef="Discharge" name="Yes"/>
+    <sequenceFlow id="F39" sourceRef="Discharge" targetRef="FollowUp"/>
+    <sequenceFlow id="F40" sourceRef="FollowUp" targetRef="DispositionJoin"/>
+    <sequenceFlow id="F41" sourceRef="HomeDisposition" targetRef="DispositionJoin" name="No"/>
+    <sequenceFlow id="F42" sourceRef="DispositionJoin" targetRef="End"/>
+  </process>
+</definitions>

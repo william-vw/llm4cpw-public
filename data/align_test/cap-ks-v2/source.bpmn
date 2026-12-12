@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+ xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+ xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+ xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+ targetNamespace="http://www.example.com/bpmn">
+  <process id="CAP_Diagnostic_Testing" name="Emergency department diagnostic testing for suspected community-acquired pneumonia" isExecutable="false">
+    <documentation>The panel recommends a field evaluation to assess the clinical utility and optimal use of urine antigen testing in CAP. This implementation recommendation is not an individual patient-care step.</documentation>
+    <startEvent id="Start" name="Patient presents to the emergency department with symptoms of CAP"/>
+    <task id="CheckSepsis" name="Check for sepsis onset"/>
+    <exclusiveGateway id="SepsisDecision" name="Sepsis onset?"/>
+    <task id="MarkSepsis" name="Mark: sepsis onset"/>
+    <task id="ImmediateAntibiotics" name="Give antibiotics"/>
+    <exclusiveGateway id="SepsisMerge" name="Initial sepsis response complete?"/>
+    <parallelGateway id="DiagnosticsSplit"/>
+    <task id="Xray" name="Perform chest x-ray">
+      <documentation>Chest x-ray is recommended to confirm CAP. CT scanning is not recommended.</documentation>
+    </task>
+    <exclusiveGateway id="WaitDecision" name="Was sepsis absent at the initial check?"/>
+    <task id="WaitResults" name="Wait for chest x-ray results before giving antibiotics"/>
+    <exclusiveGateway id="WaitMerge" name="Applicable imaging wait complete?"/>
+    <task id="Assess" name="Assess severity, admission and ICU requirements, and SIRS criteria">
+      <documentation>Count each SIRS category once: temperature below 36°C or above 38°C; heart rate above 90 bpm; respiratory rate above 20 breaths/min or PaCO2 below 32 mmHg; white blood cell count above 12,000 or below 4,000 cells/mm3 or more than 10% bands.</documentation>
+    </task>
+    <parallelGateway id="TestsSplit"/>
+    <exclusiveGateway id="BloodDecision" name="More than two SIRS criteria or ICU admission required?"/>
+    <task id="BloodCultures" name="Blood cultures"/>
+    <exclusiveGateway id="BloodMerge" name="Blood culture indication addressed?"/>
+    <exclusiveGateway id="PCRDecision" name="Patient intubated?"/>
+    <task id="ConsiderPCR" name="Consider PCR testing for Legionella"/>
+    <exclusiveGateway id="PCRSelected" name="Proceed with Legionella PCR?"/>
+    <task id="PCR" name="PCR testing for Legionella"/>
+    <exclusiveGateway id="PCRSelectedMerge" name="PCR selection addressed?"/>
+    <exclusiveGateway id="PCRMerge" name="Intubation-based PCR indication addressed?"/>
+    <exclusiveGateway id="Admission" name="Patient admitted to hospital?"/>
+    <parallelGateway id="InpatientSplit"/>
+    <task id="Routine" name="Measure oxygen saturation and obtain CBC, electrolytes and renal function tests"/>
+    <exclusiveGateway id="CRB" name="More than two CRB-65 criteria met?"/>
+    <task id="Additional" name="Consider blood gases, lactate, liver enzymes and liver function tests"/>
+    <exclusiveGateway id="CRBMerge" name="CRB-65 testing indication addressed?"/>
+    <exclusiveGateway id="Sample" name="Can an adequate sputum sample be obtained?"/>
+    <task id="ConsiderSputum" name="Consider sputum culture">
+      <documentation>Obtaining a culture is more important when using targeted rather than non-targeted antibiotic therapy.</documentation>
+    </task>
+    <exclusiveGateway id="CultureSelected" name="Obtain sputum culture?"/>
+    <task id="Culture" name="Obtain sputum culture"/>
+    <task id="Gram" name="Consider Gram staining of sputum"/>
+    <exclusiveGateway id="CultureMerge" name="Sputum culture selection addressed?"/>
+    <exclusiveGateway id="SampleMerge" name="Sputum sample availability addressed?"/>
+    <parallelGateway id="InpatientJoin"/>
+    <exclusiveGateway id="AdmissionMerge" name="Admission-related testing addressed?"/>
+    <parallelGateway id="TestsJoin"/>
+    <parallelGateway id="DiagnosticsJoin"/>
+    <exclusiveGateway id="TreatmentDecision" name="Antibiotics already given for sepsis onset?"/>
+    <task id="Antibiotics" name="Give antibiotics"/>
+    <exclusiveGateway id="TreatmentMerge" name="Antibiotics given?"/>
+    <exclusiveGateway id="UrineDecision" name="High severity, or inpatient during a Public Health Ontario enhanced Legionella surveillance directive or peak season (mid-June to early October)?"/>
+    <task id="Urine" name="Perform urine antigen testing"/>
+    <exclusiveGateway id="UrineMerge" name="Severity, surveillance and seasonal urine antigen indications addressed?"/>
+    <task id="Response" name="Assess response to drug therapy after 48–72 hours"/>
+    <exclusiveGateway id="ResponseDecision" name="Nonresponse after 48–72 hours and urine antigen test not already obtained?"/>
+    <task id="UrineDelayed" name="Perform urine antigen testing for nonresponse"/>
+    <exclusiveGateway id="ResponseMerge" name="Nonresponse-related urine antigen indication addressed?"/>
+    <endEvent id="End" name="Diagnostic testing pathway complete"/>
+    <sequenceFlow id="f01" sourceRef="Start" targetRef="CheckSepsis"/>
+    <sequenceFlow id="f02" sourceRef="CheckSepsis" targetRef="SepsisDecision"/>
+    <sequenceFlow id="f03" sourceRef="SepsisDecision" targetRef="MarkSepsis" name="Sepsis onset"/>
+    <sequenceFlow id="f04" sourceRef="MarkSepsis" targetRef="ImmediateAntibiotics"/>
+    <sequenceFlow id="f05" sourceRef="ImmediateAntibiotics" targetRef="SepsisMerge"/>
+    <sequenceFlow id="f06" sourceRef="SepsisDecision" targetRef="SepsisMerge" name="No sepsis onset"/>
+    <sequenceFlow id="f07" sourceRef="SepsisMerge" targetRef="DiagnosticsSplit"/>
+    <sequenceFlow id="f08" sourceRef="DiagnosticsSplit" targetRef="Xray"/>
+    <sequenceFlow id="f09" sourceRef="Xray" targetRef="WaitDecision"/>
+    <sequenceFlow id="f10" sourceRef="WaitDecision" targetRef="WaitResults" name="Yes"/>
+    <sequenceFlow id="f11" sourceRef="WaitResults" targetRef="WaitMerge"/>
+    <sequenceFlow id="f12" sourceRef="WaitDecision" targetRef="WaitMerge" name="No"/>
+    <sequenceFlow id="f13" sourceRef="WaitMerge" targetRef="DiagnosticsJoin"/>
+    <sequenceFlow id="f14" sourceRef="DiagnosticsSplit" targetRef="Assess"/>
+    <sequenceFlow id="f15" sourceRef="Assess" targetRef="TestsSplit"/>
+    <sequenceFlow id="f16" sourceRef="TestsSplit" targetRef="BloodDecision"/>
+    <sequenceFlow id="f17" sourceRef="BloodDecision" targetRef="BloodCultures" name="Yes"/>
+    <sequenceFlow id="f18" sourceRef="BloodCultures" targetRef="BloodMerge"/>
+    <sequenceFlow id="f19" sourceRef="BloodDecision" targetRef="BloodMerge" name="No"/>
+    <sequenceFlow id="f20" sourceRef="BloodMerge" targetRef="TestsJoin"/>
+    <sequenceFlow id="f21" sourceRef="TestsSplit" targetRef="PCRDecision"/>
+    <sequenceFlow id="f22" sourceRef="PCRDecision" targetRef="ConsiderPCR" name="Yes"/>
+    <sequenceFlow id="f23" sourceRef="ConsiderPCR" targetRef="PCRSelected"/>
+    <sequenceFlow id="f24" sourceRef="PCRSelected" targetRef="PCR" name="Yes"/>
+    <sequenceFlow id="f25" sourceRef="PCR" targetRef="PCRSelectedMerge"/>
+    <sequenceFlow id="f26" sourceRef="PCRSelected" targetRef="PCRSelectedMerge" name="No"/>
+    <sequenceFlow id="f27" sourceRef="PCRSelectedMerge" targetRef="PCRMerge"/>
+    <sequenceFlow id="f28" sourceRef="PCRDecision" targetRef="PCRMerge" name="No"/>
+    <sequenceFlow id="f29" sourceRef="PCRMerge" targetRef="TestsJoin"/>
+    <sequenceFlow id="f30" sourceRef="TestsSplit" targetRef="Admission"/>
+    <sequenceFlow id="f31" sourceRef="Admission" targetRef="InpatientSplit" name="Yes"/>
+    <sequenceFlow id="f32" sourceRef="InpatientSplit" targetRef="Routine"/>
+    <sequenceFlow id="f33" sourceRef="Routine" targetRef="CRB"/>
+    <sequenceFlow id="f34" sourceRef="CRB" targetRef="Additional" name="Yes"/>
+    <sequenceFlow id="f35" sourceRef="Additional" targetRef="CRBMerge"/>
+    <sequenceFlow id="f36" sourceRef="CRB" targetRef="CRBMerge" name="No"/>
+    <sequenceFlow id="f37" sourceRef="CRBMerge" targetRef="InpatientJoin"/>
+    <sequenceFlow id="f38" sourceRef="InpatientSplit" targetRef="Sample"/>
+    <sequenceFlow id="f39" sourceRef="Sample" targetRef="ConsiderSputum" name="Yes"/>
+    <sequenceFlow id="f40" sourceRef="ConsiderSputum" targetRef="CultureSelected"/>
+    <sequenceFlow id="f41" sourceRef="CultureSelected" targetRef="Culture" name="Yes"/>
+    <sequenceFlow id="f42" sourceRef="Culture" targetRef="Gram"/>
+    <sequenceFlow id="f43" sourceRef="Gram" targetRef="CultureMerge"/>
+    <sequenceFlow id="f44" sourceRef="CultureSelected" targetRef="CultureMerge" name="No"/>
+    <sequenceFlow id="f45" sourceRef="CultureMerge" targetRef="SampleMerge"/>
+    <sequenceFlow id="f46" sourceRef="Sample" targetRef="SampleMerge" name="No"/>
+    <sequenceFlow id="f47" sourceRef="SampleMerge" targetRef="InpatientJoin"/>
+    <sequenceFlow id="f48" sourceRef="InpatientJoin" targetRef="AdmissionMerge"/>
+    <sequenceFlow id="f49" sourceRef="Admission" targetRef="AdmissionMerge" name="No"/>
+    <sequenceFlow id="f50" sourceRef="AdmissionMerge" targetRef="TestsJoin"/>
+    <sequenceFlow id="f51" sourceRef="TestsJoin" targetRef="DiagnosticsJoin"/>
+    <sequenceFlow id="f52" sourceRef="DiagnosticsJoin" targetRef="TreatmentDecision"/>
+    <sequenceFlow id="f53" sourceRef="TreatmentDecision" targetRef="Antibiotics" name="No"/>
+    <sequenceFlow id="f54" sourceRef="Antibiotics" targetRef="TreatmentMerge"/>
+    <sequenceFlow id="f55" sourceRef="TreatmentDecision" targetRef="TreatmentMerge" name="Yes"/>
+    <sequenceFlow id="f56" sourceRef="TreatmentMerge" targetRef="UrineDecision"/>
+    <sequenceFlow id="f57" sourceRef="UrineDecision" targetRef="Urine" name="Yes"/>
+    <sequenceFlow id="f58" sourceRef="Urine" targetRef="UrineMerge"/>
+    <sequenceFlow id="f59" sourceRef="UrineDecision" targetRef="UrineMerge" name="No"/>
+    <sequenceFlow id="f60" sourceRef="UrineMerge" targetRef="Response"/>
+    <sequenceFlow id="f61" sourceRef="Response" targetRef="ResponseDecision"/>
+    <sequenceFlow id="f62" sourceRef="ResponseDecision" targetRef="UrineDelayed" name="Yes"/>
+    <sequenceFlow id="f63" sourceRef="UrineDelayed" targetRef="ResponseMerge"/>
+    <sequenceFlow id="f64" sourceRef="ResponseDecision" targetRef="ResponseMerge" name="No"/>
+    <sequenceFlow id="f65" sourceRef="ResponseMerge" targetRef="End"/>
+  </process>
+</definitions>

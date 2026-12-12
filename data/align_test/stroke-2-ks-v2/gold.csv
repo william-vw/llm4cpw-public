@@ -1,0 +1,26 @@
+Label from A,Best match in B,Labels in B
+Perform glucose measurement,Perform glucose measurement,
+Repeat blood glucose measurement,Repeat blood glucose measurement,
+Correct hypoglycemia immediately,Correct hypoglycemia immediately,
+Evaluate temperature as part of routine vital signs,Evaluate temperature as part of routine vital signs every 4 hours for first 48 hours,Consider inpatient evaluation and management for stroke prevention
+Initiate temperature-reducing measures,initiate temperature-reducing measures,
+Investigate potential infection,investigate potential infection,
+Initiate antipyretic and antimicrobial therapy as required,initiate antipyretic therapy,
+"Assess symptoms, risk features and time since symptom onset",,
+Refer for specialized TIA/minor stroke or outpatient stroke-prevention evaluation within 24 hours of presentation,patient should be referred for evaluation at a specialized TIA/minor stroke clinic,
+Arrange immediate care at a specialized TIA/minor stroke clinic,Immediate care should be provided at a specialized TIA/minor stroke clinic,
+Arrange immediate evaluation in an appropriately resourced ED and consider inpatient stroke-prevention management,evaluation should occur at an appropriately resourced ED,
+"Expedite brain CT and indicated antiplatelet initiation as soon as possible, targeting no later than 24 hours after onset",,
+Arrange brain CT and indicated antiplatelet initiation as soon as possible and within 24 hours of presentation,,
+Ensure ED evaluation and consider hospital admission,Evaluate in the ED to be considered for admission to hospital,
+Perform brain CT and assess for intracranial hemorrhage,Brain CT scan,
+Give aspirin (ASA) 160 mg as a loading dose,Aspirin (ASA) 160 mg as a loading dose,
+"Start enteric coated ASA (81–325 mg) daily, usually 81 mg/day",Enteric coated ASA (81–325 mg) daily,
+Start extended-release dipyridamole 200 mg/ASA 25 mg twice daily,Extended-release dipyridamole 200 mg/ASA 25 mg bid,
+Give clopidogrel 300 mg as a loading dose,Clopidogrel 300 mg as a loading dose,
+Start clopidogrel 75 mg daily,Continue with Clopidogrel 75 mg daily,initiate antimicrobial therapy
+"Offer gastric ASA when necessary, such as after failed swallowing screening",Gastric ASA should be offered,
+"Offer rectal ASA when necessary, such as after failed swallowing screening",Rectal ASA should be offered,
+Refer to an outpatient stroke-prevention clinic for comprehensive evaluation and management within one month of onset,Referral to an outpatient clinic with stroke-prevention services for comprehensive evaluation and management within 1 month of symptom onset,
+Provide further stroke-prevention treatments tailored to the patient,Other stroke-prevention treatments tailored to each patient,
+Give patients appropriate cross-continuum secondary prevention assessments and therapies,Give patients appropriate cross-continuum secondary prevention assessments and therapies,patient should be referred to an outpatient clinic with stroke-prevention services

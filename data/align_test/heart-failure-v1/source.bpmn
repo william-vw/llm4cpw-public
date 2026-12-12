@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+             targetNamespace="http://www.example.com/bpmn">
+  <process id="AcuteHeartFailureRiskStratification" name="Emergency department risk stratification for acute heart failure" isExecutable="false">
+    <documentation>Ontario hospitals should develop and consistently apply a common risk-stratification tool or process suitable for multiple conditions, including heart failure. Each hospital should have a pathway for transfer to a higher-level provider.</documentation>
+
+    <startEvent id="Presentation" name="Patient presents to the ED with acute heart failure"/>
+    <task id="BeginAssessment" name="Begin standardized ED risk assessment"/>
+    <parallelGateway id="AssessmentSplit" gatewayDirection="Diverging"/>
+    <task id="BloodTests" name="Measure serum creatinine, electrolytes and troponin; obtain complete blood count"/>
+    <task id="ECG" name="Obtain electrocardiogram"/>
+    <task id="ChestXray" name="Obtain chest x-ray"/>
+    <exclusiveGateway id="EchoDecision" name="Is a recent echocardiogram available?" gatewayDirection="Diverging"/>
+    <task id="ObtainEcho" name="Obtain echocardiogram"/>
+    <exclusiveGateway id="EchoMerge" name="Recent or newly obtained echocardiogram available" gatewayDirection="Converging"/>
+    <task id="Monitor" name="Initiate frequent heart rate, blood pressure and oxygen saturation measurements">
+      <documentation>Continue frequent measurements until the patient is stabilized, including during escalation of care if required.</documentation>
+    </task>
+    <task id="Treatment" name="Provide initial ED treatment with diuresis as indicated"/>
+    <task id="Response" name="Assess response to initial treatment, including response to furosemide if administered"/>
+    <parallelGateway id="AssessmentJoin" gatewayDirection="Converging"/>
+    <task id="Score" name="Calculate acute heart failure risk score to estimate 7-day mortality">
+      <documentation>For example, use the Emergency Heart Failure Mortality Risk Grade (EHMRG). Predicted mortality increases with the score.</documentation>
+    </task>
+    <task id="Interpret" name="Determine required care intensity using score, clinical findings, treatment response and patient-specific considerations">
+      <documentation>Assess respiratory distress, hypoxemia, severity of pulmonary edema, poor response to ED furosemide, hemodynamic compromise, significant arrhythmias and positive troponin. Consider advance directives, severe dementia and the estimated effect of admission on life expectancy. The score guides but does not replace clinical judgment: EHMRG quintiles 1–2 may be eligible for discharge after a satisfactory response; quintiles 3–5 generally warrant admission.</documentation>
+    </task>
+    <exclusiveGateway id="Disposition" name="Can the patient be discharged safely or is inpatient care needed?" gatewayDirection="Diverging"/>
+    <task id="LowCare" name="Complete low-intensity treatment in ED or outpatient setting"/>
+    <task id="ArrangeFollowup" name="Arrange primary care visit within days of ED discharge"/>
+    <task id="Discharge" name="Discharge home without inpatient admission"/>
+    <task id="Followup" name="Conduct primary care follow-up within days of discharge"/>
+    <exclusiveGateway id="TransferDecision" name="Is the required level of inpatient care available locally?" gatewayDirection="Diverging"/>
+    <task id="Transfer" name="Use transfer pathway to reach a provider with the required level of care"/>
+    <exclusiveGateway id="TransferMerge" name="Required provider available locally or through transfer" gatewayDirection="Converging"/>
+    <exclusiveGateway id="Intensity" name="Is average- or high-intensity inpatient care required?" gatewayDirection="Diverging"/>
+    <task id="Ward" name="Admit to inpatient care with normal nurse-to-patient staffing"/>
+    <task id="HighCare" name="Provide indicated noninvasive or invasive ventilation and/or admit to ICU with higher nurse-to-patient staffing"/>
+    <exclusiveGateway id="IntensityMerge" name="Average- or high-intensity inpatient care initiated" gatewayDirection="Converging"/>
+    <exclusiveGateway id="DispositionMerge" name="Discharge or inpatient pathway implemented" gatewayDirection="Converging"/>
+    <endEvent id="Complete" name="Risk-stratified disposition complete"/>
+
+    <sequenceFlow id="F01" sourceRef="Presentation" targetRef="BeginAssessment"/>
+    <sequenceFlow id="F02" sourceRef="BeginAssessment" targetRef="AssessmentSplit"/>
+    <sequenceFlow id="F03" sourceRef="AssessmentSplit" targetRef="BloodTests"/>
+    <sequenceFlow id="F04" sourceRef="AssessmentSplit" targetRef="ECG"/>
+    <sequenceFlow id="F05" sourceRef="AssessmentSplit" targetRef="ChestXray"/>
+    <sequenceFlow id="F06" sourceRef="AssessmentSplit" targetRef="EchoDecision"/>
+    <sequenceFlow id="F07" sourceRef="AssessmentSplit" targetRef="Monitor"/>
+    <sequenceFlow id="F08" sourceRef="AssessmentSplit" targetRef="Treatment"/>
+    <sequenceFlow id="F09" sourceRef="EchoDecision" targetRef="EchoMerge" name="Yes"/>
+    <sequenceFlow id="F10" sourceRef="EchoDecision" targetRef="ObtainEcho" name="No"/>
+    <sequenceFlow id="F11" sourceRef="ObtainEcho" targetRef="EchoMerge"/>
+    <sequenceFlow id="F12" sourceRef="Treatment" targetRef="Response"/>
+    <sequenceFlow id="F13" sourceRef="BloodTests" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="F14" sourceRef="ECG" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="F15" sourceRef="ChestXray" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="F16" sourceRef="EchoMerge" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="F17" sourceRef="Monitor" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="F18" sourceRef="Response" targetRef="AssessmentJoin"/>
+    <sequenceFlow id="F19" sourceRef="AssessmentJoin" targetRef="Score"/>
+    <sequenceFlow id="F20" sourceRef="Score" targetRef="Interpret"/>
+    <sequenceFlow id="F21" sourceRef="Interpret" targetRef="Disposition"/>
+    <sequenceFlow id="F22" sourceRef="Disposition" targetRef="LowCare" name="Low risk, satisfactory response and no overriding concern"/>
+    <sequenceFlow id="F23" sourceRef="LowCare" targetRef="ArrangeFollowup"/>
+    <sequenceFlow id="F24" sourceRef="ArrangeFollowup" targetRef="Discharge"/>
+    <sequenceFlow id="F25" sourceRef="Discharge" targetRef="Followup"/>
+    <sequenceFlow id="F26" sourceRef="Followup" targetRef="DispositionMerge"/>
+    <sequenceFlow id="F27" sourceRef="Disposition" targetRef="TransferDecision" name="Higher risk or other indication for admission"/>
+    <sequenceFlow id="F28" sourceRef="TransferDecision" targetRef="TransferMerge" name="Yes"/>
+    <sequenceFlow id="F29" sourceRef="TransferDecision" targetRef="Transfer" name="No"/>
+    <sequenceFlow id="F30" sourceRef="Transfer" targetRef="TransferMerge"/>
+    <sequenceFlow id="F31" sourceRef="TransferMerge" targetRef="Intensity"/>
+    <sequenceFlow id="F32" sourceRef="Intensity" targetRef="Ward" name="Average intensity: standard inpatient staffing sufficient"/>
+    <sequenceFlow id="F33" sourceRef="Intensity" targetRef="HighCare" name="High intensity: ventilation and/or ICU required"/>
+    <sequenceFlow id="F34" sourceRef="Ward" targetRef="IntensityMerge"/>
+    <sequenceFlow id="F35" sourceRef="HighCare" targetRef="IntensityMerge"/>
+    <sequenceFlow id="F36" sourceRef="IntensityMerge" targetRef="DispositionMerge"/>
+    <sequenceFlow id="F37" sourceRef="DispositionMerge" targetRef="Complete"/>
+  </process>
+</definitions>

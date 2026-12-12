@@ -18,15 +18,5 @@
         "name": "copd3_2",
         "type": "raw",
         "formula": "G (XX \"Mark: resuscitation need\" -> \"Perform physical examination\")"
-    },
-    {
-        "name": "copd4",
-        "type": "raw",
-        "formula": "(F \"Conduct baseline blood work\" AND (NOT \"Conduct baseline blood work\" U \"Perform physical examination\"))"
-    },
-    {
-        "name": "copd5",
-        "type": "raw",
-        "formula": "(NOT \"Admit to hospital\" U \"Assess level of care required\")"
     }
 ]

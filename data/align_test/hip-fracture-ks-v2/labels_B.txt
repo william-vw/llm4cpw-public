@@ -1,0 +1,16 @@
+Admit patient
+Assess and document relevant information to inform treatment and discharge decisions
+Consultation with anesthesiologist
+Consultation with internist
+Consultation with orthopaedic surgeon
+Consultation with physician
+Make anesthesiologist aware of the patient
+Make internist aware of the patient
+Manage patient hydration, pain, risk of delirium and risk of pressure sores within the ED
+Mark: presenting to non-surgical hospital
+Medically stabilize patient while waiting for transfer
+Perform medication reconciliation within the ED
+Perform x-ray
+Provide surgery within 48 hours of the patient's initial presentation
+Repatriate the patient to the local hospital following surgery
+Transfer patient expeditiously to a surgical hospital for operation based on formal protocol

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+             targetNamespace="http://www.example.com/bpmn">
+  <process id="COPD_ED_Assessment" name="Assess suspected COPD exacerbation and determine level of care" isExecutable="false">
+    <documentation>Implementation oversight, outside the individual patient encounter: On a quarterly basis, inform hospital administration and admitting clinicians of COPD admission rates benchmarked against similar hospitals in the province.</documentation>
+    <startEvent id="Presentation" name="Patient presents to the emergency department with suspected COPD exacerbation"/>
+    <task id="Vitals" name="Check vital signs and assess for hypoventilation, altered consciousness or cognition, low oxygen saturation by pulse oximetry, and purulent sputum"/>
+    <task id="Exam" name="Perform physical examination"/>
+    <exclusiveGateway id="ResusDecision" name="Resuscitation need?" gatewayDirection="Diverging"/>
+    <task id="MarkResus" name="Mark: resuscitation need"/>
+    <task id="Resuscitate" name="Trial immediate resuscitation in the emergency department"/>
+    <exclusiveGateway id="ResusMerge" name="Resuscitation need assessed and addressed if present" gatewayDirection="Converging"/>
+    <task id="History" name="Check patient history"/>
+    <task id="Medications" name="Document and reconcile current medications"/>
+    <task id="Goals" name="Identify patient wishes regarding goals of care, treatment limitations, and code status"/>
+    <parallelGateway id="TestsSplit" gatewayDirection="Diverging"/>
+    <task id="ChestXray" name="Obtain posteroanterior and lateral chest X-ray; use portable imaging if too unwell to leave the ED and an expiratory view if concerned about pneumothorax"/>
+    <task id="Labs" name="Obtain baseline complete blood count, electrolytes, creatinine, and blood urea nitrogen if available"/>
+    <task id="ECG" name="Perform electrocardiogram to assess for arrhythmias, myocardial ischemia, and right ventricular strain"/>
+    <exclusiveGateway id="GasDecision" name="Low saturation on oximetry or suspected acute respiratory failure, with arterial blood gases appropriate?" gatewayDirection="Diverging"/>
+    <task id="Gases" name="Check arterial blood gases"/>
+    <exclusiveGateway id="GasMerge" name="Arterial blood gas indication addressed" gatewayDirection="Converging"/>
+    <exclusiveGateway id="CultureDecision" name="Pneumonia present or sepsis suspected?" gatewayDirection="Diverging"/>
+    <task id="Cultures" name="Draw blood cultures"/>
+    <exclusiveGateway id="CultureMerge" name="Blood culture indication addressed" gatewayDirection="Converging"/>
+    <exclusiveGateway id="MarkerDecision" name="Cardiac disorder suspected and cardiac markers appropriate?" gatewayDirection="Diverging"/>
+    <task id="Markers" name="Examine cardiac markers"/>
+    <exclusiveGateway id="MarkerMerge" name="Cardiac marker indication addressed" gatewayDirection="Converging"/>
+    <parallelGateway id="TestsJoin" gatewayDirection="Converging"/>
+    <exclusiveGateway id="OtherDecision" name="Further diagnostics indicated for other suspected diagnoses or comorbidities?" gatewayDirection="Diverging"/>
+    <task id="OtherTests" name="Perform indicated investigations to identify or rule out other diagnoses or comorbidities"/>
+    <exclusiveGateway id="OtherMerge" name="Additional diagnostic needs addressed" gatewayDirection="Converging"/>
+    <task id="Review" name="Re-evaluate level of care using the ED admission checklist, response to initial management, clinical judgment, and available resources">
+      <documentation>Use the Module 1 assessment and include pain, anxiety, and comorbidities on the checklist. Use NICE and/or GOLD criteria as a guide: consider failure to respond to initial management, including response after any immediate resuscitation; home support, ability to cope, social circumstances, and older age; increased breathlessness or resting dyspnea; general condition, underlying COPD severity, and decreased activity; cyanosis, worsening peripheral edema, fatigue, inability to stand, or other new signs; decreased consciousness or acute confusion; long-term oxygen therapy; rapid onset or frequent exacerbations; significant comorbidity such as heart failure or a new arrhythmia; SaO2 &lt; 90%, pH, PaO2, and chest X-ray changes.</documentation>
+    </task>
+    <exclusiveGateway id="AdmitDecision" name="Is hospital admission required on re-evaluation?" gatewayDirection="Diverging"/>
+    <task id="Admit" name="Arrange hospital admission at the required level of care"/>
+    <task id="NoAdmit" name="Determine appropriate care without hospital admission"/>
+    <exclusiveGateway id="AdmitMerge" name="Admission decision addressed" gatewayDirection="Converging"/>
+    <exclusiveGateway id="SpiroDecision" name="Prior objective spirometric documentation of COPD absent?" gatewayDirection="Diverging"/>
+    <intermediateCatchEvent id="Stable" name="Patient stabilized">
+      <conditionalEventDefinition><condition>Patient is clinically stable</condition></conditionalEventDefinition>
+    </intermediateCatchEvent>
+    <task id="Spirometry" name="Perform spirometry after stabilization"/>
+    <exclusiveGateway id="SpiroMerge" name="Post-stabilization spirometry requirement addressed" gatewayDirection="Converging"/>
+    <endEvent id="Complete" name="Assessment and level-of-care determination complete"/>
+    <sequenceFlow id="F01" sourceRef="Presentation" targetRef="Vitals"/>
+    <sequenceFlow id="F02" sourceRef="Vitals" targetRef="Exam"/>
+    <sequenceFlow id="F03" sourceRef="Exam" targetRef="ResusDecision"/>
+    <sequenceFlow id="F04" name="Resuscitation need" sourceRef="ResusDecision" targetRef="MarkResus"/>
+    <sequenceFlow id="F05" sourceRef="MarkResus" targetRef="Resuscitate"/>
+    <sequenceFlow id="F06" sourceRef="Resuscitate" targetRef="ResusMerge"/>
+    <sequenceFlow id="F07" name="No resuscitation need" sourceRef="ResusDecision" targetRef="ResusMerge"/>
+    <sequenceFlow id="F08" sourceRef="ResusMerge" targetRef="History"/>
+    <sequenceFlow id="F09" sourceRef="History" targetRef="Medications"/>
+    <sequenceFlow id="F10" sourceRef="Medications" targetRef="Goals"/>
+    <sequenceFlow id="F11" sourceRef="Goals" targetRef="TestsSplit"/>
+    <sequenceFlow id="F12" sourceRef="TestsSplit" targetRef="ChestXray"/>
+    <sequenceFlow id="F13" sourceRef="ChestXray" targetRef="TestsJoin"/>
+    <sequenceFlow id="F14" sourceRef="TestsSplit" targetRef="Labs"/>
+    <sequenceFlow id="F15" sourceRef="Labs" targetRef="TestsJoin"/>
+    <sequenceFlow id="F16" sourceRef="TestsSplit" targetRef="ECG"/>
+    <sequenceFlow id="F17" sourceRef="ECG" targetRef="TestsJoin"/>
+    <sequenceFlow id="F18" sourceRef="TestsSplit" targetRef="GasDecision"/>
+    <sequenceFlow id="F19" name="Yes" sourceRef="GasDecision" targetRef="Gases"/>
+    <sequenceFlow id="F20" name="No" sourceRef="GasDecision" targetRef="GasMerge"/>
+    <sequenceFlow id="F21" sourceRef="Gases" targetRef="GasMerge"/>
+    <sequenceFlow id="F22" sourceRef="GasMerge" targetRef="TestsJoin"/>
+    <sequenceFlow id="F23" sourceRef="TestsSplit" targetRef="CultureDecision"/>
+    <sequenceFlow id="F24" name="Yes" sourceRef="CultureDecision" targetRef="Cultures"/>
+    <sequenceFlow id="F25" name="No" sourceRef="CultureDecision" targetRef="CultureMerge"/>
+    <sequenceFlow id="F26" sourceRef="Cultures" targetRef="CultureMerge"/>
+    <sequenceFlow id="F27" sourceRef="CultureMerge" targetRef="TestsJoin"/>
+    <sequenceFlow id="F28" sourceRef="TestsSplit" targetRef="MarkerDecision"/>
+    <sequenceFlow id="F29" name="Yes" sourceRef="MarkerDecision" targetRef="Markers"/>
+    <sequenceFlow id="F30" name="No" sourceRef="MarkerDecision" targetRef="MarkerMerge"/>
+    <sequenceFlow id="F31" sourceRef="Markers" targetRef="MarkerMerge"/>
+    <sequenceFlow id="F32" sourceRef="MarkerMerge" targetRef="TestsJoin"/>
+    <sequenceFlow id="F33" sourceRef="TestsJoin" targetRef="OtherDecision"/>
+    <sequenceFlow id="F34" name="Yes" sourceRef="OtherDecision" targetRef="OtherTests"/>
+    <sequenceFlow id="F35" name="No" sourceRef="OtherDecision" targetRef="OtherMerge"/>
+    <sequenceFlow id="F36" sourceRef="OtherTests" targetRef="OtherMerge"/>
+    <sequenceFlow id="F37" sourceRef="OtherMerge" targetRef="Review"/>
+    <sequenceFlow id="F38" sourceRef="Review" targetRef="AdmitDecision"/>
+    <sequenceFlow id="F39" name="Yes" sourceRef="AdmitDecision" targetRef="Admit"/>
+    <sequenceFlow id="F40" name="No" sourceRef="AdmitDecision" targetRef="NoAdmit"/>
+    <sequenceFlow id="F41" sourceRef="Admit" targetRef="AdmitMerge"/>
+    <sequenceFlow id="F42" sourceRef="NoAdmit" targetRef="AdmitMerge"/>
+    <sequenceFlow id="F43" sourceRef="AdmitMerge" targetRef="SpiroDecision"/>
+    <sequenceFlow id="F44" name="Documentation absent" sourceRef="SpiroDecision" targetRef="Stable"/>
+    <sequenceFlow id="F45" sourceRef="Stable" targetRef="Spirometry"/>
+    <sequenceFlow id="F46" sourceRef="Spirometry" targetRef="SpiroMerge"/>
+    <sequenceFlow id="F47" name="Prior documentation available" sourceRef="SpiroDecision" targetRef="SpiroMerge"/>
+    <sequenceFlow id="F48" sourceRef="SpiroMerge" targetRef="Complete"/>
+  </process>
+</definitions>

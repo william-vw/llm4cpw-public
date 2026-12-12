@@ -41,3 +41,5 @@ test.ipynb
 cmd.txt
 data_stats.ipynb
 TODO.txt
+run_all.sh
+update_all.sh

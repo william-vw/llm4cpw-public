@@ -1,0 +1,13 @@
+Label from A,Best match in B,Labels in B
+"Frequently measure heart rate, blood pressure, and oxygen saturation until the patient is stabilized","Monitor heart rate, blood pressure, oxygen saturation until stabilized",
+"Obtain serum creatinine and electrolyte levels, troponin, complete blood count, electrocardiogram, and chest x-ray","Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination",
+Obtain an echocardiogram, Echocardiogram,
+Provide initial ED treatment and assess response to diuresis,,
+"Calculate an acute heart failure risk score (e.g., EHMRG) to estimate 7-day mortality risk",Risk assessment / stratification,
+Treat in the ED without inpatient admission,Treat in ED,
+Treat in an outpatient setting without inpatient admission,Treat in outpatient settings,
+Admit to inpatient care with normal nurse-to-patient staffing,Admit to inpatient unit (normal nurse-to-patient staffing),
+Provide ventilation (noninvasive or invasive),noninvasive ventilation,
+Admit to an intensive care unit with higher nurse-to-patient staffing,Transfer to ICU (high nurse-to-patient staffing),
+Discharge home without inpatient admission,Discharge home,invasive ventilation
+Follow up with the primary care provider within days of ED discharge,Arrange follow-up with primary care within days,

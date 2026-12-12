@@ -31,25 +31,25 @@ PLACE
     p29_exi_Gateway_1mp8hc9,
     p30_sink,
     p31_source,
+    evt_t11_Full_clinical_assessment_of_the_patient's_swallowing_ability_by_a_speech-language_pathologist_or_appropriately_trained_specialist,
+    evt_t9_Rapid_initial_evaluation_for_airway_breathing_and_circulation,
     evt_t15_Immediate_interpretation_of_brain_imaging_by_healthcare_provider_with_expertise_in_reading_CT_and/or_MRI,
     evt_t8_Vascular_imaging_of_the_brain_and_neck_arteries_ASAP,
     evt_t17_Troponin_test,
     evt_t4_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies,
-    evt_t5_Use_a_standard_triage_tool_to_determine_the_appropriate_location_for_the_care_of_patients_with_TIA,
-    evt_t10_Screen_swallowing_ability_when_clinically_appropriate,
-    evt_t14_ECG_to_detect_atrial_fibrillation_and_other_acute_arrhythmias,
-    evt_t16_Thrombolysis_assessment,
-    evt_t9_Rapid_initial_evaluation_for_airway_breathing_and_circulation,
-    evt_t7_Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_NIHSS_or_CNS_for_stroke,
-    evt_t2_Advise_on_swallowing_ability_and_the_required_consistency_of_diet_and_fluids,
-    evt_t13_Immediate_vascular_imaging_of_the_neck_arteries_carotid_ultrasound_CTA_or_MRA,
-    evt_t3_Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication_fluid_or_food.,
-    evt_t19_Blood_work_CBC_electrolytes_creatinine_glucose_INR_partial_thromboplastin_time_and_troponin_test_if_clinically_indicated,
-    evt_t1_Monitor_patient_closely,
-    evt_t18_Chest_x-ray,
-    evt_t11_Full_clinical_assessment_of_the_patient's_swallowing_ability_by_a_speech-language_pathologist_or_appropriately_trained_specialist,
     evt_t6_Immediate_brain_imaging_CT_or_MRI,
+    evt_t16_Thrombolysis_assessment,
+    evt_t1_Monitor_patient_closely,
+    evt_t7_Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_NIHSS_or_CNS_for_stroke,
+    evt_t14_ECG_to_detect_atrial_fibrillation_and_other_acute_arrhythmias,
+    evt_t10_Screen_swallowing_ability_when_clinically_appropriate,
     evt_t12_Make_patient_NPO_nothing_by_mouth_initially,
+    evt_t19_Blood_work_CBC_electrolytes_creatinine_glucose_INR_partial_thromboplastin_time_and_troponin_test_if_clinically_indicated,
+    evt_t3_Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication_fluid_or_food.,
+    evt_t13_Immediate_vascular_imaging_of_the_neck_arteries_carotid_ultrasound_CTA_or_MRA,
+    evt_t5_Use_a_standard_triage_tool_to_determine_the_appropriate_location_for_the_care_of_patients_with_TIA,
+    evt_t18_Chest_x-ray,
+    evt_t2_Advise_on_swallowing_ability_and_the_required_consistency_of_diet_and_fluids,
     end_tick_a,
     end_tick_b;
 
@@ -173,6 +173,14 @@ TRANSITION t28_sfl_Flow_1dxge81
     CONSUME p23_exi_Gateway_0iqb3k3: 1;
     PRODUCE p17_ent_Gateway_0nep38c: 1;
 
+TRANSITION reset_t11_Full_clinical_assessment_of_the_patient's_swallowing_ability_by_a_speech-language_pathologist_or_appropriately_trained_specialist
+    CONSUME evt_t11_Full_clinical_assessment_of_the_patient's_swallowing_ability_by_a_speech-language_pathologist_or_appropriately_trained_specialist: 1;
+    PRODUCE p6_ent_Activity_00rsewl: 1;
+
+TRANSITION reset_t9_Rapid_initial_evaluation_for_airway_breathing_and_circulation
+    CONSUME evt_t9_Rapid_initial_evaluation_for_airway_breathing_and_circulation: 1;
+    PRODUCE p13_ent_Activity_1djtw72: 1, p25_exi_Gateway_0osn5cq: 1, p11_ent_Activity_18d9arj: 1, p8_ent_Activity_0dzemrn: 1, p27_exi_Gateway_16ljb8v: 1, p9_ent_Activity_0r50tea: 1, p14_ent_Activity_1l1hudq: 1, p26_exi_Gateway_0q1bm89: 1, p29_exi_Gateway_1mp8hc9: 1, p15_ent_Activity_1nzxm10: 1;
+
 TRANSITION reset_t15_Immediate_interpretation_of_brain_imaging_by_healthcare_provider_with_expertise_in_reading_CT_and/or_MRI
     CONSUME evt_t15_Immediate_interpretation_of_brain_imaging_by_healthcare_provider_with_expertise_in_reading_CT_and/or_MRI: 1;
     PRODUCE p1_Flow_0lpmee9: 1;
@@ -189,65 +197,57 @@ TRANSITION reset_t4_Give_patients_appropriate_cross-continuum_secondary_preventi
     CONSUME evt_t4_Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies: 1;
     PRODUCE p30_sink: 1;
 
-TRANSITION reset_t5_Use_a_standard_triage_tool_to_determine_the_appropriate_location_for_the_care_of_patients_with_TIA
-    CONSUME evt_t5_Use_a_standard_triage_tool_to_determine_the_appropriate_location_for_the_care_of_patients_with_TIA: 1;
-    PRODUCE p20_ent_Gateway_1a0v8co: 1;
-
-TRANSITION reset_t10_Screen_swallowing_ability_when_clinically_appropriate
-    CONSUME evt_t10_Screen_swallowing_ability_when_clinically_appropriate: 1;
-    PRODUCE p18_ent_Gateway_0px707g: 1;
-
-TRANSITION reset_t14_ECG_to_detect_atrial_fibrillation_and_other_acute_arrhythmias
-    CONSUME evt_t14_ECG_to_detect_atrial_fibrillation_and_other_acute_arrhythmias: 1;
-    PRODUCE p0_Flow_0f98fr8: 1;
+TRANSITION reset_t6_Immediate_brain_imaging_CT_or_MRI
+    CONSUME evt_t6_Immediate_brain_imaging_CT_or_MRI: 1;
+    PRODUCE p12_ent_Activity_1azyuxe: 1;
 
 TRANSITION reset_t16_Thrombolysis_assessment
     CONSUME evt_t16_Thrombolysis_assessment: 1;
     PRODUCE p3_Flow_0pz2x6j: 1;
 
-TRANSITION reset_t9_Rapid_initial_evaluation_for_airway_breathing_and_circulation
-    CONSUME evt_t9_Rapid_initial_evaluation_for_airway_breathing_and_circulation: 1;
-    PRODUCE p27_exi_Gateway_16ljb8v: 1, p9_ent_Activity_0r50tea: 1, p29_exi_Gateway_1mp8hc9: 1, p26_exi_Gateway_0q1bm89: 1, p8_ent_Activity_0dzemrn: 1, p13_ent_Activity_1djtw72: 1, p11_ent_Activity_18d9arj: 1, p25_exi_Gateway_0osn5cq: 1, p14_ent_Activity_1l1hudq: 1, p15_ent_Activity_1nzxm10: 1;
+TRANSITION reset_t1_Monitor_patient_closely
+    CONSUME evt_t1_Monitor_patient_closely: 1;
+    PRODUCE p10_ent_Activity_0ym16x5: 1;
 
 TRANSITION reset_t7_Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_NIHSS_or_CNS_for_stroke
     CONSUME evt_t7_Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_NIHSS_or_CNS_for_stroke: 1;
     PRODUCE p5_Flow_1q43ct5: 1;
 
-TRANSITION reset_t2_Advise_on_swallowing_ability_and_the_required_consistency_of_diet_and_fluids
-    CONSUME evt_t2_Advise_on_swallowing_ability_and_the_required_consistency_of_diet_and_fluids: 1;
-    PRODUCE p17_ent_Gateway_0nep38c: 1;
+TRANSITION reset_t14_ECG_to_detect_atrial_fibrillation_and_other_acute_arrhythmias
+    CONSUME evt_t14_ECG_to_detect_atrial_fibrillation_and_other_acute_arrhythmias: 1;
+    PRODUCE p0_Flow_0f98fr8: 1;
 
-TRANSITION reset_t13_Immediate_vascular_imaging_of_the_neck_arteries_carotid_ultrasound_CTA_or_MRA
-    CONSUME evt_t13_Immediate_vascular_imaging_of_the_neck_arteries_carotid_ultrasound_CTA_or_MRA: 1;
-    PRODUCE p22_ent_Gateway_1yusgkl: 1;
+TRANSITION reset_t10_Screen_swallowing_ability_when_clinically_appropriate
+    CONSUME evt_t10_Screen_swallowing_ability_when_clinically_appropriate: 1;
+    PRODUCE p18_ent_Gateway_0px707g: 1;
 
-TRANSITION reset_t3_Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication_fluid_or_food.
-    CONSUME evt_t3_Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication_fluid_or_food.: 1;
-    PRODUCE p23_exi_Gateway_0iqb3k3: 1, p24_exi_Gateway_0mko9z5: 1;
+TRANSITION reset_t12_Make_patient_NPO_nothing_by_mouth_initially
+    CONSUME evt_t12_Make_patient_NPO_nothing_by_mouth_initially: 1;
+    PRODUCE p7_ent_Activity_053zfzn: 1;
 
 TRANSITION reset_t19_Blood_work_CBC_electrolytes_creatinine_glucose_INR_partial_thromboplastin_time_and_troponin_test_if_clinically_indicated
     CONSUME evt_t19_Blood_work_CBC_electrolytes_creatinine_glucose_INR_partial_thromboplastin_time_and_troponin_test_if_clinically_indicated: 1;
     PRODUCE p4_Flow_1giynre: 1;
 
-TRANSITION reset_t1_Monitor_patient_closely
-    CONSUME evt_t1_Monitor_patient_closely: 1;
-    PRODUCE p10_ent_Activity_0ym16x5: 1;
+TRANSITION reset_t3_Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication_fluid_or_food.
+    CONSUME evt_t3_Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication_fluid_or_food.: 1;
+    PRODUCE p24_exi_Gateway_0mko9z5: 1, p23_exi_Gateway_0iqb3k3: 1;
+
+TRANSITION reset_t13_Immediate_vascular_imaging_of_the_neck_arteries_carotid_ultrasound_CTA_or_MRA
+    CONSUME evt_t13_Immediate_vascular_imaging_of_the_neck_arteries_carotid_ultrasound_CTA_or_MRA: 1;
+    PRODUCE p22_ent_Gateway_1yusgkl: 1;
+
+TRANSITION reset_t5_Use_a_standard_triage_tool_to_determine_the_appropriate_location_for_the_care_of_patients_with_TIA
+    CONSUME evt_t5_Use_a_standard_triage_tool_to_determine_the_appropriate_location_for_the_care_of_patients_with_TIA: 1;
+    PRODUCE p20_ent_Gateway_1a0v8co: 1;
 
 TRANSITION reset_t18_Chest_x-ray
     CONSUME evt_t18_Chest_x-ray: 1;
     PRODUCE p2_Flow_0p8eo57: 1;
 
-TRANSITION reset_t11_Full_clinical_assessment_of_the_patient's_swallowing_ability_by_a_speech-language_pathologist_or_appropriately_trained_specialist
-    CONSUME evt_t11_Full_clinical_assessment_of_the_patient's_swallowing_ability_by_a_speech-language_pathologist_or_appropriately_trained_specialist: 1;
-    PRODUCE p6_ent_Activity_00rsewl: 1;
-
-TRANSITION reset_t6_Immediate_brain_imaging_CT_or_MRI
-    CONSUME evt_t6_Immediate_brain_imaging_CT_or_MRI: 1;
-    PRODUCE p12_ent_Activity_1azyuxe: 1;
-
-TRANSITION reset_t12_Make_patient_NPO_nothing_by_mouth_initially
-    CONSUME evt_t12_Make_patient_NPO_nothing_by_mouth_initially: 1;
-    PRODUCE p7_ent_Activity_053zfzn: 1;
+TRANSITION reset_t2_Advise_on_swallowing_ability_and_the_required_consistency_of_diet_and_fluids
+    CONSUME evt_t2_Advise_on_swallowing_ability_and_the_required_consistency_of_diet_and_fluids: 1;
+    PRODUCE p17_ent_Gateway_0nep38c: 1;
 
 TRANSITION t_end_loop
     CONSUME p30_sink: 1, end_tick_a: 1;

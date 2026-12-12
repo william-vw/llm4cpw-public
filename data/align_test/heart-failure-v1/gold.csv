@@ -1,0 +1,18 @@
+Label from A,Best match in B,Labels in B
+Begin standardized ED risk assessment,Risk assessment / stratification,
+"Measure serum creatinine, electrolytes and troponin; obtain complete blood count","Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination",
+Obtain electrocardiogram,,
+Obtain chest x-ray,,
+Obtain echocardiogram,Echocardiogram,
+"Initiate frequent heart rate, blood pressure and oxygen saturation measurements","Monitor heart rate, blood pressure, oxygen saturation until stabilized",
+Provide initial ED treatment with diuresis as indicated,,
+"Assess response to initial treatment, including response to furosemide if administered",,
+Calculate acute heart failure risk score to estimate 7-day mortality,,
+"Determine required care intensity using score, clinical findings, treatment response and patient-specific considerations",,
+Complete low-intensity treatment in ED or outpatient setting,Treat in ED,invasive ventilation
+Arrange primary care visit within days of ED discharge,Arrange follow-up with primary care within days,noninvasive ventilation
+Discharge home without inpatient admission,Discharge home,
+Conduct primary care follow-up within days of discharge,,
+Use transfer pathway to reach a provider with the required level of care,,
+Admit to inpatient care with normal nurse-to-patient staffing,Admit to inpatient unit (normal nurse-to-patient staffing),
+Provide indicated noninvasive or invasive ventilation and/or admit to ICU with higher nurse-to-patient staffing,Transfer to ICU (high nurse-to-patient staffing),

@@ -1,0 +1,1758 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn2:definitions xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:bpsim="http://www.bpsim.org/schemas/1.0" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:drools="http://www.jboss.org/drools" xmlns:xsi="xsi" id="_ovfTgNhdED-eE__CRoQO_w" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd http://www.jboss.org/drools drools.xsd http://www.bpsim.org/schemas/1.0 bpsim.xsd http://www.omg.org/spec/DD/20100524/DC DC.xsd http://www.omg.org/spec/DD/20100524/DI DI.xsd " exporter="jBPM Process Modeler" exporterVersion="2.0" targetNamespace="http://www.omg.org/bpmn20">
+  <bpmn2:collaboration id="_13BD6A0A-FDC8-4C51-A32D-841203727157" name="Default Collaboration">
+    <bpmn2:participant id="_24D0D565-DA8B-4F92-BB9A-6C5E03DBDAE5" name="Pool Participant" processRef="Stroke4"/>
+  </bpmn2:collaboration>
+  <bpmn2:process id="Stroke4" drools:packageName="com.example" drools:version="1.0" drools:adHoc="false" name="Stroke 4" processType="Public">
+    <bpmn2:sequenceFlow id="Flow_121ppl6" name="Patients with a TIA or Ischemic stroke who presented beyond 48 hours" sourceRef="Gateway_16ljb8v" targetRef="Activity_0u7hhi5">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Patients with a TIA or Ischemic stroke who presented beyond 48 hours]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_1b9uizy" sourceRef="Activity_0u7hhi5" targetRef="Gateway_0wivcuy"/>
+    <bpmn2:sequenceFlow id="Flow_1sfwyh4" name="Before 48 hours" sourceRef="Gateway_16ljb8v" targetRef="Gateway_0wivcuy">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Before 48 hours]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_1wz5qb9" name="clinically indicated?" sourceRef="Gateway_1n4q035" targetRef="Activity_0c4g6x0">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[clinically indicated?]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_1mzdrrs" sourceRef="Activity_0c4g6x0" targetRef="Gateway_0vngu54"/>
+    <bpmn2:sequenceFlow id="Flow_0lnelcs" sourceRef="Gateway_1n4q035" targetRef="Gateway_0vngu54"/>
+    <bpmn2:sequenceFlow id="Flow_174pbej" name="Else" sourceRef="Gateway_0l2vio1" targetRef="Gateway_0p41vu9">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Else]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_0c035fq" sourceRef="StartEvent_1" targetRef="Activity_0wnu6ye"/>
+    <bpmn2:sequenceFlow id="Flow_1pq3vm5" sourceRef="Activity_07pokxo" targetRef="Event_0e3g186"/>
+    <bpmn2:sequenceFlow id="Flow_1wy50kk" sourceRef="Gateway_1ritzq1" targetRef="Activity_1l1hudq"/>
+    <bpmn2:sequenceFlow id="Flow_143emjk" sourceRef="Gateway_1ritzq1" targetRef="Activity_1mrrfmh"/>
+    <bpmn2:sequenceFlow id="Flow_1mihyxk" sourceRef="Gateway_1ritzq1" targetRef="Activity_18d9arj"/>
+    <bpmn2:sequenceFlow id="Flow_14wtmka" sourceRef="Gateway_1ritzq1" targetRef="Activity_1nzxm10"/>
+    <bpmn2:sequenceFlow id="Flow_0mkxabf" sourceRef="Gateway_1ritzq1" targetRef="Gateway_1n4q035"/>
+    <bpmn2:sequenceFlow id="Flow_1oevfxs" sourceRef="Gateway_1ritzq1" targetRef="Gateway_16ljb8v"/>
+    <bpmn2:sequenceFlow id="Flow_0umu9ib" sourceRef="Activity_0wnu6ye" targetRef="Gateway_1ritzq1"/>
+    <bpmn2:sequenceFlow id="Flow_1nq69yi" name="Patients presenting with potentially disabling, acute neurological symptoms suggestive of an acute stroke, either within 6.0 hours of symptom onset or with treatment initiation possible within a 12-hour window, and who meet the required clinical and imaging criteria" sourceRef="Gateway_0thruyh" targetRef="Activity_15wsf9a">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Patients presenting with potentially disabling, acute neurological symptoms suggestive of an acute stroke, either within 6.0 hours of symptom onset or with treatment initiation possible within a 12-hour window, and who meet the required clinical and imaging criteria]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_1h0n65f" sourceRef="Activity_15wsf9a" targetRef="Gateway_1fibwsg"/>
+    <bpmn2:sequenceFlow id="Flow_1tvufxc" name="If not" sourceRef="Gateway_0thruyh" targetRef="Gateway_1fibwsg">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[If not]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_05de2jr" name="Patients with suspected acute stroke presenting within acute stroke treatment time window" sourceRef="Gateway_0znjgwu" targetRef="Activity_1fta8jt">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Patients with suspected acute stroke presenting within acute stroke treatment time window]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_08lyyk0" sourceRef="Gateway_0nuqijs" targetRef="Gateway_10r2jbc"/>
+    <bpmn2:sequenceFlow id="Flow_0uejujh" sourceRef="Gateway_0nuqijs" targetRef="Gateway_0znjgwu"/>
+    <bpmn2:sequenceFlow id="Flow_0o25gst" sourceRef="Activity_0q4fstn" targetRef="Gateway_0p41vu9"/>
+    <bpmn2:sequenceFlow id="Flow_0rv6vxn" name="Imaging results available" sourceRef="Gateway_0l2vio1" targetRef="Activity_0q4fstn">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Imaging results available]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_0a46i0s" sourceRef="Gateway_1ritzq1" targetRef="Gateway_0m56ggk"/>
+    <bpmn2:sequenceFlow id="Flow_0tcz6gn" name="Patients with ICH" sourceRef="Gateway_0m56ggk" targetRef="Activity_1a982nj">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Patients with ICH]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_1g5q80f" name="If acute ICH" sourceRef="Gateway_0549j6k" targetRef="Activity_02bkzjo">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[If acute ICH]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_19glxch" name="Else" sourceRef="Gateway_0549j6k" targetRef="Gateway_0zp83y2">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Else]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_13mndig" sourceRef="Activity_02bkzjo" targetRef="Gateway_0zp83y2"/>
+    <bpmn2:sequenceFlow id="Flow_1jkjxwe" sourceRef="Gateway_17t10we" targetRef="Activity_07pokxo"/>
+    <bpmn2:sequenceFlow id="Flow_1cyxhv4" sourceRef="Gateway_1fibwsg" targetRef="Gateway_17t10we"/>
+    <bpmn2:sequenceFlow id="Flow_1d3jdi2" sourceRef="Activity_1l1hudq" targetRef="Gateway_17t10we"/>
+    <bpmn2:sequenceFlow id="Flow_1w27zy7" sourceRef="Activity_1mrrfmh" targetRef="Gateway_17t10we"/>
+    <bpmn2:sequenceFlow id="Flow_0f98fr8" sourceRef="Activity_18d9arj" targetRef="Gateway_17t10we"/>
+    <bpmn2:sequenceFlow id="Flow_0qkczox" sourceRef="Activity_1nzxm10" targetRef="Gateway_17t10we"/>
+    <bpmn2:sequenceFlow id="Flow_048wjbv" sourceRef="Gateway_0vngu54" targetRef="Gateway_17t10we"/>
+    <bpmn2:sequenceFlow id="Flow_0q99ldb" sourceRef="Gateway_0wivcuy" targetRef="Gateway_17t10we"/>
+    <bpmn2:sequenceFlow id="Flow_1h0r1wg" name="Patient has stroke" sourceRef="Gateway_0xhmaag" targetRef="Activity_127htfi">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Patient has stroke]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_0zeosit" sourceRef="Gateway_1ritzq1" targetRef="Gateway_0xhmaag"/>
+    <bpmn2:sequenceFlow id="Flow_0pyiipp" sourceRef="Gateway_1r864d3" targetRef="Gateway_17t10we"/>
+    <bpmn2:sequenceFlow id="Flow_1fncmd8" name="Else" sourceRef="Gateway_0xhmaag" targetRef="Gateway_1r864d3">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Else]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_0j051hk" name="if not alert within the first 24 hours" sourceRef="Gateway_104hy99" targetRef="Activity_007vkr3">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[if not alert within the first 24 hours]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_10n332a" name="Else" sourceRef="Gateway_104hy99" targetRef="Gateway_0z31d7f">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Else]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_1xhj9y7" name="Else" sourceRef="Gateway_0d3r6np" targetRef="Gateway_1b2unmm">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Else]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_1vbm32b" sourceRef="Gateway_1s91h9x" targetRef="Gateway_0d3r6np"/>
+    <bpmn2:sequenceFlow id="Flow_0io7og5" sourceRef="Gateway_1s91h9x" targetRef="Gateway_104hy99"/>
+    <bpmn2:sequenceFlow id="Flow_0bys9vp" sourceRef="Gateway_0dpb5lt" targetRef="Gateway_1r864d3"/>
+    <bpmn2:sequenceFlow id="Flow_0ku8pmx" sourceRef="Gateway_1b2unmm" targetRef="Gateway_0dpb5lt"/>
+    <bpmn2:sequenceFlow id="Flow_1qf7gvk" sourceRef="Gateway_0z31d7f" targetRef="Gateway_0dpb5lt"/>
+    <bpmn2:sequenceFlow id="Flow_1yzoqkh" sourceRef="Gateway_0ne1v5e" targetRef="Gateway_17t10we"/>
+    <bpmn2:sequenceFlow id="Flow_0yys0qg" sourceRef="Gateway_0zp83y2" targetRef="Gateway_0ne1v5e"/>
+    <bpmn2:sequenceFlow id="Flow_1jvye5a" name="Else" sourceRef="Gateway_0m56ggk" targetRef="Gateway_0ne1v5e">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Else]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_1ch5aes" name="Else" sourceRef="Gateway_0znjgwu" targetRef="Gateway_1b561pb">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Else]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_0oxredg" sourceRef="Activity_1fta8jt" targetRef="Gateway_1b561pb"/>
+    <bpmn2:sequenceFlow id="Flow_18aoc4d" name="Else" sourceRef="Gateway_10r2jbc" targetRef="Gateway_1c5znts">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Else]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_09t9m7o" sourceRef="Gateway_0ku4mmf" targetRef="Gateway_0l2vio1"/>
+    <bpmn2:sequenceFlow id="Flow_0ug8cjt" sourceRef="Gateway_1c5znts" targetRef="Gateway_0ku4mmf"/>
+    <bpmn2:sequenceFlow id="Flow_0kjefw0" sourceRef="Gateway_1b561pb" targetRef="Gateway_0ku4mmf"/>
+    <bpmn2:sequenceFlow id="Flow_07z9pnc" sourceRef="Gateway_0vhwr93" targetRef="Activity_0r50tea"/>
+    <bpmn2:sequenceFlow id="Flow_1bphp77" sourceRef="Gateway_0vhwr93" targetRef="Gateway_0nuqijs"/>
+    <bpmn2:sequenceFlow id="Flow_0mjrr6b" sourceRef="Gateway_1ritzq1" targetRef="Gateway_0vhwr93"/>
+    <bpmn2:sequenceFlow id="Flow_0fmaxb0" sourceRef="Gateway_19g0q5o" targetRef="Gateway_0thruyh"/>
+    <bpmn2:sequenceFlow id="Flow_1xv9lar" sourceRef="Activity_0r50tea" targetRef="Gateway_19g0q5o"/>
+    <bpmn2:sequenceFlow id="Flow_0wvv6o9" sourceRef="Gateway_0p41vu9" targetRef="Gateway_19g0q5o"/>
+    <bpmn2:sequenceFlow id="Flow_0nwhlgv" sourceRef="Activity_0g46ts0" targetRef="Gateway_0549j6k"/>
+    <bpmn2:sequenceFlow id="Flow_09w4238" sourceRef="Activity_1a982nj" targetRef="Activity_0g46ts0"/>
+    <bpmn2:sequenceFlow id="Flow_0nwlszl" sourceRef="Activity_1g4wqtb" targetRef="Gateway_0z31d7f"/>
+    <bpmn2:sequenceFlow id="Flow_1va0bhq" sourceRef="Activity_007vkr3" targetRef="Activity_1g4wqtb"/>
+    <bpmn2:sequenceFlow id="Flow_1kaposo" sourceRef="Activity_12zuvbf" targetRef="Gateway_1s91h9x"/>
+    <bpmn2:sequenceFlow id="Flow_0hbo3al" sourceRef="Activity_127htfi" targetRef="Activity_12zuvbf"/>
+    <bpmn2:sequenceFlow id="Flow_19rsegy" name="Select patients" sourceRef="Gateway_0549j6k" targetRef="Gateway_031i4mv">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Select patients]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_04rsgh4" sourceRef="Gateway_031i4mv" targetRef="Activity_0o60253"/>
+    <bpmn2:sequenceFlow id="Flow_0u6uh83" sourceRef="Gateway_031i4mv" targetRef="Activity_1opl317"/>
+    <bpmn2:sequenceFlow id="Flow_1xep994" sourceRef="Gateway_1yfnwy0" targetRef="Gateway_0zp83y2"/>
+    <bpmn2:sequenceFlow id="Flow_0fwtbtk" sourceRef="Activity_0o60253" targetRef="Gateway_1yfnwy0"/>
+    <bpmn2:sequenceFlow id="Flow_0268gd5" sourceRef="Activity_1opl317" targetRef="Gateway_1yfnwy0"/>
+    <bpmn2:sequenceFlow id="Flow_0nukg4t" sourceRef="Gateway_0hgchdo" targetRef="Activity_1cm9g6a"/>
+    <bpmn2:sequenceFlow id="Flow_1j8qz5q" name="Patients with acute ischemic stroke that are clinically eligible for acute stroke treatments" sourceRef="Gateway_10r2jbc" targetRef="Gateway_0hgchdo">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Patients with acute ischemic stroke that are clinically eligible for acute stroke treatments]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_0i2l9is" sourceRef="Gateway_1j0h4zh" targetRef="Gateway_1c5znts"/>
+    <bpmn2:sequenceFlow id="Flow_10s9zbw" sourceRef="Activity_1cm9g6a" targetRef="Gateway_1j0h4zh"/>
+    <bpmn2:sequenceFlow id="Flow_07cufwa" sourceRef="Activity_0ybv80e" targetRef="Gateway_1j0h4zh"/>
+    <bpmn2:sequenceFlow id="Flow_18m8ajj" sourceRef="Gateway_0hgchdo" targetRef="Activity_0ybv80e"/>
+    <bpmn2:sequenceFlow id="Flow_16exhax" name="if presenting indications of dysphagia or pulmonary aspiration" sourceRef="Gateway_0d3r6np" targetRef="Activity_0q7vlhh">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[if presenting indications of dysphagia or pulmonary aspiration]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="Flow_1lbjouo" sourceRef="Activity_1q1h5mz" targetRef="Gateway_1b2unmm"/>
+    <bpmn2:sequenceFlow id="Flow_0lwnuki" sourceRef="Activity_0q7vlhh" targetRef="Activity_1q1h5mz"/>
+    <bpmn2:exclusiveGateway id="Gateway_16ljb8v" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_1oevfxs</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1sfwyh4</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_121ppl6</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:task id="Activity_0u7hhi5" name="Vascular imaging of the brain and neck arteries ASAP">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Vascular imaging of the brain and neck arteries ASAP]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_121ppl6</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1b9uizy</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_0wivcuy" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_1sfwyh4</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1b9uizy</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0q99ldb</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:task id="Activity_0c4g6x0" name="Perform troponin test">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Perform troponin test]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_1wz5qb9</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1mzdrrs</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_1n4q035" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0mkxabf</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0lnelcs</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_1wz5qb9</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_0vngu54" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_0lnelcs</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1mzdrrs</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_048wjbv</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:task id="Activity_1nzxm10" name="Blood work:&#10; CBC, electrolytes, creatinine, glucose, INR, partial thromboplastin time">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Blood work:
+ CBC, electrolytes, creatinine, glucose, INR, partial thromboplastin time]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_14wtmka</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0qkczox</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_18d9arj" name="ECG to detect atrial fibrillation and other acute arrhythmias">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[ECG to detect atrial fibrillation and other acute arrhythmias]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_1mihyxk</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0f98fr8</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_1mrrfmh" name="Thrombolysis assessment">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Thrombolysis assessment]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_143emjk</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1w27zy7</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_1l1hudq" name="Chest x-ray">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Chest x-ray]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_1wy50kk</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1d3jdi2</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_0p41vu9" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_0o25gst</bpmn2:incoming>
+      <bpmn2:incoming>Flow_174pbej</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0wvv6o9</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_0l2vio1" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_09t9m7o</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0rv6vxn</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_174pbej</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:startEvent id="StartEvent_1" name="Start">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Start]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:outgoing>Flow_0c035fq</bpmn2:outgoing>
+    </bpmn2:startEvent>
+    <bpmn2:task id="Activity_0wnu6ye" name="Rapid initial evaluation for airway, breathing, and circulation">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Rapid initial evaluation for airway, breathing, and circulation]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0c035fq</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0umu9ib</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_0r50tea" name="Neurological examination to determine focal neurological deficits and assess stroke severity on a standardized stroke scale (NIHSS or CNS for stroke)">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Neurological examination to determine focal neurological deficits and assess stroke severity on a standardized stroke scale (NIHSS or CNS for stroke)]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_07z9pnc</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1xv9lar</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_127htfi" name="Make patient NPO (nothing by mouth) initially">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Make patient NPO (nothing by mouth) initially]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_1h0r1wg</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0hbo3al</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_007vkr3" name="Monitor patient closely">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Monitor patient closely]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0j051hk</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1va0bhq</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_07pokxo" name="Give patients appropriate cross-continuum secondary prevention assessments and therapies">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Give patients appropriate cross-continuum secondary prevention assessments and therapies]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_1jkjxwe</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1pq3vm5</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:endEvent id="Event_0e3g186" name="End">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[End]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_1pq3vm5</bpmn2:incoming>
+    </bpmn2:endEvent>
+    <bpmn2:parallelGateway id="Gateway_1ritzq1" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0umu9ib</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0mjrr6b</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0zeosit</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0a46i0s</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_1oevfxs</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0mkxabf</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_14wtmka</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_1mihyxk</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_143emjk</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_1wy50kk</bpmn2:outgoing>
+    </bpmn2:parallelGateway>
+    <bpmn2:task id="Activity_15wsf9a" name="Evaluate patients for endovascular therapy">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Evaluate patients for endovascular therapy]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_1nq69yi</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1h0n65f</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_0thruyh" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0fmaxb0</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1tvufxc</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_1nq69yi</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_1fibwsg" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_1tvufxc</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1h0n65f</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1cyxhv4</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_0znjgwu" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0uejujh</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1ch5aes</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_05de2jr</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:task id="Activity_1fta8jt" name="Rapid brain imaging (non-contrast CT or MRI) and CTA (Door to CT/CTA should be less than 25 minutes)">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Rapid brain imaging (non-contrast CT or MRI) and CTA (Door to CT/CTA should be less than 25 minutes)]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_05de2jr</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0oxredg</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_10r2jbc" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_08lyyk0</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1j8qz5q</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_18aoc4d</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:task id="Activity_1cm9g6a" name="Advanced CT and multiphase CTA">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Advanced CT and multiphase CTA]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0nukg4t</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_10s9zbw</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:parallelGateway id="Gateway_0nuqijs" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_1bphp77</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0uejujh</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_08lyyk0</bpmn2:outgoing>
+    </bpmn2:parallelGateway>
+    <bpmn2:task id="Activity_0q4fstn" name="Expert healthcare provider interpretation of the brain imaging">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Expert healthcare provider interpretation of the brain imaging]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0rv6vxn</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0o25gst</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_0m56ggk" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0a46i0s</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1jvye5a</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0tcz6gn</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:task id="Activity_1a982nj" name="Treat patient as a medical emergency. ICH should be promptly recognized">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Treat patient as a medical emergency. ICH should be promptly recognized]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0tcz6gn</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_09w4238</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_0549j6k" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0nwhlgv</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_19rsegy</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_19glxch</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_1g5q80f</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:task id="Activity_02bkzjo" name="Evaluation should include questions&#10;about anticoagulant therapy, measurement of platelet count, PTT, and INR">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Evaluation should include questions
+about anticoagulant therapy, measurement of platelet count, PTT, and INR]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_1g5q80f</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_13mndig</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_0zp83y2" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_1xep994</bpmn2:incoming>
+      <bpmn2:incoming>Flow_13mndig</bpmn2:incoming>
+      <bpmn2:incoming>Flow_19glxch</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0yys0qg</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:parallelGateway id="Gateway_17t10we" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_1yzoqkh</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0pyiipp</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0q99ldb</bpmn2:incoming>
+      <bpmn2:incoming>Flow_048wjbv</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0qkczox</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0f98fr8</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1w27zy7</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1d3jdi2</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1cyxhv4</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1jkjxwe</bpmn2:outgoing>
+    </bpmn2:parallelGateway>
+    <bpmn2:exclusiveGateway id="Gateway_0xhmaag" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0zeosit</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1fncmd8</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_1h0r1wg</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_1r864d3" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_0bys9vp</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1fncmd8</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0pyiipp</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_104hy99" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0io7og5</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_10n332a</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0j051hk</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_0d3r6np" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_1vbm32b</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_16exhax</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_1xhj9y7</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_0z31d7f" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_0nwlszl</bpmn2:incoming>
+      <bpmn2:incoming>Flow_10n332a</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1qf7gvk</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_1b2unmm" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_1lbjouo</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1xhj9y7</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0ku8pmx</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:parallelGateway id="Gateway_1s91h9x" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_1kaposo</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0io7og5</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_1vbm32b</bpmn2:outgoing>
+    </bpmn2:parallelGateway>
+    <bpmn2:parallelGateway id="Gateway_0dpb5lt" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_1qf7gvk</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0ku8pmx</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0bys9vp</bpmn2:outgoing>
+    </bpmn2:parallelGateway>
+    <bpmn2:exclusiveGateway id="Gateway_0ne1v5e" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_1jvye5a</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0yys0qg</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1yzoqkh</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_1b561pb" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_0oxredg</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1ch5aes</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0kjefw0</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_1c5znts" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_0i2l9is</bpmn2:incoming>
+      <bpmn2:incoming>Flow_18aoc4d</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0ug8cjt</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:parallelGateway id="Gateway_0ku4mmf" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_0kjefw0</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0ug8cjt</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_09t9m7o</bpmn2:outgoing>
+    </bpmn2:parallelGateway>
+    <bpmn2:parallelGateway id="Gateway_0vhwr93" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_0mjrr6b</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1bphp77</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_07z9pnc</bpmn2:outgoing>
+    </bpmn2:parallelGateway>
+    <bpmn2:parallelGateway id="Gateway_19g0q5o" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_0wvv6o9</bpmn2:incoming>
+      <bpmn2:incoming>Flow_1xv9lar</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0fmaxb0</bpmn2:outgoing>
+    </bpmn2:parallelGateway>
+    <bpmn2:task id="Activity_0g46ts0" name="Patient should be evaluated&#10;immediately by physicians with expertise in stroke management">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Patient should be evaluated
+immediately by physicians with expertise in stroke management]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_09w4238</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0nwhlgv</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_1g4wqtb" name="Screen swallowing ability when clinically appropriate">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Screen swallowing ability when clinically appropriate]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_1va0bhq</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0nwlszl</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_12zuvbf" name="Screen swallowing ability as part of initial assessment and before initiating oral medication, fluid, or food">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Screen swallowing ability as part of initial assessment and before initiating oral medication, fluid, or food]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0hbo3al</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1kaposo</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_031i4mv" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_19rsegy</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0u6uh83</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_04rsgh4</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:task id="Activity_0o60253" name="CTA ASAP">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[CTA ASAP]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_04rsgh4</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0fwtbtk</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_1opl317" name="MRA ASAP">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[MRA ASAP]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0u6uh83</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0268gd5</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:exclusiveGateway id="Gateway_1yfnwy0" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_0268gd5</bpmn2:incoming>
+      <bpmn2:incoming>Flow_0fwtbtk</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1xep994</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_0hgchdo" gatewayDirection="Diverging">
+      <bpmn2:incoming>Flow_1j8qz5q</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_18m8ajj</bpmn2:outgoing>
+      <bpmn2:outgoing>Flow_0nukg4t</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:exclusiveGateway id="Gateway_1j0h4zh" gatewayDirection="Converging">
+      <bpmn2:incoming>Flow_07cufwa</bpmn2:incoming>
+      <bpmn2:incoming>Flow_10s9zbw</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0i2l9is</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:task id="Activity_0ybv80e" name="Perfusion CT">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Perfusion CT]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_18m8ajj</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_07cufwa</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_0q7vlhh" name="Full clinical assessment of the patient's swallowing ability by a speech-language pathologist or appropriately trained specialist">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Full clinical assessment of the patient's swallowing ability by a speech-language pathologist or appropriately trained specialist]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_16exhax</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_0lwnuki</bpmn2:outgoing>
+    </bpmn2:task>
+    <bpmn2:task id="Activity_1q1h5mz" name="Advise on swallowing ability and the required consistency of diet and fluids">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Advise on swallowing ability and the required consistency of diet and fluids]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>Flow_0lwnuki</bpmn2:incoming>
+      <bpmn2:outgoing>Flow_1lbjouo</bpmn2:outgoing>
+    </bpmn2:task>
+  </bpmn2:process>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="Stroke4">
+      <bpmndi:BPMNShape id="shape_Activity_1q1h5mz" bpmnElement="Activity_1q1h5mz">
+        <dc:Bounds height="128" width="275" x="2342" y="226"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_0q7vlhh" bpmnElement="Activity_0q7vlhh">
+        <dc:Bounds height="175" width="335" x="1912" y="202"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_0ybv80e" bpmnElement="Activity_0ybv80e">
+        <dc:Bounds height="80" width="100" x="1360" y="1020"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1j0h4zh" bpmnElement="Gateway_1j0h4zh">
+        <dc:Bounds height="56" width="56" x="1629" y="928"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0hgchdo" bpmnElement="Gateway_0hgchdo">
+        <dc:Bounds height="56" width="56" x="1155" y="928"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1yfnwy0" bpmnElement="Gateway_1yfnwy0">
+        <dc:Bounds height="56" width="56" x="2095" y="1225"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_1opl317" bpmnElement="Activity_1opl317">
+        <dc:Bounds height="80" width="100" x="1940" y="1270"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_0o60253" bpmnElement="Activity_0o60253">
+        <dc:Bounds height="80" width="100" x="1940" y="1150"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_031i4mv" bpmnElement="Gateway_031i4mv">
+        <dc:Bounds height="56" width="56" x="1835" y="1225"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_12zuvbf" bpmnElement="Activity_12zuvbf">
+        <dc:Bounds height="118" width="290" x="1095" y="31"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_1g4wqtb" bpmnElement="Activity_1g4wqtb">
+        <dc:Bounds height="80" width="210" x="2108" y="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_0g46ts0" bpmnElement="Activity_0g46ts0">
+        <dc:Bounds height="140" width="290" x="1250" y="1180"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_19g0q5o" bpmnElement="Gateway_19g0q5o">
+        <dc:Bounds height="56" width="56" x="2655" y="595"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0vhwr93" bpmnElement="Gateway_0vhwr93">
+        <dc:Bounds height="56" width="56" x="745" y="595"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0ku4mmf" bpmnElement="Gateway_0ku4mmf">
+        <dc:Bounds height="56" width="56" x="1975" y="855"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1c5znts" bpmnElement="Gateway_1c5znts">
+        <dc:Bounds height="56" width="56" x="1855" y="928"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1b561pb" bpmnElement="Gateway_1b561pb">
+        <dc:Bounds height="56" width="56" x="1845" y="648"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0ne1v5e" bpmnElement="Gateway_0ne1v5e">
+        <dc:Bounds height="56" width="56" x="2595" y="1225"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0dpb5lt" bpmnElement="Gateway_0dpb5lt">
+        <dc:Bounds height="56" width="56" x="2845" y="65"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1s91h9x" bpmnElement="Gateway_1s91h9x">
+        <dc:Bounds height="56" width="56" x="1478" y="65"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1b2unmm" bpmnElement="Gateway_1b2unmm">
+        <dc:Bounds height="56" width="56" x="2782" y="265"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0z31d7f" bpmnElement="Gateway_0z31d7f">
+        <dc:Bounds height="56" width="56" x="2585" y="65"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0d3r6np" bpmnElement="Gateway_0d3r6np">
+        <dc:Bounds height="56" width="56" x="1638" y="265"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_104hy99" bpmnElement="Gateway_104hy99">
+        <dc:Bounds height="56" width="56" x="1638" y="65"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1r864d3" bpmnElement="Gateway_1r864d3">
+        <dc:Bounds height="56" width="56" x="2995" y="65"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0xhmaag" bpmnElement="Gateway_0xhmaag">
+        <dc:Bounds height="56" width="56" x="642" y="55"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_17t10we" bpmnElement="Gateway_17t10we">
+        <dc:Bounds height="56" width="56" x="3465" y="65"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0zp83y2" bpmnElement="Gateway_0zp83y2">
+        <dc:Bounds height="56" width="56" x="2282" y="1225"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_02bkzjo" bpmnElement="Activity_02bkzjo">
+        <dc:Bounds height="80" width="405" x="1827" y="1040"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0549j6k" bpmnElement="Gateway_0549j6k">
+        <dc:Bounds height="56" width="56" x="1672" y="1225"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_1a982nj" bpmnElement="Activity_1a982nj">
+        <dc:Bounds height="140" width="360" x="800" y="1180"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0m56ggk" bpmnElement="Gateway_0m56ggk">
+        <dc:Bounds height="56" width="56" x="602" y="1255"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_0q4fstn" bpmnElement="Activity_0q4fstn">
+        <dc:Bounds height="115" width="200" x="2270" y="702"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0nuqijs" bpmnElement="Gateway_0nuqijs">
+        <dc:Bounds height="56" width="56" x="822" y="855"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_1cm9g6a" bpmnElement="Activity_1cm9g6a">
+        <dc:Bounds height="80" width="320" x="1250" y="913"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_10r2jbc" bpmnElement="Gateway_10r2jbc">
+        <dc:Bounds height="56" width="56" x="902" y="928"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_1fta8jt" bpmnElement="Activity_1fta8jt">
+        <dc:Bounds height="127" width="278" x="1211" y="609"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0znjgwu" bpmnElement="Gateway_0znjgwu">
+        <dc:Bounds height="56" width="56" x="902" y="648"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1fibwsg" bpmnElement="Gateway_1fibwsg">
+        <dc:Bounds height="56" width="56" x="3352" y="595"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0thruyh" bpmnElement="Gateway_0thruyh">
+        <dc:Bounds height="56" width="56" x="2765" y="595"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_15wsf9a" bpmnElement="Activity_15wsf9a">
+        <dc:Bounds height="80" width="190" x="3112" y="580"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1ritzq1" bpmnElement="Gateway_1ritzq1">
+        <dc:Bounds height="56" width="56" x="500" y="55"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Event_0e3g186" bpmnElement="Event_0e3g186">
+        <dc:Bounds height="56" width="56" x="4012" y="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_07pokxo" bpmnElement="Activity_07pokxo">
+        <dc:Bounds height="165" width="340" x="3600" y="7"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_007vkr3" bpmnElement="Activity_007vkr3">
+        <dc:Bounds height="80" width="122" x="1879" y="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_127htfi" bpmnElement="Activity_127htfi">
+        <dc:Bounds height="155" width="178" x="812" y="2"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_0r50tea" bpmnElement="Activity_0r50tea">
+        <dc:Bounds height="100" width="430" x="1345" y="430"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_0wnu6ye" bpmnElement="Activity_0wnu6ye">
+        <dc:Bounds height="80" width="270" x="180" y="40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_StartEvent_1" bpmnElement="StartEvent_1">
+        <dc:Bounds height="56" width="56" x="92" y="62"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0l2vio1" bpmnElement="Gateway_0l2vio1">
+        <dc:Bounds height="56" width="56" x="2065" y="855"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0p41vu9" bpmnElement="Gateway_0p41vu9">
+        <dc:Bounds height="56" width="56" x="2505" y="855"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_1l1hudq" bpmnElement="Activity_1l1hudq">
+        <dc:Bounds height="80" width="220" x="1190" y="-1120"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_1mrrfmh" bpmnElement="Activity_1mrrfmh">
+        <dc:Bounds height="80" width="220" x="1190" y="-1010"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_18d9arj" bpmnElement="Activity_18d9arj">
+        <dc:Bounds height="80" width="280" x="1210" y="-630"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_1nzxm10" bpmnElement="Activity_1nzxm10">
+        <dc:Bounds height="140" width="320" x="1190" y="-510"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0vngu54" bpmnElement="Gateway_0vngu54">
+        <dc:Bounds height="56" width="56" x="1629" y="-285"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_1n4q035" bpmnElement="Gateway_1n4q035">
+        <dc:Bounds height="56" width="56" x="1042" y="-285"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_0c4g6x0" bpmnElement="Activity_0c4g6x0">
+        <dc:Bounds height="80" width="211" x="1254" y="-300"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_0wivcuy" bpmnElement="Gateway_0wivcuy">
+        <dc:Bounds height="56" width="56" x="1905" y="-842"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Activity_0u7hhi5" bpmnElement="Activity_0u7hhi5">
+        <dc:Bounds height="80" width="220" x="1490" y="-750"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_Gateway_16ljb8v" bpmnElement="Gateway_16ljb8v">
+        <dc:Bounds height="56" width="56" x="1195" y="-842"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0q7vlhh_to_shape_Activity_1q1h5mz" bpmnElement="Flow_0lwnuki">
+        <di:waypoint x="2247" y="290"/>
+        <di:waypoint x="2342" y="290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1q1h5mz_to_shape_Gateway_1b2unmm" bpmnElement="Flow_1lbjouo">
+        <di:waypoint x="2617" y="290"/>
+        <di:waypoint x="2782" y="290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0d3r6np_to_shape_Activity_0q7vlhh" bpmnElement="Flow_16exhax">
+        <di:waypoint x="1688" y="290"/>
+        <di:waypoint x="1912" y="290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0hgchdo_to_shape_Activity_0ybv80e" bpmnElement="Flow_18m8ajj">
+        <di:waypoint x="1180" y="978"/>
+        <di:waypoint x="1180" y="1060"/>
+        <di:waypoint x="1360" y="1060"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0ybv80e_to_shape_Gateway_1j0h4zh" bpmnElement="Flow_07cufwa">
+        <di:waypoint x="1460" y="1060"/>
+        <di:waypoint x="1654" y="1060"/>
+        <di:waypoint x="1654" y="978"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1cm9g6a_to_shape_Gateway_1j0h4zh" bpmnElement="Flow_10s9zbw">
+        <di:waypoint x="1570" y="953"/>
+        <di:waypoint x="1629" y="953"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1j0h4zh_to_shape_Gateway_1c5znts" bpmnElement="Flow_0i2l9is">
+        <di:waypoint x="1679" y="953"/>
+        <di:waypoint x="1855" y="953"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_10r2jbc_to_shape_Gateway_0hgchdo" bpmnElement="Flow_1j8qz5q">
+        <di:waypoint x="952" y="953"/>
+        <di:waypoint x="1155" y="953"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0hgchdo_to_shape_Activity_1cm9g6a" bpmnElement="Flow_0nukg4t">
+        <di:waypoint x="1205" y="953"/>
+        <di:waypoint x="1250" y="953"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1opl317_to_shape_Gateway_1yfnwy0" bpmnElement="Flow_0268gd5">
+        <di:waypoint x="2040" y="1310"/>
+        <di:waypoint x="2120" y="1310"/>
+        <di:waypoint x="2120" y="1275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0o60253_to_shape_Gateway_1yfnwy0" bpmnElement="Flow_0fwtbtk">
+        <di:waypoint x="2040" y="1190"/>
+        <di:waypoint x="2120" y="1190"/>
+        <di:waypoint x="2120" y="1225"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1yfnwy0_to_shape_Gateway_0zp83y2" bpmnElement="Flow_1xep994">
+        <di:waypoint x="2145" y="1250"/>
+        <di:waypoint x="2282" y="1250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_031i4mv_to_shape_Activity_1opl317" bpmnElement="Flow_0u6uh83">
+        <di:waypoint x="1860" y="1275"/>
+        <di:waypoint x="1860" y="1310"/>
+        <di:waypoint x="1940" y="1310"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_031i4mv_to_shape_Activity_0o60253" bpmnElement="Flow_04rsgh4">
+        <di:waypoint x="1860" y="1225"/>
+        <di:waypoint x="1860" y="1190"/>
+        <di:waypoint x="1940" y="1190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0549j6k_to_shape_Gateway_031i4mv" bpmnElement="Flow_19rsegy">
+        <di:waypoint x="1722" y="1250"/>
+        <di:waypoint x="1835" y="1250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_127htfi_to_shape_Activity_12zuvbf" bpmnElement="Flow_0hbo3al">
+        <di:waypoint x="990" y="80"/>
+        <di:waypoint x="1095" y="80"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_12zuvbf_to_shape_Gateway_1s91h9x" bpmnElement="Flow_1kaposo">
+        <di:waypoint x="1385" y="90"/>
+        <di:waypoint x="1478" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_007vkr3_to_shape_Activity_1g4wqtb" bpmnElement="Flow_1va0bhq">
+        <di:waypoint x="2001" y="90"/>
+        <di:waypoint x="2108" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1g4wqtb_to_shape_Gateway_0z31d7f" bpmnElement="Flow_0nwlszl">
+        <di:waypoint x="2318" y="90"/>
+        <di:waypoint x="2585" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1a982nj_to_shape_Activity_0g46ts0" bpmnElement="Flow_09w4238">
+        <di:waypoint x="1160" y="1250"/>
+        <di:waypoint x="1250" y="1250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0g46ts0_to_shape_Gateway_0549j6k" bpmnElement="Flow_0nwhlgv">
+        <di:waypoint x="1540" y="1250"/>
+        <di:waypoint x="1672" y="1250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0p41vu9_to_shape_Gateway_19g0q5o" bpmnElement="Flow_0wvv6o9">
+        <di:waypoint x="2555" y="880"/>
+        <di:waypoint x="2680" y="880"/>
+        <di:waypoint x="2680" y="645"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0r50tea_to_shape_Gateway_19g0q5o" bpmnElement="Flow_1xv9lar">
+        <di:waypoint x="1775" y="480"/>
+        <di:waypoint x="2680" y="480"/>
+        <di:waypoint x="2680" y="595"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_19g0q5o_to_shape_Gateway_0thruyh" bpmnElement="Flow_0fmaxb0">
+        <di:waypoint x="2705" y="620"/>
+        <di:waypoint x="2765" y="620"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1ritzq1_to_shape_Gateway_0vhwr93" bpmnElement="Flow_0mjrr6b">
+        <di:waypoint x="525" y="105"/>
+        <di:waypoint x="525" y="620"/>
+        <di:waypoint x="745" y="620"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0vhwr93_to_shape_Gateway_0nuqijs" bpmnElement="Flow_1bphp77">
+        <di:waypoint x="770" y="645"/>
+        <di:waypoint x="770" y="880"/>
+        <di:waypoint x="822" y="880"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0vhwr93_to_shape_Activity_0r50tea" bpmnElement="Flow_07z9pnc">
+        <di:waypoint x="770" y="595"/>
+        <di:waypoint x="770" y="480"/>
+        <di:waypoint x="1345" y="480"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1b561pb_to_shape_Gateway_0ku4mmf" bpmnElement="Flow_0kjefw0">
+        <di:waypoint x="1895" y="673"/>
+        <di:waypoint x="2000" y="673"/>
+        <di:waypoint x="2000" y="855"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1c5znts_to_shape_Gateway_0ku4mmf" bpmnElement="Flow_0ug8cjt">
+        <di:waypoint x="1905" y="953"/>
+        <di:waypoint x="2000" y="953"/>
+        <di:waypoint x="2000" y="905"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0ku4mmf_to_shape_Gateway_0l2vio1" bpmnElement="Flow_09t9m7o">
+        <di:waypoint x="2025" y="880"/>
+        <di:waypoint x="2065" y="880"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_10r2jbc_to_shape_Gateway_1c5znts" bpmnElement="Flow_18aoc4d">
+        <di:waypoint x="927" y="928"/>
+        <di:waypoint x="927" y="863"/>
+        <di:waypoint x="1880" y="863"/>
+        <di:waypoint x="1880" y="928"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1fta8jt_to_shape_Gateway_1b561pb" bpmnElement="Flow_0oxredg">
+        <di:waypoint x="1489" y="673"/>
+        <di:waypoint x="1845" y="673"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0znjgwu_to_shape_Gateway_1b561pb" bpmnElement="Flow_1ch5aes">
+        <di:waypoint x="927" y="648"/>
+        <di:waypoint x="927" y="560"/>
+        <di:waypoint x="1870" y="560"/>
+        <di:waypoint x="1870" y="648"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0m56ggk_to_shape_Gateway_0ne1v5e" bpmnElement="Flow_1jvye5a">
+        <di:waypoint x="627" y="1305"/>
+        <di:waypoint x="627" y="1510"/>
+        <di:waypoint x="2620" y="1510"/>
+        <di:waypoint x="2620" y="1275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0zp83y2_to_shape_Gateway_0ne1v5e" bpmnElement="Flow_0yys0qg">
+        <di:waypoint x="2332" y="1250"/>
+        <di:waypoint x="2595" y="1250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0ne1v5e_to_shape_Gateway_17t10we" bpmnElement="Flow_1yzoqkh">
+        <di:waypoint x="2645" y="1250"/>
+        <di:waypoint x="3490" y="1250"/>
+        <di:waypoint x="3490" y="115"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0z31d7f_to_shape_Gateway_0dpb5lt" bpmnElement="Flow_1qf7gvk">
+        <di:waypoint x="2635" y="90"/>
+        <di:waypoint x="2845" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1b2unmm_to_shape_Gateway_0dpb5lt" bpmnElement="Flow_0ku8pmx">
+        <di:waypoint x="2832" y="290"/>
+        <di:waypoint x="2870" y="290"/>
+        <di:waypoint x="2870" y="115"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0dpb5lt_to_shape_Gateway_1r864d3" bpmnElement="Flow_0bys9vp">
+        <di:waypoint x="2895" y="90"/>
+        <di:waypoint x="2995" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1s91h9x_to_shape_Gateway_104hy99" bpmnElement="Flow_0io7og5">
+        <di:waypoint x="1528" y="90"/>
+        <di:waypoint x="1638" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1s91h9x_to_shape_Gateway_0d3r6np" bpmnElement="Flow_1vbm32b">
+        <di:waypoint x="1503" y="115"/>
+        <di:waypoint x="1503" y="290"/>
+        <di:waypoint x="1638" y="290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0d3r6np_to_shape_Gateway_1b2unmm" bpmnElement="Flow_1xhj9y7">
+        <di:waypoint x="1663" y="265"/>
+        <di:waypoint x="1663" y="170"/>
+        <di:waypoint x="2807" y="170"/>
+        <di:waypoint x="2807" y="265"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_104hy99_to_shape_Gateway_0z31d7f" bpmnElement="Flow_10n332a">
+        <di:waypoint x="1663" y="65"/>
+        <di:waypoint x="1663" y="10"/>
+        <di:waypoint x="2610" y="10"/>
+        <di:waypoint x="2610" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_104hy99_to_shape_Activity_007vkr3" bpmnElement="Flow_0j051hk">
+        <di:waypoint x="1688" y="90"/>
+        <di:waypoint x="1879" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0xhmaag_to_shape_Gateway_1r864d3" bpmnElement="Flow_1fncmd8">
+        <di:waypoint x="667" y="55"/>
+        <di:waypoint x="667" y="-70"/>
+        <di:waypoint x="3020" y="-70"/>
+        <di:waypoint x="3020" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1r864d3_to_shape_Gateway_17t10we" bpmnElement="Flow_0pyiipp">
+        <di:waypoint x="3045" y="90"/>
+        <di:waypoint x="3465" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1ritzq1_to_shape_Gateway_0xhmaag" bpmnElement="Flow_0zeosit">
+        <di:waypoint x="550" y="80"/>
+        <di:waypoint x="642" y="80"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0xhmaag_to_shape_Activity_127htfi" bpmnElement="Flow_1h0r1wg">
+        <di:waypoint x="692" y="80"/>
+        <di:waypoint x="812" y="80"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0wivcuy_to_shape_Gateway_17t10we" bpmnElement="Flow_0q99ldb">
+        <di:waypoint x="1955" y="-817"/>
+        <di:waypoint x="3490" y="-817"/>
+        <di:waypoint x="3490" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0vngu54_to_shape_Gateway_17t10we" bpmnElement="Flow_048wjbv">
+        <di:waypoint x="1679" y="-260"/>
+        <di:waypoint x="3490" y="-260"/>
+        <di:waypoint x="3490" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1nzxm10_to_shape_Gateway_17t10we" bpmnElement="Flow_0qkczox">
+        <di:waypoint x="1510" y="-440"/>
+        <di:waypoint x="3490" y="-440"/>
+        <di:waypoint x="3490" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_18d9arj_to_shape_Gateway_17t10we" bpmnElement="Flow_0f98fr8">
+        <di:waypoint x="1490" y="-590"/>
+        <di:waypoint x="3490" y="-590"/>
+        <di:waypoint x="3490" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1mrrfmh_to_shape_Gateway_17t10we" bpmnElement="Flow_1w27zy7">
+        <di:waypoint x="1410" y="-970"/>
+        <di:waypoint x="3490" y="-970"/>
+        <di:waypoint x="3490" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_1l1hudq_to_shape_Gateway_17t10we" bpmnElement="Flow_1d3jdi2">
+        <di:waypoint x="1410" y="-1080"/>
+        <di:waypoint x="3490" y="-1080"/>
+        <di:waypoint x="3490" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1fibwsg_to_shape_Gateway_17t10we" bpmnElement="Flow_1cyxhv4">
+        <di:waypoint x="3402" y="620"/>
+        <di:waypoint x="3490" y="620"/>
+        <di:waypoint x="3490" y="115"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_17t10we_to_shape_Activity_07pokxo" bpmnElement="Flow_1jkjxwe">
+        <di:waypoint x="3515" y="90"/>
+        <di:waypoint x="3600" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_02bkzjo_to_shape_Gateway_0zp83y2" bpmnElement="Flow_13mndig">
+        <di:waypoint x="2232" y="1080"/>
+        <di:waypoint x="2307" y="1080"/>
+        <di:waypoint x="2307" y="1225"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0549j6k_to_shape_Gateway_0zp83y2" bpmnElement="Flow_19glxch">
+        <di:waypoint x="1697" y="1275"/>
+        <di:waypoint x="1697" y="1410"/>
+        <di:waypoint x="2307" y="1410"/>
+        <di:waypoint x="2307" y="1275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0549j6k_to_shape_Activity_02bkzjo" bpmnElement="Flow_1g5q80f">
+        <di:waypoint x="1697" y="1225"/>
+        <di:waypoint x="1697" y="1080"/>
+        <di:waypoint x="1827" y="1080"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0m56ggk_to_shape_Activity_1a982nj" bpmnElement="Flow_0tcz6gn">
+        <di:waypoint x="652" y="1280"/>
+        <di:waypoint x="800" y="1280"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1ritzq1_to_shape_Gateway_0m56ggk" bpmnElement="Flow_0a46i0s">
+        <di:waypoint x="525" y="105"/>
+        <di:waypoint x="525" y="1280"/>
+        <di:waypoint x="602" y="1280"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0l2vio1_to_shape_Activity_0q4fstn" bpmnElement="Flow_0rv6vxn">
+        <di:waypoint x="2090" y="855"/>
+        <di:waypoint x="2090" y="760"/>
+        <di:waypoint x="2270" y="760"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0q4fstn_to_shape_Gateway_0p41vu9" bpmnElement="Flow_0o25gst">
+        <di:waypoint x="2470" y="760"/>
+        <di:waypoint x="2530" y="760"/>
+        <di:waypoint x="2530" y="855"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0nuqijs_to_shape_Gateway_0znjgwu" bpmnElement="Flow_0uejujh">
+        <di:waypoint x="847" y="855"/>
+        <di:waypoint x="847" y="673"/>
+        <di:waypoint x="902" y="673"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0nuqijs_to_shape_Gateway_10r2jbc" bpmnElement="Flow_08lyyk0">
+        <di:waypoint x="847" y="905"/>
+        <di:waypoint x="847" y="953"/>
+        <di:waypoint x="902" y="953"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0znjgwu_to_shape_Activity_1fta8jt" bpmnElement="Flow_05de2jr">
+        <di:waypoint x="952" y="673"/>
+        <di:waypoint x="1211" y="673"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0thruyh_to_shape_Gateway_1fibwsg" bpmnElement="Flow_1tvufxc">
+        <di:waypoint x="2790" y="645"/>
+        <di:waypoint x="2790" y="700"/>
+        <di:waypoint x="3377" y="700"/>
+        <di:waypoint x="3377" y="645"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_15wsf9a_to_shape_Gateway_1fibwsg" bpmnElement="Flow_1h0n65f">
+        <di:waypoint x="3302" y="620"/>
+        <di:waypoint x="3352" y="620"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0thruyh_to_shape_Activity_15wsf9a" bpmnElement="Flow_1nq69yi">
+        <di:waypoint x="2815" y="620"/>
+        <di:waypoint x="3112" y="620"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0wnu6ye_to_shape_Gateway_1ritzq1" bpmnElement="Flow_0umu9ib">
+        <di:waypoint x="450" y="80"/>
+        <di:waypoint x="500" y="80"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1ritzq1_to_shape_Gateway_16ljb8v" bpmnElement="Flow_1oevfxs">
+        <di:waypoint x="525" y="55"/>
+        <di:waypoint x="525" y="-817"/>
+        <di:waypoint x="1195" y="-817"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1ritzq1_to_shape_Gateway_1n4q035" bpmnElement="Flow_0mkxabf">
+        <di:waypoint x="525" y="55"/>
+        <di:waypoint x="525" y="-260"/>
+        <di:waypoint x="1042" y="-260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1ritzq1_to_shape_Activity_1nzxm10" bpmnElement="Flow_14wtmka">
+        <di:waypoint x="525" y="55"/>
+        <di:waypoint x="525" y="-440"/>
+        <di:waypoint x="1190" y="-440"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1ritzq1_to_shape_Activity_18d9arj" bpmnElement="Flow_1mihyxk">
+        <di:waypoint x="525" y="55"/>
+        <di:waypoint x="525" y="-590"/>
+        <di:waypoint x="1210" y="-590"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1ritzq1_to_shape_Activity_1mrrfmh" bpmnElement="Flow_143emjk">
+        <di:waypoint x="525" y="55"/>
+        <di:waypoint x="525" y="-970"/>
+        <di:waypoint x="1190" y="-970"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1ritzq1_to_shape_Activity_1l1hudq" bpmnElement="Flow_1wy50kk">
+        <di:waypoint x="525" y="55"/>
+        <di:waypoint x="525" y="-1080"/>
+        <di:waypoint x="1190" y="-1080"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_07pokxo_to_shape_Event_0e3g186" bpmnElement="Flow_1pq3vm5">
+        <di:waypoint x="3940" y="90"/>
+        <di:waypoint x="4012" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_StartEvent_1_to_shape_Activity_0wnu6ye" bpmnElement="Flow_0c035fq">
+        <di:waypoint x="128" y="80"/>
+        <di:waypoint x="180" y="80"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_0l2vio1_to_shape_Gateway_0p41vu9" bpmnElement="Flow_174pbej">
+        <di:waypoint x="2090" y="905"/>
+        <di:waypoint x="2090" y="940"/>
+        <di:waypoint x="2530" y="940"/>
+        <di:waypoint x="2530" y="905"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1n4q035_to_shape_Gateway_0vngu54" bpmnElement="Flow_0lnelcs">
+        <di:waypoint x="1067" y="-235"/>
+        <di:waypoint x="1067" y="-180"/>
+        <di:waypoint x="1654" y="-180"/>
+        <di:waypoint x="1654" y="-235"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0c4g6x0_to_shape_Gateway_0vngu54" bpmnElement="Flow_1mzdrrs">
+        <di:waypoint x="1465" y="-260"/>
+        <di:waypoint x="1629" y="-260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_1n4q035_to_shape_Activity_0c4g6x0" bpmnElement="Flow_1wz5qb9">
+        <di:waypoint x="1092" y="-260"/>
+        <di:waypoint x="1254" y="-260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_16ljb8v_to_shape_Gateway_0wivcuy" bpmnElement="Flow_1sfwyh4">
+        <di:waypoint x="1245" y="-817"/>
+        <di:waypoint x="1905" y="-817"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Activity_0u7hhi5_to_shape_Gateway_0wivcuy" bpmnElement="Flow_1b9uizy">
+        <di:waypoint x="1710" y="-710"/>
+        <di:waypoint x="1930" y="-710"/>
+        <di:waypoint x="1930" y="-792"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape_Gateway_16ljb8v_to_shape_Activity_0u7hhi5" bpmnElement="Flow_121ppl6">
+        <di:waypoint x="1220" y="-792"/>
+        <di:waypoint x="1220" y="-710"/>
+        <di:waypoint x="1490" y="-710"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmn2:relationship type="BPSimData">
+    <bpmn2:extensionElements>
+      <bpsim:BPSimData>
+        <bpsim:Scenario id="default" name="Simulationscenario">
+          <bpsim:ScenarioParameters/>
+          <bpsim:ElementParameters elementRef="Activity_1q1h5mz">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_0q7vlhh">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_0ybv80e">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_1opl317">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_0o60253">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_12zuvbf">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_1g4wqtb">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_0g46ts0">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_02bkzjo">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_1a982nj">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_0q4fstn">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_1cm9g6a">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_1fta8jt">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_15wsf9a">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_07pokxo">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_007vkr3">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_127htfi">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_0r50tea">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_0wnu6ye">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="StartEvent_1">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_1l1hudq">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_1mrrfmh">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_18d9arj">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_1nzxm10">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_0c4g6x0">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="Activity_0u7hhi5">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+        </bpsim:Scenario>
+      </bpsim:BPSimData>
+    </bpmn2:extensionElements>
+    <bpmn2:source>_ovfTgNhdED-eE__CRoQO_w</bpmn2:source>
+    <bpmn2:target>_ovfTgNhdED-eE__CRoQO_w</bpmn2:target>
+  </bpmn2:relationship>
+</bpmn2:definitions>

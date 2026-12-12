@@ -8,588 +8,588 @@
  viewBox="0.00 0.00 6188.76 314.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 310)">
 <polygon fill="white" stroke="none" points="-4,4 -4,-310 6184.76,-310 6184.76,4 -4,4"/>
-<!-- 6144769360 -->
+<!-- 6098879104 -->
 <g id="node1" class="node">
-<title>6144769360</title>
+<title>6098879104</title>
 <polygon fill="white" stroke="black" points="190,-171 90,-171 90,-135 190,-135 190,-171"/>
-<text text-anchor="middle" x="140" y="-148.72" font-family="Times,serif" font-size="12.00">t6_Perform_x&#45;ray</text>
+<text text-anchor="middle" x="140" y="-148.72" font-family="Times,serif" font-size="12.00">t7_Perform_x&#45;ray</text>
 </g>
-<!-- 6145300688 -->
+<!-- 6098884928 -->
 <g id="node23" class="node">
-<title>6145300688</title>
+<title>6098884928</title>
 <ellipse fill="white" stroke="black" cx="325.86" cy="-153" rx="99.86" ry="18"/>
 <text text-anchor="middle" x="325.86" y="-148.72" font-family="Times,serif" font-size="12.00">p18_ent_T_SeenByPhysician</text>
 </g>
-<!-- 6144769360&#45;&gt;6145300688 -->
+<!-- 6098879104&#45;&gt;6098884928 -->
 <g id="edge2" class="edge">
-<title>6144769360&#45;&gt;6145300688</title>
+<title>6098879104&#45;&gt;6098884928</title>
 <path fill="none" stroke="black" d="M190.27,-153C197.88,-153 205.98,-153 214.3,-153"/>
 <polygon fill="black" stroke="black" points="214.23,-156.5 224.23,-153 214.23,-149.5 214.23,-156.5"/>
 </g>
-<!-- 6145426384 -->
+<!-- 6098884704 -->
 <g id="node2" class="node">
-<title>6145426384</title>
+<title>6098884704</title>
 <polygon fill="white" stroke="black" points="636.71,-171 461.71,-171 461.71,-135 636.71,-135 636.71,-171"/>
-<text text-anchor="middle" x="549.21" y="-148.72" font-family="Times,serif" font-size="12.00">t15_Consultation_with_physician</text>
+<text text-anchor="middle" x="549.21" y="-148.72" font-family="Times,serif" font-size="12.00">t16_Consultation_with_physician</text>
 </g>
-<!-- 6145296992 -->
+<!-- 6098892320 -->
 <g id="node24" class="node">
-<title>6145296992</title>
+<title>6098892320</title>
 <ellipse fill="white" stroke="black" cx="796.89" cy="-288" rx="87.45" ry="18"/>
 <text text-anchor="middle" x="796.89" y="-283.73" font-family="Times,serif" font-size="12.00">p5_ent_Activity_01k8j17</text>
 </g>
-<!-- 6145426384&#45;&gt;6145296992 -->
+<!-- 6098884704&#45;&gt;6098892320 -->
 <g id="edge6" class="edge">
-<title>6145426384&#45;&gt;6145296992</title>
+<title>6098884704&#45;&gt;6098892320</title>
 <path fill="none" stroke="black" d="M565.58,-171.44C586.99,-195.85 628.2,-238.44 672.71,-261 684.69,-267.07 698,-271.78 711.31,-275.44"/>
 <polygon fill="black" stroke="black" points="710.44,-278.83 721,-277.89 712.16,-272.04 710.44,-278.83"/>
 </g>
-<!-- 6145309312 -->
+<!-- 6098883808 -->
 <g id="node25" class="node">
-<title>6145309312</title>
-<ellipse fill="white" stroke="black" cx="796.89" cy="-234" rx="90.79" ry="18"/>
-<text text-anchor="middle" x="796.89" y="-229.72" font-family="Times,serif" font-size="12.00">p10_ent_Activity_1x80at6</text>
+<title>6098883808</title>
+<ellipse fill="white" stroke="black" cx="796.89" cy="-234" rx="96.52" ry="18"/>
+<text text-anchor="middle" x="796.89" y="-229.72" font-family="Times,serif" font-size="12.00">p14_ent_T_EDManagement</text>
 </g>
-<!-- 6145426384&#45;&gt;6145309312 -->
-<g id="edge7" class="edge">
-<title>6145426384&#45;&gt;6145309312</title>
-<path fill="none" stroke="black" d="M586.72,-171.39C610.69,-182.89 642.99,-197.3 672.71,-207 687.11,-211.7 702.73,-215.83 717.86,-219.36"/>
-<polygon fill="black" stroke="black" points="716.75,-222.7 727.28,-221.49 718.3,-215.87 716.75,-222.7"/>
-</g>
-<!-- 6145303264 -->
-<g id="node26" class="node">
-<title>6145303264</title>
-<ellipse fill="white" stroke="black" cx="796.89" cy="-180" rx="87.93" ry="18"/>
-<text text-anchor="middle" x="796.89" y="-175.72" font-family="Times,serif" font-size="12.00">p17_ent_T_OrthoConsult</text>
-</g>
-<!-- 6145426384&#45;&gt;6145303264 -->
+<!-- 6098884704&#45;&gt;6098883808 -->
 <g id="edge4" class="edge">
-<title>6145426384&#45;&gt;6145303264</title>
-<path fill="none" stroke="black" d="M637.18,-162.56C659.85,-165.05 684.31,-167.74 707.08,-170.24"/>
-<polygon fill="black" stroke="black" points="706.63,-173.71 716.95,-171.32 707.39,-166.75 706.63,-173.71"/>
+<title>6098884704&#45;&gt;6098883808</title>
+<path fill="none" stroke="black" d="M586.72,-171.39C610.69,-182.89 642.99,-197.3 672.71,-207 686.39,-211.47 701.17,-215.42 715.58,-218.83"/>
+<polygon fill="black" stroke="black" points="714.5,-222.17 725.03,-220.99 716.06,-215.35 714.5,-222.17"/>
 </g>
-<!-- 6145301248 -->
+<!-- 6095279888 -->
+<g id="node26" class="node">
+<title>6095279888</title>
+<ellipse fill="white" stroke="black" cx="796.89" cy="-126" rx="87.93" ry="18"/>
+<text text-anchor="middle" x="796.89" y="-121.72" font-family="Times,serif" font-size="12.00">p17_ent_T_OrthoConsult</text>
+</g>
+<!-- 6098884704&#45;&gt;6095279888 -->
+<g id="edge9" class="edge">
+<title>6098884704&#45;&gt;6095279888</title>
+<path fill="none" stroke="black" d="M637.18,-143.44C659.85,-140.95 684.31,-138.26 707.08,-135.76"/>
+<polygon fill="black" stroke="black" points="707.39,-139.25 716.95,-134.68 706.63,-132.29 707.39,-139.25"/>
+</g>
+<!-- 6098879888 -->
 <g id="node27" class="node">
-<title>6145301248</title>
-<ellipse fill="white" stroke="black" cx="796.89" cy="-126" rx="89.36" ry="18"/>
-<text text-anchor="middle" x="796.89" y="-121.72" font-family="Times,serif" font-size="12.00">p7_ent_Activity_0h5p8ox</text>
+<title>6098879888</title>
+<ellipse fill="white" stroke="black" cx="796.89" cy="-180" rx="89.36" ry="18"/>
+<text text-anchor="middle" x="796.89" y="-175.72" font-family="Times,serif" font-size="12.00">p7_ent_Activity_0h5p8ox</text>
 </g>
-<!-- 6145426384&#45;&gt;6145301248 -->
+<!-- 6098884704&#45;&gt;6098879888 -->
 <g id="edge8" class="edge">
-<title>6145426384&#45;&gt;6145301248</title>
-<path fill="none" stroke="black" d="M637.18,-143.44C659.61,-140.98 683.8,-138.32 706.36,-135.84"/>
-<polygon fill="black" stroke="black" points="706.58,-139.34 716.14,-134.76 705.82,-132.38 706.58,-139.34"/>
+<title>6098884704&#45;&gt;6098879888</title>
+<path fill="none" stroke="black" d="M637.18,-162.56C659.61,-165.02 683.8,-167.68 706.36,-170.16"/>
+<polygon fill="black" stroke="black" points="705.82,-173.62 716.14,-171.24 706.58,-166.66 705.82,-173.62"/>
 </g>
-<!-- 6145299792 -->
+<!-- 6098885600 -->
 <g id="node28" class="node">
-<title>6145299792</title>
-<ellipse fill="white" stroke="black" cx="796.89" cy="-72" rx="96.52" ry="18"/>
-<text text-anchor="middle" x="796.89" y="-67.72" font-family="Times,serif" font-size="12.00">p14_ent_T_EDManagement</text>
-</g>
-<!-- 6145426384&#45;&gt;6145299792 -->
-<g id="edge5" class="edge">
-<title>6145426384&#45;&gt;6145299792</title>
-<path fill="none" stroke="black" d="M586.72,-134.61C610.69,-123.11 642.99,-108.7 672.71,-99 686.39,-94.53 701.17,-90.58 715.58,-87.17"/>
-<polygon fill="black" stroke="black" points="716.06,-90.65 725.03,-85.01 714.5,-83.83 716.06,-90.65"/>
-</g>
-<!-- 6145301920 -->
-<g id="node29" class="node">
-<title>6145301920</title>
+<title>6098885600</title>
 <ellipse fill="white" stroke="black" cx="796.89" cy="-18" rx="124.18" ry="18"/>
 <text text-anchor="middle" x="796.89" y="-13.72" font-family="Times,serif" font-size="12.00">p15_ent_T_MedicationReconciliation</text>
 </g>
-<!-- 6145426384&#45;&gt;6145301920 -->
-<g id="edge9" class="edge">
-<title>6145426384&#45;&gt;6145301920</title>
+<!-- 6098884704&#45;&gt;6098885600 -->
+<g id="edge7" class="edge">
+<title>6098884704&#45;&gt;6098885600</title>
 <path fill="none" stroke="black" d="M565.58,-134.56C586.99,-110.15 628.2,-67.56 672.71,-45 680.83,-40.88 689.57,-37.39 698.5,-34.43"/>
 <polygon fill="black" stroke="black" points="699.48,-37.79 708.02,-31.52 697.43,-31.1 699.48,-37.79"/>
 </g>
-<!-- 6143213104 -->
+<!-- 6099097584 -->
+<g id="node29" class="node">
+<title>6099097584</title>
+<ellipse fill="white" stroke="black" cx="796.89" cy="-72" rx="90.79" ry="18"/>
+<text text-anchor="middle" x="796.89" y="-67.72" font-family="Times,serif" font-size="12.00">p10_ent_Activity_1x80at6</text>
+</g>
+<!-- 6098884704&#45;&gt;6099097584 -->
+<g id="edge5" class="edge">
+<title>6098884704&#45;&gt;6099097584</title>
+<path fill="none" stroke="black" d="M586.72,-134.61C610.69,-123.11 642.99,-108.7 672.71,-99 687.11,-94.3 702.73,-90.17 717.86,-86.64"/>
+<polygon fill="black" stroke="black" points="718.3,-90.13 727.28,-84.51 716.75,-83.3 718.3,-90.13"/>
+</g>
+<!-- 6098883584 -->
 <g id="node3" class="node">
-<title>6143213104</title>
-<polygon fill="white" stroke="black" points="1306.83,-144 1097.33,-144 1097.33,-108 1306.83,-108 1306.83,-144"/>
-<text text-anchor="middle" x="1202.08" y="-121.72" font-family="Times,serif" font-size="12.00">t2_Make_internist_aware_of_the_patient</text>
+<title>6098883584</title>
+<polygon fill="white" stroke="black" points="1447.08,-252 957.08,-252 957.08,-216 1447.08,-216 1447.08,-252"/>
+<text text-anchor="middle" x="1202.08" y="-229.72" font-family="Times,serif" font-size="12.00">t12_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED</text>
 </g>
-<!-- 6145302704 -->
-<g id="node31" class="node">
-<title>6145302704</title>
-<ellipse fill="white" stroke="black" cx="1577.21" cy="-126" rx="94.13" ry="18"/>
-<text text-anchor="middle" x="1577.21" y="-121.72" font-family="Times,serif" font-size="12.00">p20_exi_Gateway_1lou11k</text>
-</g>
-<!-- 6143213104&#45;&gt;6145302704 -->
-<g id="edge18" class="edge">
-<title>6143213104&#45;&gt;6145302704</title>
-<path fill="none" stroke="black" d="M1307.02,-126C1358.24,-126 1419.87,-126 1471.23,-126"/>
-<polygon fill="black" stroke="black" points="1471.19,-129.5 1481.19,-126 1471.19,-122.5 1471.19,-129.5"/>
-</g>
-<!-- 6144769104 -->
-<g id="node4" class="node">
-<title>6144769104</title>
-<polygon fill="white" stroke="black" points="1342.83,-36 1061.33,-36 1061.33,0 1342.83,0 1342.83,-36"/>
-<text text-anchor="middle" x="1202.08" y="-13.72" font-family="Times,serif" font-size="12.00">t12_Perform_medication_reconciliation_within_the_ED</text>
-</g>
-<!-- 6145304720 -->
-<g id="node30" class="node">
-<title>6145304720</title>
-<ellipse fill="white" stroke="black" cx="1999.45" cy="-24" rx="62.17" ry="18"/>
-<text text-anchor="middle" x="1999.45" y="-19.73" font-family="Times,serif" font-size="12.00">p3_Flow_1injki6</text>
-</g>
-<!-- 6144769104&#45;&gt;6145304720 -->
-<g id="edge16" class="edge">
-<title>6144769104&#45;&gt;6145304720</title>
-<path fill="none" stroke="black" d="M1342.99,-19.06C1513.21,-20.34 1794.13,-22.46 1925.94,-23.45"/>
-<polygon fill="black" stroke="black" points="1925.53,-26.95 1935.56,-23.53 1925.59,-19.95 1925.53,-26.95"/>
-</g>
-<!-- 6145290960 -->
-<g id="node5" class="node">
-<title>6145290960</title>
-<polygon fill="white" stroke="black" points="1436.58,-306 967.58,-306 967.58,-270 1436.58,-270 1436.58,-306"/>
-<text text-anchor="middle" x="1202.08" y="-283.73" font-family="Times,serif" font-size="12.00">t0_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions</text>
-</g>
-<!-- 6145304048 -->
-<g id="node35" class="node">
-<title>6145304048</title>
-<ellipse fill="white" stroke="black" cx="2457.49" cy="-252" rx="66.94" ry="18"/>
-<text text-anchor="middle" x="2457.49" y="-247.72" font-family="Times,serif" font-size="12.00">p0_Flow_04z6ue8</text>
-</g>
-<!-- 6145290960&#45;&gt;6145304048 -->
-<g id="edge21" class="edge">
-<title>6145290960&#45;&gt;6145304048</title>
-<path fill="none" stroke="black" d="M1436.81,-285.67C1543.61,-284.79 1671.76,-284 1787.09,-284 1787.09,-284 1787.09,-284 2000.45,-284 2136.17,-284 2294.06,-269.72 2383.94,-260.24"/>
-<polygon fill="black" stroke="black" points="2384.28,-263.72 2393.85,-259.18 2383.54,-256.76 2384.28,-263.72"/>
-</g>
-<!-- 6145309536 -->
-<g id="node6" class="node">
-<title>6145309536</title>
-<polygon fill="white" stroke="black" points="1325.2,-252 1078.95,-252 1078.95,-216 1325.2,-216 1325.2,-252"/>
-<text text-anchor="middle" x="1202.08" y="-229.72" font-family="Times,serif" font-size="12.00">t9_Make_anesthesiologist_aware_of_the_patient</text>
-</g>
-<!-- 6145395408 -->
-<g id="node32" class="node">
-<title>6145395408</title>
-<ellipse fill="white" stroke="black" cx="1577.21" cy="-234" rx="69.8" ry="18"/>
-<text text-anchor="middle" x="1577.21" y="-229.72" font-family="Times,serif" font-size="12.00">p2_Flow_15lhpmm</text>
-</g>
-<!-- 6145309536&#45;&gt;6145395408 -->
-<g id="edge19" class="edge">
-<title>6145309536&#45;&gt;6145395408</title>
-<path fill="none" stroke="black" d="M1325.51,-234C1381.4,-234 1446.02,-234 1495.66,-234"/>
-<polygon fill="black" stroke="black" points="1495.46,-237.5 1505.46,-234 1495.46,-230.5 1495.46,-237.5"/>
-</g>
-<!-- 6144812496 -->
-<g id="node7" class="node">
-<title>6144812496</title>
-<polygon fill="white" stroke="black" points="1316.58,-198 1087.58,-198 1087.58,-162 1316.58,-162 1316.58,-198"/>
-<text text-anchor="middle" x="1202.08" y="-175.72" font-family="Times,serif" font-size="12.00">t14_Consultation_with_orthopaedic_surgeon</text>
-</g>
-<!-- 6145304496 -->
-<g id="node33" class="node">
-<title>6145304496</title>
-<ellipse fill="white" stroke="black" cx="1577.21" cy="-180" rx="69.8" ry="18"/>
-<text text-anchor="middle" x="1577.21" y="-175.72" font-family="Times,serif" font-size="12.00">p1_Flow_07573mg</text>
-</g>
-<!-- 6144812496&#45;&gt;6145304496 -->
-<g id="edge17" class="edge">
-<title>6144812496&#45;&gt;6145304496</title>
-<path fill="none" stroke="black" d="M1317.06,-180C1374.86,-180 1443.68,-180 1495.87,-180"/>
-<polygon fill="black" stroke="black" points="1495.56,-183.5 1505.56,-180 1495.56,-176.5 1495.56,-183.5"/>
-</g>
-<!-- 6143291856 -->
-<g id="node8" class="node">
-<title>6143291856</title>
-<polygon fill="white" stroke="black" points="1447.08,-90 957.08,-90 957.08,-54 1447.08,-54 1447.08,-90"/>
-<text text-anchor="middle" x="1202.08" y="-67.72" font-family="Times,serif" font-size="12.00">t11_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED</text>
-</g>
-<!-- 6145283536 -->
+<!-- 6095286048 -->
 <g id="node34" class="node">
-<title>6145283536</title>
-<ellipse fill="white" stroke="black" cx="2229.18" cy="-73" rx="66.46" ry="18"/>
-<text text-anchor="middle" x="2229.18" y="-68.72" font-family="Times,serif" font-size="12.00">p4_Flow_1wjr098</text>
+<title>6095286048</title>
+<ellipse fill="white" stroke="black" cx="2229.18" cy="-232" rx="66.46" ry="18"/>
+<text text-anchor="middle" x="2229.18" y="-227.72" font-family="Times,serif" font-size="12.00">p4_Flow_1wjr098</text>
 </g>
-<!-- 6143291856&#45;&gt;6145283536 -->
+<!-- 6098883584&#45;&gt;6095286048 -->
+<g id="edge18" class="edge">
+<title>6098883584&#45;&gt;6095286048</title>
+<path fill="none" stroke="black" d="M1447.31,-233.52C1676.01,-233.08 2003.97,-232.44 2151.33,-232.15"/>
+<polygon fill="black" stroke="black" points="2150.97,-235.65 2160.97,-232.13 2150.96,-228.65 2150.97,-235.65"/>
+</g>
+<!-- 6098885712 -->
+<g id="node4" class="node">
+<title>6098885712</title>
+<polygon fill="white" stroke="black" points="1342.83,-36 1061.33,-36 1061.33,0 1342.83,0 1342.83,-36"/>
+<text text-anchor="middle" x="1202.08" y="-13.72" font-family="Times,serif" font-size="12.00">t13_Perform_medication_reconciliation_within_the_ED</text>
+</g>
+<!-- 6095277760 -->
+<g id="node31" class="node">
+<title>6095277760</title>
+<ellipse fill="white" stroke="black" cx="1999.45" cy="-25" rx="62.17" ry="18"/>
+<text text-anchor="middle" x="1999.45" y="-20.73" font-family="Times,serif" font-size="12.00">p3_Flow_1injki6</text>
+</g>
+<!-- 6098885712&#45;&gt;6095277760 -->
+<g id="edge21" class="edge">
+<title>6098885712&#45;&gt;6095277760</title>
+<path fill="none" stroke="black" d="M1342.99,-19.23C1513.21,-20.73 1794.13,-23.2 1925.94,-24.36"/>
+<polygon fill="black" stroke="black" points="1925.53,-27.86 1935.56,-24.45 1925.59,-20.86 1925.53,-27.86"/>
+</g>
+<!-- 6098891872 -->
+<g id="node5" class="node">
+<title>6098891872</title>
+<polygon fill="white" stroke="black" points="1436.58,-306 967.58,-306 967.58,-270 1436.58,-270 1436.58,-306"/>
+<text text-anchor="middle" x="1202.08" y="-283.73" font-family="Times,serif" font-size="12.00">t1_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions</text>
+</g>
+<!-- 6095280000 -->
+<g id="node35" class="node">
+<title>6095280000</title>
+<ellipse fill="white" stroke="black" cx="2457.49" cy="-277" rx="66.94" ry="18"/>
+<text text-anchor="middle" x="2457.49" y="-272.73" font-family="Times,serif" font-size="12.00">p0_Flow_04z6ue8</text>
+</g>
+<!-- 6098891872&#45;&gt;6095280000 -->
 <g id="edge20" class="edge">
-<title>6143291856&#45;&gt;6145283536</title>
-<path fill="none" stroke="black" d="M1447.31,-72.24C1676.01,-72.46 2003.97,-72.78 2151.33,-72.93"/>
-<polygon fill="black" stroke="black" points="2150.96,-76.42 2160.97,-72.93 2150.97,-69.42 2150.96,-76.42"/>
+<title>6098891872&#45;&gt;6095280000</title>
+<path fill="none" stroke="black" d="M1436.81,-285.08C1543.61,-283.99 1671.75,-283 1787.09,-283 1787.09,-283 1787.09,-283 2000.45,-283 2133.52,-283 2288.42,-280.41 2379.13,-278.64"/>
+<polygon fill="black" stroke="black" points="2378.97,-282.14 2388.89,-278.44 2378.83,-275.14 2378.97,-282.14"/>
 </g>
-<!-- 6144813136 -->
+<!-- 6099100272 -->
+<g id="node6" class="node">
+<title>6099100272</title>
+<polygon fill="white" stroke="black" points="1328.2,-90 1075.95,-90 1075.95,-54 1328.2,-54 1328.2,-90"/>
+<text text-anchor="middle" x="1202.08" y="-67.72" font-family="Times,serif" font-size="12.00">t10_Make_anesthesiologist_aware_of_the_patient</text>
+</g>
+<!-- 6095278320 -->
+<g id="node32" class="node">
+<title>6095278320</title>
+<ellipse fill="white" stroke="black" cx="1577.21" cy="-72" rx="69.8" ry="18"/>
+<text text-anchor="middle" x="1577.21" y="-67.72" font-family="Times,serif" font-size="12.00">p2_Flow_15lhpmm</text>
+</g>
+<!-- 6099100272&#45;&gt;6095278320 -->
+<g id="edge16" class="edge">
+<title>6099100272&#45;&gt;6095278320</title>
+<path fill="none" stroke="black" d="M1328.62,-72C1383.78,-72 1446.93,-72 1495.65,-72"/>
+<polygon fill="black" stroke="black" points="1495.56,-75.5 1505.56,-72 1495.56,-68.5 1495.56,-75.5"/>
+</g>
+<!-- 6098879776 -->
+<g id="node7" class="node">
+<title>6098879776</title>
+<polygon fill="white" stroke="black" points="1306.83,-198 1097.33,-198 1097.33,-162 1306.83,-162 1306.83,-198"/>
+<text text-anchor="middle" x="1202.08" y="-175.72" font-family="Times,serif" font-size="12.00">t3_Make_internist_aware_of_the_patient</text>
+</g>
+<!-- 6095287056 -->
+<g id="node33" class="node">
+<title>6095287056</title>
+<ellipse fill="white" stroke="black" cx="1577.21" cy="-180" rx="94.13" ry="18"/>
+<text text-anchor="middle" x="1577.21" y="-175.72" font-family="Times,serif" font-size="12.00">p20_exi_Gateway_1lou11k</text>
+</g>
+<!-- 6098879776&#45;&gt;6095287056 -->
+<g id="edge17" class="edge">
+<title>6098879776&#45;&gt;6095287056</title>
+<path fill="none" stroke="black" d="M1307.02,-180C1358.24,-180 1419.87,-180 1471.23,-180"/>
+<polygon fill="black" stroke="black" points="1471.19,-183.5 1481.19,-180 1471.19,-176.5 1471.19,-183.5"/>
+</g>
+<!-- 6095282128 -->
+<g id="node8" class="node">
+<title>6095282128</title>
+<polygon fill="white" stroke="black" points="1316.58,-144 1087.58,-144 1087.58,-108 1316.58,-108 1316.58,-144"/>
+<text text-anchor="middle" x="1202.08" y="-121.72" font-family="Times,serif" font-size="12.00">t15_Consultation_with_orthopaedic_surgeon</text>
+</g>
+<!-- 6095289856 -->
+<g id="node30" class="node">
+<title>6095289856</title>
+<ellipse fill="white" stroke="black" cx="1577.21" cy="-126" rx="69.8" ry="18"/>
+<text text-anchor="middle" x="1577.21" y="-121.72" font-family="Times,serif" font-size="12.00">p1_Flow_07573mg</text>
+</g>
+<!-- 6095282128&#45;&gt;6095289856 -->
+<g id="edge19" class="edge">
+<title>6095282128&#45;&gt;6095289856</title>
+<path fill="none" stroke="black" d="M1317.06,-126C1374.86,-126 1443.68,-126 1495.87,-126"/>
+<polygon fill="black" stroke="black" points="1495.56,-129.5 1505.56,-126 1495.56,-122.5 1495.56,-129.5"/>
+</g>
+<!-- 6098894336 -->
 <g id="node9" class="node">
-<title>6144813136</title>
-<polygon fill="white" stroke="black" points="1868.84,-190 1707.34,-190 1707.34,-154 1868.84,-154 1868.84,-190"/>
-<text text-anchor="middle" x="1788.09" y="-167.72" font-family="Times,serif" font-size="12.00">t4_Consultation_with_internist</text>
+<title>6098894336</title>
+<polygon fill="black" stroke="black" points="1815.09,-98 1761.09,-98 1761.09,-62 1815.09,-62 1815.09,-98"/>
+<text text-anchor="middle" x="1788.09" y="-75.72" font-family="Times,serif" font-size="12.00" fill="white">t0</text>
 </g>
-<!-- 6145302144 -->
-<g id="node36" class="node">
-<title>6145302144</title>
-<ellipse fill="white" stroke="black" cx="1999.45" cy="-119" rx="94.13" ry="18"/>
-<text text-anchor="middle" x="1999.45" y="-114.72" font-family="Times,serif" font-size="12.00">p12_ent_Gateway_038ui93</text>
-</g>
-<!-- 6144813136&#45;&gt;6145302144 -->
-<g id="edge31" class="edge">
-<title>6144813136&#45;&gt;6145302144</title>
-<path fill="none" stroke="black" d="M1862.02,-153.54C1884.13,-147.94 1908.32,-141.82 1930.12,-136.3"/>
-<polygon fill="black" stroke="black" points="1930.97,-139.69 1939.81,-133.85 1929.25,-132.91 1930.97,-139.69"/>
-</g>
-<!-- 6145167952 -->
-<g id="node10" class="node">
-<title>6145167952</title>
-<polygon fill="black" stroke="black" points="1815.09,-244 1761.09,-244 1761.09,-208 1815.09,-208 1815.09,-244"/>
-<text text-anchor="middle" x="1788.09" y="-221.72" font-family="Times,serif" font-size="12.00" fill="white">t17</text>
-</g>
-<!-- 6145301360 -->
+<!-- 6098879440 -->
 <g id="node38" class="node">
-<title>6145301360</title>
-<ellipse fill="white" stroke="black" cx="1999.45" cy="-223" rx="94.61" ry="18"/>
-<text text-anchor="middle" x="1999.45" y="-218.72" font-family="Times,serif" font-size="12.00">p19_exi_Gateway_0dmr7rz</text>
+<title>6098879440</title>
+<ellipse fill="white" stroke="black" cx="1999.45" cy="-82" rx="94.61" ry="18"/>
+<text text-anchor="middle" x="1999.45" y="-77.72" font-family="Times,serif" font-size="12.00">p19_exi_Gateway_0dmr7rz</text>
 </g>
-<!-- 6145167952&#45;&gt;6145301360 -->
-<g id="edge29" class="edge">
-<title>6145167952&#45;&gt;6145301360</title>
-<path fill="none" stroke="black" d="M1815.18,-225.63C1835.3,-225.34 1864.55,-224.92 1893.8,-224.5"/>
-<polygon fill="black" stroke="black" points="1893.52,-228 1903.47,-224.36 1893.42,-221 1893.52,-228"/>
-</g>
-<!-- 6145424560 -->
-<g id="node11" class="node">
-<title>6145424560</title>
-<polygon fill="white" stroke="black" points="2685.16,-137 2586.66,-137 2586.66,-101 2685.16,-101 2685.16,-137"/>
-<text text-anchor="middle" x="2635.91" y="-114.72" font-family="Times,serif" font-size="12.00">t8_Admit_patient</text>
-</g>
-<!-- 6145458480 -->
-<g id="node37" class="node">
-<title>6145458480</title>
-<ellipse fill="white" stroke="black" cx="2829.13" cy="-119" rx="107.96" ry="18"/>
-<text text-anchor="middle" x="2829.13" y="-114.72" font-family="Times,serif" font-size="12.00">p21_exi_XG_NonSurgicalHosp</text>
-</g>
-<!-- 6145424560&#45;&gt;6145458480 -->
-<g id="edge30" class="edge">
-<title>6145424560&#45;&gt;6145458480</title>
-<path fill="none" stroke="black" d="M2685.66,-119C2693.19,-119 2701.24,-119 2709.53,-119"/>
-<polygon fill="black" stroke="black" points="2709.45,-122.5 2719.45,-119 2709.45,-115.5 2709.45,-122.5"/>
-</g>
-<!-- 6145470128 -->
-<g id="node12" class="node">
-<title>6145470128</title>
-<polygon fill="black" stroke="black" points="1851.22,-136 1724.97,-136 1724.97,-100 1851.22,-100 1851.22,-136"/>
-<text text-anchor="middle" x="1788.09" y="-113.72" font-family="Times,serif" font-size="12.00" fill="white">t18_sfl_Flow_004plwc</text>
-</g>
-<!-- 6145470128&#45;&gt;6145302144 -->
+<!-- 6098894336&#45;&gt;6098879440 -->
 <g id="edge32" class="edge">
-<title>6145470128&#45;&gt;6145302144</title>
-<path fill="none" stroke="black" d="M1851.62,-118.3C1864.84,-118.36 1879.13,-118.43 1893.43,-118.5"/>
-<polygon fill="black" stroke="black" points="1893.35,-122 1903.36,-118.55 1893.38,-115 1893.35,-122"/>
+<title>6098894336&#45;&gt;6098879440</title>
+<path fill="none" stroke="black" d="M1815.18,-80.25C1835.21,-80.44 1864.27,-80.72 1893.37,-81"/>
+<polygon fill="black" stroke="black" points="1892.96,-84.49 1903,-81.09 1893.03,-77.49 1892.96,-84.49"/>
 </g>
-<!-- 6145306736 -->
+<!-- 6099092320 -->
+<g id="node10" class="node">
+<title>6099092320</title>
+<polygon fill="black" stroke="black" points="1851.22,-206 1724.97,-206 1724.97,-170 1851.22,-170 1851.22,-206"/>
+<text text-anchor="middle" x="1788.09" y="-183.72" font-family="Times,serif" font-size="12.00" fill="white">t18_sfl_Flow_004plwc</text>
+</g>
+<!-- 6098881456 -->
+<g id="node37" class="node">
+<title>6098881456</title>
+<ellipse fill="white" stroke="black" cx="1999.45" cy="-183" rx="94.13" ry="18"/>
+<text text-anchor="middle" x="1999.45" y="-178.72" font-family="Times,serif" font-size="12.00">p12_ent_Gateway_038ui93</text>
+</g>
+<!-- 6099092320&#45;&gt;6098881456 -->
+<g id="edge31" class="edge">
+<title>6099092320&#45;&gt;6098881456</title>
+<path fill="none" stroke="black" d="M1851.62,-186.51C1865.16,-186.18 1879.83,-185.83 1894.48,-185.48"/>
+<polygon fill="black" stroke="black" points="1894.23,-188.99 1904.14,-185.25 1894.06,-181.99 1894.23,-188.99"/>
+</g>
+<!-- 6095289296 -->
+<g id="node11" class="node">
+<title>6095289296</title>
+<polygon fill="white" stroke="black" points="1868.84,-152 1707.34,-152 1707.34,-116 1868.84,-116 1868.84,-152"/>
+<text text-anchor="middle" x="1788.09" y="-129.72" font-family="Times,serif" font-size="12.00">t5_Consultation_with_internist</text>
+</g>
+<!-- 6095289296&#45;&gt;6098881456 -->
+<g id="edge30" class="edge">
+<title>6095289296&#45;&gt;6098881456</title>
+<path fill="none" stroke="black" d="M1867.94,-152.45C1887.42,-157.01 1908.17,-161.87 1927.25,-166.34"/>
+<polygon fill="black" stroke="black" points="1926.27,-169.7 1936.81,-168.57 1927.87,-162.89 1926.27,-169.7"/>
+</g>
+<!-- 6098881008 -->
+<g id="node12" class="node">
+<title>6098881008</title>
+<polygon fill="white" stroke="black" points="2685.16,-201 2586.66,-201 2586.66,-165 2685.16,-165 2685.16,-201"/>
+<text text-anchor="middle" x="2635.91" y="-178.72" font-family="Times,serif" font-size="12.00">t9_Admit_patient</text>
+</g>
+<!-- 6099098480 -->
+<g id="node36" class="node">
+<title>6099098480</title>
+<ellipse fill="white" stroke="black" cx="2829.13" cy="-183" rx="107.96" ry="18"/>
+<text text-anchor="middle" x="2829.13" y="-178.72" font-family="Times,serif" font-size="12.00">p21_exi_XG_NonSurgicalHosp</text>
+</g>
+<!-- 6098881008&#45;&gt;6099098480 -->
+<g id="edge29" class="edge">
+<title>6098881008&#45;&gt;6099098480</title>
+<path fill="none" stroke="black" d="M2685.66,-183C2693.19,-183 2701.24,-183 2709.53,-183"/>
+<polygon fill="black" stroke="black" points="2709.45,-186.5 2719.45,-183 2709.45,-179.5 2709.45,-186.5"/>
+</g>
+<!-- 6098887280 -->
 <g id="node13" class="node">
-<title>6145306736</title>
-<polygon fill="white" stroke="black" points="3212.59,-162 2973.09,-162 2973.09,-126 3212.59,-126 3212.59,-162"/>
-<text text-anchor="middle" x="3092.84" y="-139.72" font-family="Times,serif" font-size="12.00">t16_Mark_presenting_to_non&#45;surgical_hospital</text>
+<title>6098887280</title>
+<polygon fill="white" stroke="black" points="3212.59,-226 2973.09,-226 2973.09,-190 3212.59,-190 3212.59,-226"/>
+<text text-anchor="middle" x="3092.84" y="-203.72" font-family="Times,serif" font-size="12.00">t17_Mark_presenting_to_non&#45;surgical_hospital</text>
 </g>
-<!-- 6145307072 -->
-<g id="node40" class="node">
-<title>6145307072</title>
-<ellipse fill="white" stroke="black" cx="3335.09" cy="-146" rx="86.5" ry="18"/>
-<text text-anchor="middle" x="3335.09" y="-141.72" font-family="Times,serif" font-size="12.00">p16_ent_T_NS_Stabilize</text>
-</g>
-<!-- 6145306736&#45;&gt;6145307072 -->
-<g id="edge40" class="edge">
-<title>6145306736&#45;&gt;6145307072</title>
-<path fill="none" stroke="black" d="M3212.91,-144.99C3220.92,-145.06 3228.93,-145.12 3236.81,-145.19"/>
-<polygon fill="black" stroke="black" points="3236.69,-148.69 3246.72,-145.27 3236.75,-141.69 3236.69,-148.69"/>
-</g>
-<!-- 6143292048 -->
-<g id="node14" class="node">
-<title>6143292048</title>
-<polygon fill="white" stroke="black" points="2328.31,-241 2130.06,-241 2130.06,-205 2328.31,-205 2328.31,-241"/>
-<text text-anchor="middle" x="2229.18" y="-218.72" font-family="Times,serif" font-size="12.00">t5_Consultation_with_anesthesiologist</text>
-</g>
-<!-- 6145306064 -->
-<g id="node41" class="node">
-<title>6145306064</title>
-<ellipse fill="white" stroke="black" cx="2457.49" cy="-169" rx="93.18" ry="18"/>
-<text text-anchor="middle" x="2457.49" y="-164.72" font-family="Times,serif" font-size="12.00">p13_ent_Gateway_1fxeuks</text>
-</g>
-<!-- 6143292048&#45;&gt;6145306064 -->
-<g id="edge39" class="edge">
-<title>6143292048&#45;&gt;6145306064</title>
-<path fill="none" stroke="black" d="M2307.43,-204.57C2333.08,-198.45 2361.49,-191.67 2386.55,-185.69"/>
-<polygon fill="black" stroke="black" points="2387.06,-189.16 2395.97,-183.44 2385.43,-182.36 2387.06,-189.16"/>
-</g>
-<!-- 6145295536 -->
-<g id="node15" class="node">
-<title>6145295536</title>
-<polygon fill="black" stroke="black" points="3397.47,-110 3272.72,-110 3272.72,-74 3397.47,-74 3397.47,-110"/>
-<text text-anchor="middle" x="3335.09" y="-87.72" font-family="Times,serif" font-size="12.00" fill="white">t19_sfl_Flow_0pxs8kc</text>
-</g>
-<!-- 6145303488 -->
+<!-- 6098887504 -->
 <g id="node39" class="node">
-<title>6145303488</title>
-<ellipse fill="white" stroke="black" cx="5819.29" cy="-119" rx="97.47" ry="18"/>
-<text text-anchor="middle" x="5819.29" y="-114.72" font-family="Times,serif" font-size="12.00">p11_ent_Gateway_02qyxwz</text>
+<title>6098887504</title>
+<ellipse fill="white" stroke="black" cx="3335.09" cy="-210" rx="86.5" ry="18"/>
+<text text-anchor="middle" x="3335.09" y="-205.72" font-family="Times,serif" font-size="12.00">p16_ent_T_NS_Stabilize</text>
 </g>
-<!-- 6145295536&#45;&gt;6145303488 -->
+<!-- 6098887280&#45;&gt;6098887504 -->
+<g id="edge40" class="edge">
+<title>6098887280&#45;&gt;6098887504</title>
+<path fill="none" stroke="black" d="M3212.91,-208.99C3220.92,-209.06 3228.93,-209.12 3236.81,-209.19"/>
+<polygon fill="black" stroke="black" points="3236.69,-212.69 3246.72,-209.27 3236.75,-205.69 3236.69,-212.69"/>
+</g>
+<!-- 6146773232 -->
+<g id="node14" class="node">
+<title>6146773232</title>
+<polygon fill="black" stroke="black" points="2293.06,-100 2165.31,-100 2165.31,-64 2293.06,-64 2293.06,-100"/>
+<text text-anchor="middle" x="2229.18" y="-77.72" font-family="Times,serif" font-size="12.00" fill="white">t20_sfl_Flow_0tyszmm</text>
+</g>
+<!-- 6098891760 -->
+<g id="node41" class="node">
+<title>6098891760</title>
+<ellipse fill="white" stroke="black" cx="2457.49" cy="-136" rx="93.18" ry="18"/>
+<text text-anchor="middle" x="2457.49" y="-131.72" font-family="Times,serif" font-size="12.00">p13_ent_Gateway_1fxeuks</text>
+</g>
+<!-- 6146773232&#45;&gt;6098891760 -->
 <g id="edge41" class="edge">
-<title>6145295536&#45;&gt;6145303488</title>
-<path fill="none" stroke="black" d="M3397.68,-92.75C3498,-93.91 3702.91,-96 3876.48,-96 3876.48,-96 3876.48,-96 5227.11,-96 5398.38,-96 5597.35,-105.76 5715.27,-112.56"/>
-<polygon fill="black" stroke="black" points="5714.73,-116.04 5724.91,-113.12 5715.13,-109.05 5714.73,-116.04"/>
+<title>6146773232&#45;&gt;6098891760</title>
+<path fill="none" stroke="black" d="M2293.52,-97.11C2322.39,-104 2356.67,-112.18 2386.32,-119.26"/>
+<polygon fill="black" stroke="black" points="2385.42,-122.64 2395.96,-121.56 2387.05,-115.83 2385.42,-122.64"/>
 </g>
-<!-- 6145468784 -->
-<g id="node16" class="node">
-<title>6145468784</title>
-<polygon fill="black" stroke="black" points="2293.06,-187 2165.31,-187 2165.31,-151 2293.06,-151 2293.06,-187"/>
-<text text-anchor="middle" x="2229.18" y="-164.72" font-family="Times,serif" font-size="12.00" fill="white">t20_sfl_Flow_0tyszmm</text>
+<!-- 6099093440 -->
+<g id="node15" class="node">
+<title>6099093440</title>
+<polygon fill="black" stroke="black" points="3397.47,-174 3272.72,-174 3272.72,-138 3397.47,-138 3397.47,-174"/>
+<text text-anchor="middle" x="3335.09" y="-151.72" font-family="Times,serif" font-size="12.00" fill="white">t19_sfl_Flow_0pxs8kc</text>
 </g>
-<!-- 6145468784&#45;&gt;6145306064 -->
+<!-- 6095289744 -->
+<g id="node40" class="node">
+<title>6095289744</title>
+<ellipse fill="white" stroke="black" cx="5819.29" cy="-183" rx="97.47" ry="18"/>
+<text text-anchor="middle" x="5819.29" y="-178.72" font-family="Times,serif" font-size="12.00">p11_ent_Gateway_02qyxwz</text>
+</g>
+<!-- 6099093440&#45;&gt;6095289744 -->
 <g id="edge38" class="edge">
-<title>6145468784&#45;&gt;6145306064</title>
-<path fill="none" stroke="black" d="M2293.52,-169C2311.86,-169 2332.38,-169 2352.51,-169"/>
-<polygon fill="black" stroke="black" points="2352.46,-172.5 2362.46,-169 2352.46,-165.5 2352.46,-172.5"/>
+<title>6099093440&#45;&gt;6095289744</title>
+<path fill="none" stroke="black" d="M3397.68,-156.75C3498,-157.91 3702.91,-160 3876.48,-160 3876.48,-160 3876.48,-160 5227.11,-160 5398.38,-160 5597.35,-169.76 5715.27,-176.56"/>
+<polygon fill="black" stroke="black" points="5714.73,-180.04 5724.91,-177.12 5715.13,-173.05 5714.73,-180.04"/>
 </g>
-<!-- 6145307296 -->
+<!-- 6098883024 -->
+<g id="node16" class="node">
+<title>6098883024</title>
+<polygon fill="white" stroke="black" points="2328.31,-154 2130.06,-154 2130.06,-118 2328.31,-118 2328.31,-154"/>
+<text text-anchor="middle" x="2229.18" y="-131.72" font-family="Times,serif" font-size="12.00">t6_Consultation_with_anesthesiologist</text>
+</g>
+<!-- 6098883024&#45;&gt;6098891760 -->
+<g id="edge39" class="edge">
+<title>6098883024&#45;&gt;6098891760</title>
+<path fill="none" stroke="black" d="M2328.78,-136C2336.63,-136 2344.56,-136 2352.44,-136"/>
+<polygon fill="black" stroke="black" points="2352.41,-139.5 2362.41,-136 2352.41,-132.5 2352.41,-139.5"/>
+</g>
+<!-- 6098886944 -->
 <g id="node17" class="node">
-<title>6145307296</title>
-<polygon fill="white" stroke="black" points="3757.84,-163 3457.59,-163 3457.59,-127 3757.84,-127 3757.84,-163"/>
-<text text-anchor="middle" x="3607.72" y="-140.72" font-family="Times,serif" font-size="12.00">t13_Medically_stabilize_patient_while_waiting_for_transfer</text>
+<title>6098886944</title>
+<polygon fill="white" stroke="black" points="3757.84,-227 3457.59,-227 3457.59,-191 3757.84,-191 3757.84,-227"/>
+<text text-anchor="middle" x="3607.72" y="-204.72" font-family="Times,serif" font-size="12.00">t14_Medically_stabilize_patient_while_waiting_for_transfer</text>
 </g>
-<!-- 6145298336 -->
+<!-- 6098881904 -->
 <g id="node42" class="node">
-<title>6145298336</title>
-<ellipse fill="white" stroke="black" cx="3877.48" cy="-145" rx="83.64" ry="18"/>
-<text text-anchor="middle" x="3877.48" y="-140.72" font-family="Times,serif" font-size="12.00">p8_ent_Activity_0l5cufl</text>
+<title>6098881904</title>
+<ellipse fill="white" stroke="black" cx="3877.48" cy="-209" rx="83.64" ry="18"/>
+<text text-anchor="middle" x="3877.48" y="-204.72" font-family="Times,serif" font-size="12.00">p8_ent_Activity_0l5cufl</text>
 </g>
-<!-- 6145307296&#45;&gt;6145298336 -->
+<!-- 6098886944&#45;&gt;6098881904 -->
 <g id="edge45" class="edge">
-<title>6145307296&#45;&gt;6145298336</title>
-<path fill="none" stroke="black" d="M3758.26,-145C3766.38,-145 3774.44,-145 3782.29,-145"/>
-<polygon fill="black" stroke="black" points="3782.12,-148.5 3792.12,-145 3782.12,-141.5 3782.12,-148.5"/>
+<title>6098886944&#45;&gt;6098881904</title>
+<path fill="none" stroke="black" d="M3758.26,-209C3766.38,-209 3774.44,-209 3782.29,-209"/>
+<polygon fill="black" stroke="black" points="3782.12,-212.5 3792.12,-209 3782.12,-205.5 3782.12,-212.5"/>
 </g>
-<!-- 6144865152 -->
+<!-- 6095282576 -->
 <g id="node18" class="node">
-<title>6144865152</title>
-<polygon fill="black" stroke="black" points="6082.76,-137 5952.76,-137 5952.76,-101 6082.76,-101 6082.76,-137"/>
-<text text-anchor="middle" x="6017.76" y="-114.72" font-family="Times,serif" font-size="12.00" fill="white">t10_Gateway_02qyxwz</text>
+<title>6095282576</title>
+<polygon fill="black" stroke="black" points="6082.76,-201 5952.76,-201 5952.76,-165 6082.76,-165 6082.76,-201"/>
+<text text-anchor="middle" x="6017.76" y="-178.72" font-family="Times,serif" font-size="12.00" fill="white">t11_Gateway_02qyxwz</text>
 </g>
-<!-- 6144811536 -->
+<!-- 6095277984 -->
 <g id="node43" class="node">
-<title>6144811536</title>
-<ellipse fill="white" stroke="black" cx="6149.76" cy="-119" rx="27" ry="27"/>
-<ellipse fill="none" stroke="black" cx="6149.76" cy="-119" rx="31" ry="31"/>
-<text text-anchor="start" x="6140.01" y="-106.97" font-family="Times,serif" font-size="32.00">■</text>
+<title>6095277984</title>
+<ellipse fill="white" stroke="black" cx="6149.76" cy="-183" rx="27" ry="27"/>
+<ellipse fill="none" stroke="black" cx="6149.76" cy="-183" rx="31" ry="31"/>
+<text text-anchor="start" x="6140.01" y="-170.97" font-family="Times,serif" font-size="32.00">■</text>
 </g>
-<!-- 6144865152&#45;&gt;6144811536 -->
+<!-- 6095282576&#45;&gt;6095277984 -->
 <g id="edge46" class="edge">
-<title>6144865152&#45;&gt;6144811536</title>
-<path fill="none" stroke="black" d="M6083,-119C6091.24,-119 6099.49,-119 6107.24,-119"/>
-<polygon fill="black" stroke="black" points="6107.01,-122.5 6117.01,-119 6107.01,-115.5 6107.01,-122.5"/>
+<title>6095282576&#45;&gt;6095277984</title>
+<path fill="none" stroke="black" d="M6083,-183C6091.24,-183 6099.49,-183 6107.24,-183"/>
+<polygon fill="black" stroke="black" points="6107.01,-186.5 6117.01,-183 6107.01,-179.5 6107.01,-186.5"/>
 </g>
-<!-- 6145379536 -->
+<!-- 6098881680 -->
 <g id="node19" class="node">
-<title>6145379536</title>
-<polygon fill="white" stroke="black" points="4487.87,-163 3997.12,-163 3997.12,-127 4487.87,-127 4487.87,-163"/>
-<text text-anchor="middle" x="4242.49" y="-140.72" font-family="Times,serif" font-size="12.00">t3_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol</text>
+<title>6098881680</title>
+<polygon fill="white" stroke="black" points="4487.87,-227 3997.12,-227 3997.12,-191 4487.87,-191 4487.87,-227"/>
+<text text-anchor="middle" x="4242.49" y="-204.72" font-family="Times,serif" font-size="12.00">t4_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol</text>
 </g>
-<!-- 6145302368 -->
+<!-- 6098888736 -->
 <g id="node44" class="node">
-<title>6145302368</title>
-<ellipse fill="white" stroke="black" cx="4609.89" cy="-145" rx="86.02" ry="18"/>
-<text text-anchor="middle" x="4609.89" y="-140.72" font-family="Times,serif" font-size="12.00">p6_ent_Activity_02tds1z</text>
+<title>6098888736</title>
+<ellipse fill="white" stroke="black" cx="4609.89" cy="-209" rx="86.02" ry="18"/>
+<text text-anchor="middle" x="4609.89" y="-204.72" font-family="Times,serif" font-size="12.00">p6_ent_Activity_02tds1z</text>
 </g>
-<!-- 6145379536&#45;&gt;6145302368 -->
+<!-- 6098881680&#45;&gt;6098888736 -->
 <g id="edge48" class="edge">
-<title>6145379536&#45;&gt;6145302368</title>
-<path fill="none" stroke="black" d="M4488.23,-145C4496.35,-145 4504.28,-145 4511.94,-145"/>
-<polygon fill="black" stroke="black" points="4511.86,-148.5 4521.86,-145 4511.86,-141.5 4511.86,-148.5"/>
+<title>6098881680&#45;&gt;6098888736</title>
+<path fill="none" stroke="black" d="M4488.23,-209C4496.35,-209 4504.28,-209 4511.94,-209"/>
+<polygon fill="black" stroke="black" points="4511.86,-212.5 4521.86,-209 4511.86,-205.5 4511.86,-212.5"/>
 </g>
-<!-- 6143570768 -->
+<!-- 6098889520 -->
 <g id="node20" class="node">
-<title>6143570768</title>
-<polygon fill="white" stroke="black" points="5102.66,-163 4731.91,-163 4731.91,-127 5102.66,-127 5102.66,-163"/>
-<text text-anchor="middle" x="4917.29" y="-140.72" font-family="Times,serif" font-size="12.00">t1_Provide_surgery_within_48_hours_of_the_patient&#39;s_initial_presentation</text>
+<title>6098889520</title>
+<polygon fill="white" stroke="black" points="5102.66,-227 4731.91,-227 4731.91,-191 5102.66,-191 5102.66,-227"/>
+<text text-anchor="middle" x="4917.29" y="-204.72" font-family="Times,serif" font-size="12.00">t2_Provide_surgery_within_48_hours_of_the_patient&#39;s_initial_presentation</text>
 </g>
-<!-- 6145300240 -->
+<!-- 6098884368 -->
 <g id="node45" class="node">
-<title>6145300240</title>
-<ellipse fill="white" stroke="black" cx="5226.11" cy="-145" rx="87.45" ry="18"/>
-<text text-anchor="middle" x="5226.11" y="-140.72" font-family="Times,serif" font-size="12.00">p9_ent_Activity_1qjng5y</text>
+<title>6098884368</title>
+<ellipse fill="white" stroke="black" cx="5226.11" cy="-209" rx="87.45" ry="18"/>
+<text text-anchor="middle" x="5226.11" y="-204.72" font-family="Times,serif" font-size="12.00">p9_ent_Activity_1qjng5y</text>
 </g>
-<!-- 6143570768&#45;&gt;6145300240 -->
+<!-- 6098889520&#45;&gt;6098884368 -->
 <g id="edge50" class="edge">
-<title>6143570768&#45;&gt;6145300240</title>
-<path fill="none" stroke="black" d="M5102.97,-145C5111.15,-145 5119.21,-145 5127.05,-145"/>
-<polygon fill="black" stroke="black" points="5126.85,-148.5 5136.85,-145 5126.85,-141.5 5126.85,-148.5"/>
+<title>6098889520&#45;&gt;6098884368</title>
+<path fill="none" stroke="black" d="M5102.97,-209C5111.15,-209 5119.21,-209 5127.05,-209"/>
+<polygon fill="black" stroke="black" points="5126.85,-212.5 5136.85,-209 5126.85,-205.5 5126.85,-212.5"/>
 </g>
-<!-- 6145020256 -->
+<!-- 6098884144 -->
 <g id="node21" class="node">
-<title>6145020256</title>
-<polygon fill="white" stroke="black" points="5685.82,-162 5349.57,-162 5349.57,-126 5685.82,-126 5685.82,-162"/>
-<text text-anchor="middle" x="5517.69" y="-139.72" font-family="Times,serif" font-size="12.00">t7_Repatriate_the_patient_to_the_local_hospital_following_surgery</text>
+<title>6098884144</title>
+<polygon fill="white" stroke="black" points="5685.82,-226 5349.57,-226 5349.57,-190 5685.82,-190 5685.82,-226"/>
+<text text-anchor="middle" x="5517.69" y="-203.72" font-family="Times,serif" font-size="12.00">t8_Repatriate_the_patient_to_the_local_hospital_following_surgery</text>
 </g>
-<!-- 6145020256&#45;&gt;6145303488 -->
+<!-- 6098884144&#45;&gt;6095289744 -->
 <g id="edge52" class="edge">
-<title>6145020256&#45;&gt;6145303488</title>
-<path fill="none" stroke="black" d="M5686.01,-130.04C5697.03,-129.12 5707.93,-128.21 5718.45,-127.33"/>
-<polygon fill="black" stroke="black" points="5718.53,-130.84 5728.21,-126.52 5717.95,-123.86 5718.53,-130.84"/>
+<title>6098884144&#45;&gt;6095289744</title>
+<path fill="none" stroke="black" d="M5686.01,-194.04C5697.03,-193.12 5707.93,-192.21 5718.45,-191.33"/>
+<polygon fill="black" stroke="black" points="5718.53,-194.84 5728.21,-190.52 5717.95,-187.86 5718.53,-194.84"/>
 </g>
-<!-- 6144864816 -->
+<!-- 6097643552 -->
 <g id="node22" class="node">
-<title>6144864816</title>
+<title>6097643552</title>
 <ellipse fill="white" stroke="black" cx="27" cy="-153" rx="27" ry="27"/>
 <text text-anchor="start" x="16.88" y="-139.82" font-family="Times,serif" font-size="34.00">●</text>
 </g>
-<!-- 6144864816&#45;&gt;6144769360 -->
+<!-- 6097643552&#45;&gt;6098879104 -->
 <g id="edge1" class="edge">
-<title>6144864816&#45;&gt;6144769360</title>
+<title>6097643552&#45;&gt;6098879104</title>
 <path fill="none" stroke="black" d="M54.31,-153C61.62,-153 69.88,-153 78.31,-153"/>
 <polygon fill="black" stroke="black" points="78.31,-156.5 88.31,-153 78.31,-149.5 78.31,-156.5"/>
 </g>
-<!-- 6145300688&#45;&gt;6145426384 -->
+<!-- 6098884928&#45;&gt;6098884704 -->
 <g id="edge3" class="edge">
-<title>6145300688&#45;&gt;6145426384</title>
+<title>6098884928&#45;&gt;6098884704</title>
 <path fill="none" stroke="black" d="M426.2,-153C434.08,-153 442.03,-153 449.9,-153"/>
 <polygon fill="black" stroke="black" points="449.84,-156.5 459.84,-153 449.84,-149.5 449.84,-156.5"/>
 </g>
-<!-- 6145296992&#45;&gt;6145290960 -->
-<g id="edge12" class="edge">
-<title>6145296992&#45;&gt;6145290960</title>
+<!-- 6098892320&#45;&gt;6098891872 -->
+<g id="edge13" class="edge">
+<title>6098892320&#45;&gt;6098891872</title>
 <path fill="none" stroke="black" d="M884.39,-288C906.16,-288 930.62,-288 956.05,-288"/>
 <polygon fill="black" stroke="black" points="955.88,-291.5 965.88,-288 955.88,-284.5 955.88,-291.5"/>
 </g>
-<!-- 6145309312&#45;&gt;6145309536 -->
+<!-- 6098883808&#45;&gt;6098883584 -->
 <g id="edge15" class="edge">
-<title>6145309312&#45;&gt;6145309536</title>
-<path fill="none" stroke="black" d="M888.13,-234C940.9,-234 1008.51,-234 1067.38,-234"/>
-<polygon fill="black" stroke="black" points="1067.13,-237.5 1077.13,-234 1067.13,-230.5 1067.13,-237.5"/>
+<title>6098883808&#45;&gt;6098883584</title>
+<path fill="none" stroke="black" d="M893.7,-234C909.9,-234 927.37,-234 945.47,-234"/>
+<polygon fill="black" stroke="black" points="945.3,-237.5 955.3,-234 945.3,-230.5 945.3,-237.5"/>
 </g>
-<!-- 6145303264&#45;&gt;6144812496 -->
-<g id="edge13" class="edge">
-<title>6145303264&#45;&gt;6144812496</title>
-<path fill="none" stroke="black" d="M884.88,-180C940.67,-180 1014,-180 1075.99,-180"/>
-<polygon fill="black" stroke="black" points="1075.91,-183.5 1085.91,-180 1075.91,-176.5 1075.91,-183.5"/>
-</g>
-<!-- 6145301248&#45;&gt;6143213104 -->
-<g id="edge14" class="edge">
-<title>6145301248&#45;&gt;6143213104</title>
-<path fill="none" stroke="black" d="M886.38,-126C944.98,-126 1022.44,-126 1085.85,-126"/>
-<polygon fill="black" stroke="black" points="1085.6,-129.5 1095.6,-126 1085.6,-122.5 1085.6,-129.5"/>
-</g>
-<!-- 6145299792&#45;&gt;6143291856 -->
+<!-- 6095279888&#45;&gt;6095282128 -->
 <g id="edge11" class="edge">
-<title>6145299792&#45;&gt;6143291856</title>
-<path fill="none" stroke="black" d="M893.7,-72C909.9,-72 927.37,-72 945.47,-72"/>
-<polygon fill="black" stroke="black" points="945.3,-75.5 955.3,-72 945.3,-68.5 945.3,-75.5"/>
+<title>6095279888&#45;&gt;6095282128</title>
+<path fill="none" stroke="black" d="M884.88,-126C940.67,-126 1014,-126 1075.99,-126"/>
+<polygon fill="black" stroke="black" points="1075.91,-129.5 1085.91,-126 1075.91,-122.5 1075.91,-129.5"/>
 </g>
-<!-- 6145301920&#45;&gt;6144769104 -->
+<!-- 6098879888&#45;&gt;6098879776 -->
+<g id="edge12" class="edge">
+<title>6098879888&#45;&gt;6098879776</title>
+<path fill="none" stroke="black" d="M886.38,-180C944.98,-180 1022.44,-180 1085.85,-180"/>
+<polygon fill="black" stroke="black" points="1085.6,-183.5 1095.6,-180 1085.6,-176.5 1085.6,-183.5"/>
+</g>
+<!-- 6098885600&#45;&gt;6098885712 -->
 <g id="edge10" class="edge">
-<title>6145301920&#45;&gt;6144769104</title>
+<title>6098885600&#45;&gt;6098885712</title>
 <path fill="none" stroke="black" d="M921.33,-18C961.82,-18 1007.28,-18 1049.6,-18"/>
 <polygon fill="black" stroke="black" points="1049.35,-21.5 1059.35,-18 1049.35,-14.5 1049.35,-21.5"/>
 </g>
-<!-- 6145304720&#45;&gt;6145424560 -->
-<g id="edge22" class="edge">
-<title>6145304720&#45;&gt;6145424560</title>
-<path fill="none" stroke="black" d="M2061.73,-23C2164.88,-22.93 2378.8,-29.73 2550.66,-81 2563.51,-84.83 2576.94,-90.21 2589.21,-95.71"/>
-<polygon fill="black" stroke="black" points="2587.73,-98.89 2598.27,-99.91 2590.67,-92.53 2587.73,-98.89"/>
+<!-- 6099097584&#45;&gt;6099100272 -->
+<g id="edge14" class="edge">
+<title>6099097584&#45;&gt;6099100272</title>
+<path fill="none" stroke="black" d="M888.13,-72C939.92,-72 1006.01,-72 1064.09,-72"/>
+<polygon fill="black" stroke="black" points="1064.08,-75.5 1074.08,-72 1064.08,-68.5 1064.08,-75.5"/>
 </g>
-<!-- 6145302704&#45;&gt;6144813136 -->
-<g id="edge24" class="edge">
-<title>6145302704&#45;&gt;6144813136</title>
-<path fill="none" stroke="black" d="M1640.32,-139.68C1657.81,-143.53 1677.21,-147.8 1696.02,-151.94"/>
-<polygon fill="black" stroke="black" points="1695.01,-155.31 1705.53,-154.04 1696.52,-148.47 1695.01,-155.31"/>
-</g>
-<!-- 6145302704&#45;&gt;6145470128 -->
+<!-- 6095289856&#45;&gt;6098894336 -->
 <g id="edge27" class="edge">
-<title>6145302704&#45;&gt;6145470128</title>
-<path fill="none" stroke="black" d="M1669.83,-122.49C1684.45,-121.93 1699.4,-121.36 1713.53,-120.82"/>
-<polygon fill="black" stroke="black" points="1713.29,-124.33 1723.15,-120.45 1713.03,-117.33 1713.29,-124.33"/>
+<title>6095289856&#45;&gt;6098894336</title>
+<path fill="none" stroke="black" d="M1631.46,-114.27C1668.44,-106.13 1716.79,-95.48 1749.72,-88.23"/>
+<polygon fill="black" stroke="black" points="1750.19,-91.71 1759.21,-86.14 1748.69,-84.87 1750.19,-91.71"/>
 </g>
-<!-- 6145395408&#45;&gt;6145167952 -->
-<g id="edge25" class="edge">
-<title>6145395408&#45;&gt;6145167952</title>
-<path fill="none" stroke="black" d="M1646.61,-231.38C1680.75,-230.07 1720.76,-228.54 1749.33,-227.45"/>
-<polygon fill="black" stroke="black" points="1749.45,-230.94 1759.31,-227.06 1749.18,-223.95 1749.45,-230.94"/>
-</g>
-<!-- 6145304496&#45;&gt;6145167952 -->
+<!-- 6095277760&#45;&gt;6098881008 -->
 <g id="edge28" class="edge">
-<title>6145304496&#45;&gt;6145167952</title>
-<path fill="none" stroke="black" d="M1631.46,-191.73C1668.44,-199.87 1716.79,-210.52 1749.72,-217.77"/>
-<polygon fill="black" stroke="black" points="1748.69,-221.13 1759.21,-219.86 1750.19,-214.29 1748.69,-221.13"/>
+<title>6095277760&#45;&gt;6098881008</title>
+<path fill="none" stroke="black" d="M2060.91,-21.93C2166.54,-19.13 2388.84,-24.86 2550.66,-109 2573.76,-121.01 2595.71,-140.66 2611.41,-156.69"/>
+<polygon fill="black" stroke="black" points="2608.55,-158.76 2617.98,-163.59 2613.62,-153.93 2608.55,-158.76"/>
 </g>
-<!-- 6145283536&#45;&gt;6145424560 -->
-<g id="edge23" class="edge">
-<title>6145283536&#45;&gt;6145424560</title>
-<path fill="none" stroke="black" d="M2293.26,-78.08C2358,-83.57 2461.56,-93.16 2550.66,-105 2558.65,-106.06 2567.03,-107.3 2575.3,-108.6"/>
-<polygon fill="black" stroke="black" points="2574.51,-112.02 2584.94,-110.15 2575.62,-105.11 2574.51,-112.02"/>
+<!-- 6095278320&#45;&gt;6098894336 -->
+<g id="edge24" class="edge">
+<title>6095278320&#45;&gt;6098894336</title>
+<path fill="none" stroke="black" d="M1646.61,-74.62C1680.75,-75.93 1720.76,-77.46 1749.33,-78.55"/>
+<polygon fill="black" stroke="black" points="1749.18,-82.05 1759.31,-78.94 1749.45,-75.06 1749.18,-82.05"/>
 </g>
-<!-- 6145304048&#45;&gt;6145424560 -->
+<!-- 6095287056&#45;&gt;6099092320 -->
+<g id="edge25" class="edge">
+<title>6095287056&#45;&gt;6099092320</title>
+<path fill="none" stroke="black" d="M1669.83,-183.51C1684.45,-184.07 1699.4,-184.64 1713.53,-185.18"/>
+<polygon fill="black" stroke="black" points="1713.03,-188.67 1723.15,-185.55 1713.29,-181.67 1713.03,-188.67"/>
+</g>
+<!-- 6095287056&#45;&gt;6095289296 -->
+<g id="edge22" class="edge">
+<title>6095287056&#45;&gt;6095289296</title>
+<path fill="none" stroke="black" d="M1640.32,-166.32C1657.81,-162.47 1677.21,-158.2 1696.02,-154.06"/>
+<polygon fill="black" stroke="black" points="1696.52,-157.53 1705.53,-151.96 1695.01,-150.69 1696.52,-157.53"/>
+</g>
+<!-- 6095286048&#45;&gt;6098881008 -->
 <g id="edge26" class="edge">
-<title>6145304048&#45;&gt;6145424560</title>
-<path fill="none" stroke="black" d="M2488.49,-235.75C2507,-225.25 2530.89,-210.82 2550.66,-196 2571.46,-180.41 2593.06,-160.59 2609.18,-144.96"/>
-<polygon fill="black" stroke="black" points="2611.31,-147.78 2616,-138.27 2606.41,-142.78 2611.31,-147.78"/>
+<title>6095286048&#45;&gt;6098881008</title>
+<path fill="none" stroke="black" d="M2292.65,-226.22C2357.33,-219.99 2461.25,-209.3 2550.66,-197 2558.64,-195.9 2567.03,-194.64 2575.29,-193.33"/>
+<polygon fill="black" stroke="black" points="2575.62,-196.83 2584.93,-191.77 2574.5,-189.92 2575.62,-196.83"/>
 </g>
-<!-- 6145302144&#45;&gt;6145424560 -->
-<g id="edge33" class="edge">
-<title>6145302144&#45;&gt;6145424560</title>
-<path fill="none" stroke="black" d="M2094.07,-119C2226.4,-119 2464.37,-119 2575.15,-119"/>
-<polygon fill="black" stroke="black" points="2574.91,-122.5 2584.91,-119 2574.91,-115.5 2574.91,-122.5"/>
+<!-- 6095280000&#45;&gt;6098881008 -->
+<g id="edge23" class="edge">
+<title>6095280000&#45;&gt;6098881008</title>
+<path fill="none" stroke="black" d="M2499.71,-262.61C2515.94,-256.39 2534.52,-248.57 2550.66,-240 2568.23,-230.67 2586.65,-218.52 2601.76,-207.83"/>
+<polygon fill="black" stroke="black" points="2603.4,-210.96 2609.48,-202.29 2599.32,-205.28 2603.4,-210.96"/>
 </g>
-<!-- 6145458480&#45;&gt;6145306736 -->
-<g id="edge36" class="edge">
-<title>6145458480&#45;&gt;6145306736</title>
-<path fill="none" stroke="black" d="M2923.87,-127.95C2936.13,-129.13 2948.85,-130.34 2961.57,-131.56"/>
-<polygon fill="black" stroke="black" points="2960.94,-135.01 2971.22,-132.48 2961.6,-128.04 2960.94,-135.01"/>
-</g>
-<!-- 6145458480&#45;&gt;6145295536 -->
+<!-- 6099098480&#45;&gt;6098887280 -->
 <g id="edge34" class="edge">
-<title>6145458480&#45;&gt;6145295536</title>
-<path fill="none" stroke="black" d="M2932.42,-113.52C3030.03,-108.29 3174.65,-100.54 3261.12,-95.91"/>
-<polygon fill="black" stroke="black" points="3261.09,-99.42 3270.89,-95.39 3260.72,-92.43 3261.09,-99.42"/>
+<title>6099098480&#45;&gt;6098887280</title>
+<path fill="none" stroke="black" d="M2923.87,-191.95C2936.13,-193.13 2948.85,-194.34 2961.57,-195.56"/>
+<polygon fill="black" stroke="black" points="2960.94,-199.01 2971.22,-196.48 2961.6,-192.04 2960.94,-199.01"/>
 </g>
-<!-- 6145301360&#45;&gt;6143292048 -->
-<g id="edge35" class="edge">
-<title>6145301360&#45;&gt;6143292048</title>
-<path fill="none" stroke="black" d="M2094.39,-223C2102.3,-223 2110.35,-223 2118.36,-223"/>
-<polygon fill="black" stroke="black" points="2118.15,-226.5 2128.15,-223 2118.15,-219.5 2118.15,-226.5"/>
-</g>
-<!-- 6145301360&#45;&gt;6145468784 -->
+<!-- 6099098480&#45;&gt;6099093440 -->
 <g id="edge37" class="edge">
-<title>6145301360&#45;&gt;6145468784</title>
-<path fill="none" stroke="black" d="M2060.28,-208.81C2089.04,-201.99 2123.78,-193.76 2154.18,-186.55"/>
-<polygon fill="black" stroke="black" points="2154.77,-190 2163.69,-184.29 2153.16,-183.19 2154.77,-190"/>
+<title>6099098480&#45;&gt;6099093440</title>
+<path fill="none" stroke="black" d="M2932.42,-177.52C3030.03,-172.29 3174.65,-164.54 3261.12,-159.91"/>
+<polygon fill="black" stroke="black" points="3261.09,-163.42 3270.89,-159.39 3260.72,-156.43 3261.09,-163.42"/>
 </g>
-<!-- 6145303488&#45;&gt;6144865152 -->
+<!-- 6098881456&#45;&gt;6098881008 -->
+<g id="edge33" class="edge">
+<title>6098881456&#45;&gt;6098881008</title>
+<path fill="none" stroke="black" d="M2094.07,-183C2226.4,-183 2464.37,-183 2575.15,-183"/>
+<polygon fill="black" stroke="black" points="2574.91,-186.5 2584.91,-183 2574.91,-179.5 2574.91,-186.5"/>
+</g>
+<!-- 6098879440&#45;&gt;6146773232 -->
+<g id="edge36" class="edge">
+<title>6098879440&#45;&gt;6146773232</title>
+<path fill="none" stroke="black" d="M2094.39,-82C2114.17,-82 2134.77,-82 2153.72,-82"/>
+<polygon fill="black" stroke="black" points="2153.46,-85.5 2163.46,-82 2153.46,-78.5 2153.46,-85.5"/>
+</g>
+<!-- 6098879440&#45;&gt;6098883024 -->
+<g id="edge35" class="edge">
+<title>6098879440&#45;&gt;6098883024</title>
+<path fill="none" stroke="black" d="M2060.28,-96.19C2084.38,-101.9 2112.69,-108.61 2139.12,-114.88"/>
+<polygon fill="black" stroke="black" points="2138.3,-118.28 2148.84,-117.19 2139.92,-111.47 2138.3,-118.28"/>
+</g>
+<!-- 6098887504&#45;&gt;6098886944 -->
 <g id="edge43" class="edge">
-<title>6145303488&#45;&gt;6144865152</title>
-<path fill="none" stroke="black" d="M5917.08,-119C5925.15,-119 5933.24,-119 5941.11,-119"/>
-<polygon fill="black" stroke="black" points="5940.97,-122.5 5950.97,-119 5940.97,-115.5 5940.97,-122.5"/>
+<title>6098887504&#45;&gt;6098886944</title>
+<path fill="none" stroke="black" d="M3421.72,-209.68C3429.6,-209.65 3437.74,-209.62 3446.01,-209.59"/>
+<polygon fill="black" stroke="black" points="3445.85,-213.09 3455.84,-209.56 3445.83,-206.09 3445.85,-213.09"/>
 </g>
-<!-- 6145307072&#45;&gt;6145307296 -->
+<!-- 6095289744&#45;&gt;6095282576 -->
 <g id="edge44" class="edge">
-<title>6145307072&#45;&gt;6145307296</title>
-<path fill="none" stroke="black" d="M3421.72,-145.68C3429.6,-145.65 3437.74,-145.62 3446.01,-145.59"/>
-<polygon fill="black" stroke="black" points="3445.85,-149.09 3455.84,-145.56 3445.83,-142.09 3445.85,-149.09"/>
+<title>6095289744&#45;&gt;6095282576</title>
+<path fill="none" stroke="black" d="M5917.08,-183C5925.15,-183 5933.24,-183 5941.11,-183"/>
+<polygon fill="black" stroke="black" points="5940.97,-186.5 5950.97,-183 5940.97,-179.5 5940.97,-186.5"/>
 </g>
-<!-- 6145306064&#45;&gt;6145424560 -->
+<!-- 6098891760&#45;&gt;6098881008 -->
 <g id="edge42" class="edge">
-<title>6145306064&#45;&gt;6145424560</title>
-<path fill="none" stroke="black" d="M2511.42,-154C2531.55,-148.29 2554.62,-141.76 2575.33,-135.89"/>
-<polygon fill="black" stroke="black" points="2576.11,-139.3 2584.78,-133.21 2574.2,-132.57 2576.11,-139.3"/>
+<title>6098891760&#45;&gt;6098881008</title>
+<path fill="none" stroke="black" d="M2513.82,-150.74C2533.34,-155.94 2555.37,-161.81 2575.23,-167.1"/>
+<polygon fill="black" stroke="black" points="2574.3,-170.48 2584.87,-169.67 2576.11,-163.71 2574.3,-170.48"/>
 </g>
-<!-- 6145298336&#45;&gt;6145379536 -->
+<!-- 6098881904&#45;&gt;6098881680 -->
 <g id="edge47" class="edge">
-<title>6145298336&#45;&gt;6145379536</title>
-<path fill="none" stroke="black" d="M3961.31,-145C3969,-145 3977.04,-145 3985.33,-145"/>
-<polygon fill="black" stroke="black" points="3985.26,-148.5 3995.26,-145 3985.26,-141.5 3985.26,-148.5"/>
+<title>6098881904&#45;&gt;6098881680</title>
+<path fill="none" stroke="black" d="M3961.31,-209C3969,-209 3977.04,-209 3985.33,-209"/>
+<polygon fill="black" stroke="black" points="3985.26,-212.5 3995.26,-209 3985.26,-205.5 3985.26,-212.5"/>
 </g>
-<!-- 6145302368&#45;&gt;6143570768 -->
+<!-- 6098888736&#45;&gt;6098889520 -->
 <g id="edge49" class="edge">
-<title>6145302368&#45;&gt;6143570768</title>
-<path fill="none" stroke="black" d="M4696.36,-145C4704.07,-145 4712.06,-145 4720.23,-145"/>
-<polygon fill="black" stroke="black" points="4719.95,-148.5 4729.95,-145 4719.95,-141.5 4719.95,-148.5"/>
+<title>6098888736&#45;&gt;6098889520</title>
+<path fill="none" stroke="black" d="M4696.36,-209C4704.07,-209 4712.06,-209 4720.23,-209"/>
+<polygon fill="black" stroke="black" points="4719.95,-212.5 4729.95,-209 4719.95,-205.5 4719.95,-212.5"/>
 </g>
-<!-- 6145300240&#45;&gt;6145020256 -->
+<!-- 6098884368&#45;&gt;6098884144 -->
 <g id="edge51" class="edge">
-<title>6145300240&#45;&gt;6145020256</title>
-<path fill="none" stroke="black" d="M5314,-144.7C5321.79,-144.67 5329.84,-144.65 5338.05,-144.62"/>
-<polygon fill="black" stroke="black" points="5337.83,-148.12 5347.82,-144.58 5337.81,-141.12 5337.83,-148.12"/>
+<title>6098884368&#45;&gt;6098884144</title>
+<path fill="none" stroke="black" d="M5314,-208.7C5321.79,-208.67 5329.84,-208.65 5338.05,-208.62"/>
+<polygon fill="black" stroke="black" points="5337.83,-212.12 5347.82,-208.58 5337.81,-205.12 5337.83,-212.12"/>
 </g>
 </g>
 </svg>

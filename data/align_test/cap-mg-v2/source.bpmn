@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="http://www.example.com/bpmn">
+  <process id="CAPDiagnosticTesting" name="Diagnostic testing for community-acquired pneumonia" isExecutable="false">
+    <startEvent id="Presentation" name="Patient presents to the emergency department with symptoms of CAP"/>
+    <parallelGateway id="DiagnosticSplit"/>
+    <task id="ChestXray" name="Obtain a chest x-ray to confirm the diagnosis of CAP"/>
+    <exclusiveGateway id="SepsisCheck" name="Check for sepsis onset"/>
+    <task id="MarkSepsis" name="Mark: sepsis onset"/>
+    <task id="AwaitXray" name="Wait for results of the chest x-ray"/>
+    <exclusiveGateway id="SepsisJoin" name="Antibiotic timing by sepsis status"/>
+    <task id="Antibiotics" name="Give antibiotics"/>
+
+    <exclusiveGateway id="AdmissionCheck" name="Is the patient admitted to hospital?"/>
+    <parallelGateway id="InpatientSplit"/>
+    <task id="RoutineWorkup" name="Measure oxygen saturation and obtain routine blood work: CBC, electrolytes, and renal function tests"/>
+    <exclusiveGateway id="CRBCheck" name="Does the patient meet more than 2 CRB-65 criteria?"/>
+    <task id="ExtendedWorkup" name="Consider blood gases, lactate, liver enzyme and liver function tests"/>
+    <exclusiveGateway id="CRBJoin" name="Additional testing by CRB-65 criteria"/>
+    <exclusiveGateway id="SampleCheck" name="Is it possible to obtain an adequate sputum sample?"/>
+    <task id="ConsiderCulture" name="Consider a sputum culture"/>
+    <exclusiveGateway id="CultureCheck" name="Is a sputum culture obtained?"/>
+    <task id="GramStain" name="Consider Gram staining"/>
+    <exclusiveGateway id="CultureJoin" name="Gram staining by sputum culture status"/>
+    <exclusiveGateway id="SampleJoin" name="Sputum testing by sample availability"/>
+    <parallelGateway id="InpatientJoin"/>
+    <exclusiveGateway id="AdmissionJoin" name="Inpatient workup by admission status"/>
+
+    <exclusiveGateway id="BloodCheck" name="Does the patient meet more than 2 SIRS criteria or require ICU admission?">
+      <documentation>SIRS criteria: temperature below 36°C or above 38°C; heart rate above 90 bpm; respiratory rate above 20 breaths/min or PaCO2 below 32 mmHg; white blood cell count above 12,000 or below 4,000 cells/mm3 or more than 10% bands.</documentation>
+    </exclusiveGateway>
+    <task id="BloodCultures" name="Obtain blood cultures"/>
+    <exclusiveGateway id="BloodJoin" name="Blood cultures by SIRS criteria or ICU requirement"/>
+    <exclusiveGateway id="AntigenCheck" name="High severity, inpatient under a Public Health Ontario enhanced Legionella surveillance directive, no response to drug therapy after 48–72 hours, or inpatient during peak season (mid-June to early October)?"/>
+    <task id="UrineAntigen" name="Perform urine antigen testing"/>
+    <exclusiveGateway id="AntigenJoin" name="Urine antigen testing by indication"/>
+    <exclusiveGateway id="IntubationCheck" name="Is the patient intubated?"/>
+    <task id="LegionellaPCR" name="Consider PCR testing for Legionella"/>
+    <exclusiveGateway id="IntubationJoin" name="Legionella PCR by intubation status"/>
+    <parallelGateway id="DiagnosticJoin"/>
+    <endEvent id="End"/>
+
+    <sequenceFlow id="F01" sourceRef="Presentation" targetRef="DiagnosticSplit"/>
+    <sequenceFlow id="F02" sourceRef="DiagnosticSplit" targetRef="ChestXray"/>
+    <sequenceFlow id="F03" sourceRef="ChestXray" targetRef="DiagnosticJoin"/>
+    <sequenceFlow id="F04" sourceRef="DiagnosticSplit" targetRef="SepsisCheck"/>
+    <sequenceFlow id="F05" name="Sepsis onset" sourceRef="SepsisCheck" targetRef="MarkSepsis"/>
+    <sequenceFlow id="F06" name="No sepsis" sourceRef="SepsisCheck" targetRef="AwaitXray"/>
+    <sequenceFlow id="F07" sourceRef="MarkSepsis" targetRef="SepsisJoin"/>
+    <sequenceFlow id="F08" sourceRef="AwaitXray" targetRef="SepsisJoin"/>
+    <sequenceFlow id="F09" sourceRef="SepsisJoin" targetRef="Antibiotics"/>
+    <sequenceFlow id="F10" sourceRef="Antibiotics" targetRef="DiagnosticJoin"/>
+
+    <sequenceFlow id="F11" sourceRef="DiagnosticSplit" targetRef="AdmissionCheck"/>
+    <sequenceFlow id="F12" name="Yes" sourceRef="AdmissionCheck" targetRef="InpatientSplit"/>
+    <sequenceFlow id="F13" name="No" sourceRef="AdmissionCheck" targetRef="AdmissionJoin"/>
+    <sequenceFlow id="F14" sourceRef="InpatientSplit" targetRef="RoutineWorkup"/>
+    <sequenceFlow id="F15" sourceRef="RoutineWorkup" targetRef="InpatientJoin"/>
+    <sequenceFlow id="F16" sourceRef="InpatientSplit" targetRef="CRBCheck"/>
+    <sequenceFlow id="F17" name="Yes" sourceRef="CRBCheck" targetRef="ExtendedWorkup"/>
+    <sequenceFlow id="F18" name="No" sourceRef="CRBCheck" targetRef="CRBJoin"/>
+    <sequenceFlow id="F19" sourceRef="ExtendedWorkup" targetRef="CRBJoin"/>
+    <sequenceFlow id="F20" sourceRef="CRBJoin" targetRef="InpatientJoin"/>
+    <sequenceFlow id="F21" sourceRef="InpatientSplit" targetRef="SampleCheck"/>
+    <sequenceFlow id="F22" name="Yes" sourceRef="SampleCheck" targetRef="ConsiderCulture"/>
+    <sequenceFlow id="F23" name="No" sourceRef="SampleCheck" targetRef="SampleJoin"/>
+    <sequenceFlow id="F24" sourceRef="ConsiderCulture" targetRef="CultureCheck"/>
+    <sequenceFlow id="F25" name="Yes" sourceRef="CultureCheck" targetRef="GramStain"/>
+    <sequenceFlow id="F26" name="No" sourceRef="CultureCheck" targetRef="CultureJoin"/>
+    <sequenceFlow id="F27" sourceRef="GramStain" targetRef="CultureJoin"/>
+    <sequenceFlow id="F28" sourceRef="CultureJoin" targetRef="SampleJoin"/>
+    <sequenceFlow id="F29" sourceRef="SampleJoin" targetRef="InpatientJoin"/>
+    <sequenceFlow id="F30" sourceRef="InpatientJoin" targetRef="AdmissionJoin"/>
+    <sequenceFlow id="F31" sourceRef="AdmissionJoin" targetRef="DiagnosticJoin"/>
+
+    <sequenceFlow id="F32" sourceRef="DiagnosticSplit" targetRef="BloodCheck"/>
+    <sequenceFlow id="F33" name="Yes" sourceRef="BloodCheck" targetRef="BloodCultures"/>
+    <sequenceFlow id="F34" name="No" sourceRef="BloodCheck" targetRef="BloodJoin"/>
+    <sequenceFlow id="F35" sourceRef="BloodCultures" targetRef="BloodJoin"/>
+    <sequenceFlow id="F36" sourceRef="BloodJoin" targetRef="DiagnosticJoin"/>
+    <sequenceFlow id="F37" sourceRef="DiagnosticSplit" targetRef="AntigenCheck"/>
+    <sequenceFlow id="F38" name="At least one indication" sourceRef="AntigenCheck" targetRef="UrineAntigen"/>
+    <sequenceFlow id="F39" name="No indication" sourceRef="AntigenCheck" targetRef="AntigenJoin"/>
+    <sequenceFlow id="F40" sourceRef="UrineAntigen" targetRef="AntigenJoin"/>
+    <sequenceFlow id="F41" sourceRef="AntigenJoin" targetRef="DiagnosticJoin"/>
+    <sequenceFlow id="F42" sourceRef="DiagnosticSplit" targetRef="IntubationCheck"/>
+    <sequenceFlow id="F43" name="Yes" sourceRef="IntubationCheck" targetRef="LegionellaPCR"/>
+    <sequenceFlow id="F44" name="No" sourceRef="IntubationCheck" targetRef="IntubationJoin"/>
+    <sequenceFlow id="F45" sourceRef="LegionellaPCR" targetRef="IntubationJoin"/>
+    <sequenceFlow id="F46" sourceRef="IntubationJoin" targetRef="DiagnosticJoin"/>
+    <sequenceFlow id="F47" sourceRef="DiagnosticJoin" targetRef="End"/>
+  </process>
+</definitions>

@@ -5,34 +5,14 @@
       <text></text>
     </name>
     <page id="n0">
-      <place id="ent_Gateway_0k80b0l">
+      <place id="ent_Gateway_0dhp7yv">
         <name>
-          <text>ent_Gateway_0k80b0l</text>
+          <text>ent_Gateway_0dhp7yv</text>
         </name>
       </place>
-      <place id="exi_Gateway_1078buc">
+      <place id="Flow_0w02as7">
         <name>
-          <text>exi_Gateway_1078buc</text>
-        </name>
-      </place>
-      <place id="ent__84936A37-661C-435C-A4A9-BA815D74BE3F">
-        <name>
-          <text>ent__84936A37-661C-435C-A4A9-BA815D74BE3F</text>
-        </name>
-      </place>
-      <place id="ent_Gateway_08z0q3a">
-        <name>
-          <text>ent_Gateway_08z0q3a</text>
-        </name>
-      </place>
-      <place id="ent_T_Labs">
-        <name>
-          <text>ent_T_Labs</text>
-        </name>
-      </place>
-      <place id="exi_Gateway_0fxfg1i">
-        <name>
-          <text>exi_Gateway_0fxfg1i</text>
+          <text>Flow_0w02as7</text>
         </name>
       </place>
       <place id="Flow_1iiynpu">
@@ -40,14 +20,49 @@
           <text>Flow_1iiynpu</text>
         </name>
       </place>
+      <place id="exi_Gateway_0fxfg1i">
+        <name>
+          <text>exi_Gateway_0fxfg1i</text>
+        </name>
+      </place>
       <place id="F9">
         <name>
           <text>F9</text>
         </name>
       </place>
-      <place id="ent_Gateway_0h1qfus">
+      <place id="ent_Gateway_0xdpgkt">
         <name>
-          <text>ent_Gateway_0h1qfus</text>
+          <text>ent_Gateway_0xdpgkt</text>
+        </name>
+      </place>
+      <place id="exi_Gateway_0rftpko">
+        <name>
+          <text>exi_Gateway_0rftpko</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_08z0q3a">
+        <name>
+          <text>ent_Gateway_08z0q3a</text>
+        </name>
+      </place>
+      <place id="ent_T_Monitor">
+        <name>
+          <text>ent_T_Monitor</text>
+        </name>
+      </place>
+      <place id="ent__84936A37-661C-435C-A4A9-BA815D74BE3F">
+        <name>
+          <text>ent__84936A37-661C-435C-A4A9-BA815D74BE3F</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_0k80b0l">
+        <name>
+          <text>ent_Gateway_0k80b0l</text>
+        </name>
+      </place>
+      <place id="exi_XG_RiskGroup">
+        <name>
+          <text>exi_XG_RiskGroup</text>
         </name>
       </place>
       <place id="sink">
@@ -55,14 +70,14 @@
           <text>sink</text>
         </name>
       </place>
-      <place id="ent_Gateway_0dhp7yv">
+      <place id="exi_XG_Echo">
         <name>
-          <text>ent_Gateway_0dhp7yv</text>
+          <text>exi_XG_Echo</text>
         </name>
       </place>
-      <place id="exi_Gateway_1ka7c91">
+      <place id="ent_T_Labs">
         <name>
-          <text>exi_Gateway_1ka7c91</text>
+          <text>ent_T_Labs</text>
         </name>
       </place>
       <place id="source">
@@ -73,9 +88,14 @@
           <text>1</text>
         </initialMarking>
       </place>
-      <place id="ent_Gateway_0xdpgkt">
+      <place id="ent_T_Low_Followup">
         <name>
-          <text>ent_Gateway_0xdpgkt</text>
+          <text>ent_T_Low_Followup</text>
+        </name>
+      </place>
+      <place id="ent_Gateway_0h1qfus">
+        <name>
+          <text>ent_Gateway_0h1qfus</text>
         </name>
       </place>
       <place id="ent__BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC">
@@ -83,166 +103,46 @@
           <text>ent__BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC</text>
         </name>
       </place>
-      <place id="exi_XG_RiskGroup">
-        <name>
-          <text>exi_XG_RiskGroup</text>
-        </name>
-      </place>
-      <place id="exi_XG_Echo">
-        <name>
-          <text>exi_XG_Echo</text>
-        </name>
-      </place>
-      <place id="exi_Gateway_0rftpko">
-        <name>
-          <text>exi_Gateway_0rftpko</text>
-        </name>
-      </place>
-      <place id="ent_T_Monitor">
-        <name>
-          <text>ent_T_Monitor</text>
-        </name>
-      </place>
-      <place id="Flow_0w02as7">
-        <name>
-          <text>Flow_0w02as7</text>
-        </name>
-      </place>
-      <place id="ent_T_Low_Followup">
-        <name>
-          <text>ent_T_Low_Followup</text>
-        </name>
-      </place>
       <place id="F19">
         <name>
           <text>F19</text>
         </name>
       </place>
-      <transition id="Gateway_0xdpgkt">
+      <place id="exi_Gateway_1ka7c91">
         <name>
-          <text>Gateway_0xdpgkt</text>
+          <text>exi_Gateway_1ka7c91</text>
         </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="36ab5678-59d5-43d7-8d05-8823e6a07a6c"/>
-      </transition>
-      <transition id="9a339174-9fa9-42f1-b4f8-b124abee3bde">
+      </place>
+      <place id="exi_Gateway_1078buc">
         <name>
-          <text>9a339174-9fa9-42f1-b4f8-b124abee3bde</text>
+          <text>exi_Gateway_1078buc</text>
         </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0db17ebd-1ab0-4ad9-a33f-e17f531e2500"/>
-      </transition>
-      <transition id="_BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC">
+      </place>
+      <transition id="2a4bfa10-7548-4f0c-845c-6068393dd9ce">
         <name>
-          <text>Discharge home</text>
+          <text>2a4bfa10-7548-4f0c-845c-6068393dd9ce</text>
         </name>
-      </transition>
-      <transition id="sfl_Flow_1knq1du">
-        <name>
-          <text>sfl_Flow_1knq1du</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="af0c21e0-d964-4be4-9153-dcddee4b1512"/>
-      </transition>
-      <transition id="a8cd17b0-0f2d-4196-ba11-6fa950ee7e14">
-        <name>
-          <text>a8cd17b0-0f2d-4196-ba11-6fa950ee7e14</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ea0ce57d-db21-4472-beea-0afab2c71ccd"/>
-      </transition>
-      <transition id="sfl__ADD54B97-70F2-44E7-A9CE-7463BE94D504">
-        <name>
-          <text>sfl__ADD54B97-70F2-44E7-A9CE-7463BE94D504</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fa360489-d8bc-4385-b7d8-ac0c57c836f7"/>
-      </transition>
-      <transition id="T_Avg_AdmitInpatient">
-        <name>
-          <text>Admit to inpatient unit (normal nurse-to-patient staffing)</text>
-        </name>
-      </transition>
-      <transition id="_BEB390D8-2407-46FF-BDDE-66FE45EC9373">
-        <name>
-          <text>Treat in ED</text>
-        </name>
-      </transition>
-      <transition id="T_Low_Followup">
-        <name>
-          <text>Arrange follow-up with primary care within days</text>
-        </name>
-      </transition>
-      <transition id="Activity_1gjswtq">
-        <name>
-          <text>Treat in outpatient settings</text>
-        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0cd1eddc-5100-4b0e-b802-33b8a492b0f8"/>
       </transition>
       <transition id="T_High_Ventilation">
         <name>
           <text>noninvasive ventilation</text>
         </name>
       </transition>
-      <transition id="T_High_TransferICU">
-        <name>
-          <text>Transfer to ICU (high nurse-to-patient staffing)</text>
-        </name>
-      </transition>
-      <transition id="T_Labs">
-        <name>
-          <text>Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination</text>
-        </name>
-      </transition>
-      <transition id="e7dd5edc-be8f-4114-8500-5e0d84391f0d">
-        <name>
-          <text>e7dd5edc-be8f-4114-8500-5e0d84391f0d</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="680e90c0-ece5-4ae6-9071-50651ecfef70"/>
-      </transition>
-      <transition id="sfl_Flow_1qd7jod">
-        <name>
-          <text>sfl_Flow_1qd7jod</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="47b060f0-5fa2-44ab-9370-5ea49f4c82ff"/>
-      </transition>
-      <transition id="sfl_Flow_0jx5ela">
-        <name>
-          <text>sfl_Flow_0jx5ela</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="50c5dc6c-eb71-4645-8fbf-d282b8346bdf"/>
-      </transition>
       <transition id="Gateway_0h1qfus">
         <name>
           <text>Gateway_0h1qfus</text>
         </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f65a7904-8b2e-4f3b-bf47-ab3670b825f5"/>
-      </transition>
-      <transition id="sfl_Flow_0kktab9">
-        <name>
-          <text>sfl_Flow_0kktab9</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="caf6203a-31b1-4270-95b7-a374078f2691"/>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="005996b4-f7fa-43ec-85cb-46960261498b"/>
       </transition>
       <transition id="T_Echo">
         <name>
           <text>Echocardiogram</text>
         </name>
       </transition>
-      <transition id="sfl_Flow_0qq9984">
+      <transition id="_BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC">
         <name>
-          <text>sfl_Flow_0qq9984</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a930c1db-e623-462e-8859-4c6a5caaed7b"/>
-      </transition>
-      <transition id="T_RiskAssessment">
-        <name>
-          <text>Risk assessment / stratification</text>
-        </name>
-      </transition>
-      <transition id="Gateway_0dhp7yv">
-        <name>
-          <text>Gateway_0dhp7yv</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9e66d88f-a759-4caf-abf5-aa2b57f951cf"/>
-      </transition>
-      <transition id="T_Monitor">
-        <name>
-          <text>Monitor heart rate, blood pressure, oxygen saturation until stabilized</text>
+          <text>Discharge home</text>
         </name>
       </transition>
       <transition id="Activity_0gxp8k2">
@@ -250,62 +150,162 @@
           <text>invasive ventilation</text>
         </name>
       </transition>
-      <arc id="5403717632" source="ent_Gateway_0h1qfus" target="Gateway_0h1qfus"/>
-      <arc id="5403799552" source="9a339174-9fa9-42f1-b4f8-b124abee3bde" target="ent_Gateway_0xdpgkt"/>
-      <arc id="5403788800" source="exi_Gateway_0fxfg1i" target="sfl_Flow_0kktab9"/>
-      <arc id="5403795968" source="sfl_Flow_0jx5ela" target="ent_Gateway_0k80b0l"/>
-      <arc id="5403803136" source="a8cd17b0-0f2d-4196-ba11-6fa950ee7e14" target="ent_T_Monitor"/>
-      <arc id="5403762192" source="exi_Gateway_0fxfg1i" target="sfl_Flow_0qq9984"/>
-      <arc id="5403836944" source="ent_Gateway_0k80b0l" target="e7dd5edc-be8f-4114-8500-5e0d84391f0d"/>
-      <arc id="5403802128" source="T_Labs" target="F9"/>
-      <arc id="5403718192" source="ent_Gateway_0dhp7yv" target="Gateway_0dhp7yv"/>
-      <arc id="5403800112" source="T_Monitor" target="F19"/>
-      <arc id="5403801680" source="Gateway_0h1qfus" target="ent_T_Low_Followup"/>
-      <arc id="5403836496" source="exi_Gateway_1ka7c91" target="_BEB390D8-2407-46FF-BDDE-66FE45EC9373"/>
-      <arc id="5403710576" source="ent_Gateway_0xdpgkt" target="Gateway_0xdpgkt"/>
-      <arc id="5403803248" source="a8cd17b0-0f2d-4196-ba11-6fa950ee7e14" target="exi_XG_Echo"/>
-      <arc id="5403799664" source="sfl__ADD54B97-70F2-44E7-A9CE-7463BE94D504" target="ent__84936A37-661C-435C-A4A9-BA815D74BE3F"/>
-      <arc id="5403837056" source="exi_Gateway_0rftpko" target="Activity_0gxp8k2"/>
-      <arc id="5403802240" source="Activity_1gjswtq" target="ent_Gateway_0h1qfus"/>
-      <arc id="5403719312" source="ent__BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC" target="_BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC"/>
-      <arc id="5403757712" source="exi_XG_RiskGroup" target="sfl_Flow_1knq1du"/>
-      <arc id="5403707552" source="source" target="a8cd17b0-0f2d-4196-ba11-6fa950ee7e14"/>
-      <arc id="5403800224" source="sfl_Flow_1qd7jod" target="exi_Gateway_0fxfg1i"/>
-      <arc id="5403796640" source="sfl_Flow_0qq9984" target="ent_Gateway_08z0q3a"/>
-      <arc id="5403793056" source="exi_XG_Echo" target="sfl__ADD54B97-70F2-44E7-A9CE-7463BE94D504"/>
-      <arc id="5403836608" source="exi_Gateway_1078buc" target="T_High_TransferICU"/>
-      <arc id="5403801792" source="Gateway_0h1qfus" target="ent__BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC"/>
-      <arc id="5401859296" source="ent_T_Monitor" target="T_Monitor"/>
-      <arc id="5402167008" source="ent_T_Labs" target="T_Labs"/>
-      <arc id="5403713264" source="ent_T_Low_Followup" target="T_Low_Followup"/>
-      <arc id="5403802352" source="e7dd5edc-be8f-4114-8500-5e0d84391f0d" target="ent_Gateway_0xdpgkt"/>
-      <arc id="5403800336" source="sfl_Flow_1qd7jod" target="exi_Gateway_1078buc"/>
-      <arc id="5403802912" source="Gateway_0xdpgkt" target="sink"/>
-      <arc id="5403837728" source="ent_Gateway_08z0q3a" target="e7dd5edc-be8f-4114-8500-5e0d84391f0d"/>
-      <arc id="5403792160" source="Flow_0w02as7" target="9a339174-9fa9-42f1-b4f8-b124abee3bde"/>
-      <arc id="5403836720" source="exi_Gateway_0rftpko" target="T_High_Ventilation"/>
-      <arc id="5403800896" source="T_Avg_AdmitInpatient" target="ent_Gateway_0xdpgkt"/>
-      <arc id="5403802800" source="_BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC" target="Flow_0w02as7"/>
-      <arc id="5403799888" source="Gateway_0dhp7yv" target="ent_Gateway_08z0q3a"/>
-      <arc id="5403803472" source="sfl_Flow_0kktab9" target="exi_Gateway_0rftpko"/>
-      <arc id="5403720544" source="Flow_1iiynpu" target="9a339174-9fa9-42f1-b4f8-b124abee3bde"/>
-      <arc id="5403837504" source="F19" target="T_RiskAssessment"/>
-      <arc id="5403837280" source="F9" target="T_RiskAssessment"/>
-      <arc id="5403800448" source="T_High_Ventilation" target="ent_Gateway_0dhp7yv"/>
-      <arc id="5403837840" source="exi_XG_Echo" target="T_Echo"/>
-      <arc id="5403803024" source="a8cd17b0-0f2d-4196-ba11-6fa950ee7e14" target="ent_T_Labs"/>
-      <arc id="5403837616" source="exi_XG_RiskGroup" target="T_Avg_AdmitInpatient"/>
-      <arc id="5403794848" source="T_Low_Followup" target="Flow_1iiynpu"/>
-      <arc id="5403836832" source="exi_Gateway_1ka7c91" target="Activity_1gjswtq"/>
-      <arc id="5403791264" source="exi_XG_RiskGroup" target="sfl_Flow_1qd7jod"/>
-      <arc id="5403801008" source="_BEB390D8-2407-46FF-BDDE-66FE45EC9373" target="ent_Gateway_0h1qfus"/>
-      <arc id="5403800000" source="T_Echo" target="ent__84936A37-661C-435C-A4A9-BA815D74BE3F"/>
-      <arc id="5403837392" source="ent__84936A37-661C-435C-A4A9-BA815D74BE3F" target="T_RiskAssessment"/>
-      <arc id="5403802576" source="T_RiskAssessment" target="exi_XG_RiskGroup"/>
-      <arc id="5403798992" source="T_High_TransferICU" target="ent_Gateway_0k80b0l"/>
-      <arc id="5403801568" source="Activity_0gxp8k2" target="ent_Gateway_0dhp7yv"/>
-      <arc id="5403757040" source="exi_Gateway_1078buc" target="sfl_Flow_0jx5ela"/>
-      <arc id="5403800560" source="sfl_Flow_1knq1du" target="exi_Gateway_1ka7c91"/>
+      <transition id="sfl_Flow_0kktab9">
+        <name>
+          <text>sfl_Flow_0kktab9</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0bbacf9a-8c31-4ddf-8b78-ded2fceb896f"/>
+      </transition>
+      <transition id="Gateway_0xdpgkt">
+        <name>
+          <text>Gateway_0xdpgkt</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="96811ba1-9ee7-4020-9444-15cd0b374023"/>
+      </transition>
+      <transition id="897a4c82-29e4-47f4-89ea-14fa29a2fc6d">
+        <name>
+          <text>897a4c82-29e4-47f4-89ea-14fa29a2fc6d</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a495c378-643f-4db8-b208-43b72c43f732"/>
+      </transition>
+      <transition id="Activity_1gjswtq">
+        <name>
+          <text>Treat in outpatient settings</text>
+        </name>
+      </transition>
+      <transition id="_BEB390D8-2407-46FF-BDDE-66FE45EC9373">
+        <name>
+          <text>Treat in ED</text>
+        </name>
+      </transition>
+      <transition id="sfl_Flow_0jx5ela">
+        <name>
+          <text>sfl_Flow_0jx5ela</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2dbd43e4-5cd6-409e-8e71-160053a3c44e"/>
+      </transition>
+      <transition id="T_RiskAssessment">
+        <name>
+          <text>Risk assessment / stratification</text>
+        </name>
+      </transition>
+      <transition id="T_Labs">
+        <name>
+          <text>Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination</text>
+        </name>
+      </transition>
+      <transition id="sfl_Flow_1knq1du">
+        <name>
+          <text>sfl_Flow_1knq1du</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="deab46d4-0f24-4a41-babb-b3b01910d777"/>
+      </transition>
+      <transition id="886d4f93-c4e1-4ff5-bb46-16a3d343eb19">
+        <name>
+          <text>886d4f93-c4e1-4ff5-bb46-16a3d343eb19</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5b8300f1-9f1b-460b-98f5-01806eb20cb5"/>
+      </transition>
+      <transition id="Gateway_0dhp7yv">
+        <name>
+          <text>Gateway_0dhp7yv</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="80dde43c-9ac8-40b4-a254-08da279160d3"/>
+      </transition>
+      <transition id="sfl_Flow_0qq9984">
+        <name>
+          <text>sfl_Flow_0qq9984</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="276e5060-a167-483f-9e51-e3c89f31c8e0"/>
+      </transition>
+      <transition id="sfl__ADD54B97-70F2-44E7-A9CE-7463BE94D504">
+        <name>
+          <text>sfl__ADD54B97-70F2-44E7-A9CE-7463BE94D504</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="429fd9a3-d7a0-49ad-b42e-c5feec4e21e1"/>
+      </transition>
+      <transition id="T_High_TransferICU">
+        <name>
+          <text>Transfer to ICU (high nurse-to-patient staffing)</text>
+        </name>
+      </transition>
+      <transition id="T_Low_Followup">
+        <name>
+          <text>Arrange follow-up with primary care within days</text>
+        </name>
+      </transition>
+      <transition id="sfl_Flow_1qd7jod">
+        <name>
+          <text>sfl_Flow_1qd7jod</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="967eb66b-3d97-40b3-a0fb-2bce43b4a318"/>
+      </transition>
+      <transition id="T_Monitor">
+        <name>
+          <text>Monitor heart rate, blood pressure, oxygen saturation until stabilized</text>
+        </name>
+      </transition>
+      <transition id="T_Avg_AdmitInpatient">
+        <name>
+          <text>Admit to inpatient unit (normal nurse-to-patient staffing)</text>
+        </name>
+      </transition>
+      <arc id="6095813136" source="exi_XG_RiskGroup" target="sfl_Flow_1knq1du"/>
+      <arc id="6095592976" source="sfl__ADD54B97-70F2-44E7-A9CE-7463BE94D504" target="ent__84936A37-661C-435C-A4A9-BA815D74BE3F"/>
+      <arc id="6099048992" source="F9" target="T_RiskAssessment"/>
+      <arc id="6095599136" source="Gateway_0h1qfus" target="ent__BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC"/>
+      <arc id="6099047984" source="exi_XG_Echo" target="T_Echo"/>
+      <arc id="6099046080" source="T_Avg_AdmitInpatient" target="ent_Gateway_0xdpgkt"/>
+      <arc id="6095281232" source="Flow_0w02as7" target="886d4f93-c4e1-4ff5-bb46-16a3d343eb19"/>
+      <arc id="6095592528" source="897a4c82-29e4-47f4-89ea-14fa29a2fc6d" target="ent_T_Labs"/>
+      <arc id="6095287392" source="ent__BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC" target="_BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC"/>
+      <arc id="6099044960" source="exi_Gateway_0rftpko" target="Activity_0gxp8k2"/>
+      <arc id="6095597680" source="Activity_1gjswtq" target="ent_Gateway_0h1qfus"/>
+      <arc id="6099047536" source="ent_Gateway_08z0q3a" target="2a4bfa10-7548-4f0c-845c-6068393dd9ce"/>
+      <arc id="6095288960" source="ent_T_Low_Followup" target="T_Low_Followup"/>
+      <arc id="6099057280" source="sfl_Flow_1qd7jod" target="exi_Gateway_1078buc"/>
+      <arc id="6095808656" source="exi_XG_RiskGroup" target="sfl_Flow_1qd7jod"/>
+      <arc id="6096377504" source="ent_T_Labs" target="T_Labs"/>
+      <arc id="6095594656" source="sfl_Flow_0kktab9" target="exi_Gateway_0rftpko"/>
+      <arc id="6095587488" source="886d4f93-c4e1-4ff5-bb46-16a3d343eb19" target="ent_Gateway_0xdpgkt"/>
+      <arc id="6095597232" source="T_Low_Followup" target="Flow_1iiynpu"/>
+      <arc id="6099043504" source="exi_Gateway_1ka7c91" target="Activity_1gjswtq"/>
+      <arc id="6095593648" source="T_Labs" target="F9"/>
+      <arc id="6099057840" source="exi_Gateway_1ka7c91" target="_BEB390D8-2407-46FF-BDDE-66FE45EC9373"/>
+      <arc id="6095585472" source="_BEB390D8-2407-46FF-BDDE-66FE45EC9373" target="ent_Gateway_0h1qfus"/>
+      <arc id="6095588048" source="T_High_Ventilation" target="ent_Gateway_0dhp7yv"/>
+      <arc id="6095595216" source="_BBB29E42-2F99-4B33-BE9F-FB16AE2BA1FC" target="Flow_0w02as7"/>
+      <arc id="6095282912" source="Flow_1iiynpu" target="886d4f93-c4e1-4ff5-bb46-16a3d343eb19"/>
+      <arc id="6095600368" source="T_RiskAssessment" target="exi_XG_RiskGroup"/>
+      <arc id="6095596784" source="sfl_Flow_1knq1du" target="exi_Gateway_1ka7c91"/>
+      <arc id="6095280896" source="ent_Gateway_0dhp7yv" target="Gateway_0dhp7yv"/>
+      <arc id="6097635600" source="ent_Gateway_0xdpgkt" target="Gateway_0xdpgkt"/>
+      <arc id="6095804176" source="exi_XG_Echo" target="sfl__ADD54B97-70F2-44E7-A9CE-7463BE94D504"/>
+      <arc id="6095289632" source="ent_Gateway_0h1qfus" target="Gateway_0h1qfus"/>
+      <arc id="6099043616" source="ent_Gateway_0k80b0l" target="2a4bfa10-7548-4f0c-845c-6068393dd9ce"/>
+      <arc id="6096375600" source="ent_T_Monitor" target="T_Monitor"/>
+      <arc id="6099053360" source="Gateway_0xdpgkt" target="sink"/>
+      <arc id="6099046192" source="Gateway_0dhp7yv" target="ent_Gateway_08z0q3a"/>
+      <arc id="6095804736" source="exi_Gateway_0fxfg1i" target="sfl_Flow_0kktab9"/>
+      <arc id="6099044176" source="exi_Gateway_1078buc" target="T_High_TransferICU"/>
+      <arc id="6095600480" source="2a4bfa10-7548-4f0c-845c-6068393dd9ce" target="ent_Gateway_0xdpgkt"/>
+      <arc id="6095808880" source="exi_Gateway_1078buc" target="sfl_Flow_0jx5ela"/>
+      <arc id="6099045744" source="T_Monitor" target="F19"/>
+      <arc id="6097639296" source="source" target="897a4c82-29e4-47f4-89ea-14fa29a2fc6d"/>
+      <arc id="6099058064" source="exi_XG_RiskGroup" target="T_Avg_AdmitInpatient"/>
+      <arc id="6099050896" source="Activity_0gxp8k2" target="ent_Gateway_0dhp7yv"/>
+      <arc id="6095593872" source="Gateway_0h1qfus" target="ent_T_Low_Followup"/>
+      <arc id="6099053472" source="sfl_Flow_1qd7jod" target="exi_Gateway_0fxfg1i"/>
+      <arc id="6099048880" source="F19" target="T_RiskAssessment"/>
+      <arc id="6099044288" source="exi_Gateway_0rftpko" target="T_High_Ventilation"/>
+      <arc id="6095587264" source="T_Echo" target="ent__84936A37-661C-435C-A4A9-BA815D74BE3F"/>
+      <arc id="6095586256" source="sfl_Flow_0jx5ela" target="ent_Gateway_0k80b0l"/>
+      <arc id="6099054032" source="897a4c82-29e4-47f4-89ea-14fa29a2fc6d" target="exi_XG_Echo"/>
+      <arc id="6099045856" source="T_High_TransferICU" target="ent_Gateway_0k80b0l"/>
+      <arc id="6095599584" source="sfl_Flow_0qq9984" target="ent_Gateway_08z0q3a"/>
+      <arc id="6099044848" source="ent__84936A37-661C-435C-A4A9-BA815D74BE3F" target="T_RiskAssessment"/>
+      <arc id="6095287280" source="exi_Gateway_0fxfg1i" target="sfl_Flow_0qq9984"/>
+      <arc id="6095587824" source="897a4c82-29e4-47f4-89ea-14fa29a2fc6d" target="ent_T_Monitor"/>
     </page>
     <finalmarkings>
       <marking>
