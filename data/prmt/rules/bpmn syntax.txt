@@ -8,7 +8,7 @@
 3. Include exactly ONE <process> element.
 4. Every activity MUST be a <task> with a descriptive name= attribute.
 5. Use <exclusiveGateway> for XOR decisions and <parallelGateway> for AND splits/joins. Every <exclusiveGateway> needs a name= attribute that describes the gateway's branching condition. Do not use name= attributes for <parallelGateway>.
-6. Each <exclusiveGateway> split requires a corresponding <exclusiveGateway> join, and each <parallelGateway> split requires a corresponding <parallelGateway> join.
+6. Each <exclusiveGateway> split requires a corresponding <exclusiveGateway> join; in case a branch of an <exclusiveGateway> split ends in an <endEvent>, all remaining branches must still reach the join. Each <parallelGateway> split requires a corresponding <parallelGateway> join, which all of its branches must reach. 
 7. Every flow node (task, gateway) needs a unique id= attribute.
 8. Connect all nodes with <sequenceFlow> elements (sourceRef / targetRef). If the <sequenceFlow> originates from an <exclusiveGateway>, you can add a name= attribute that describes the associated branching condition value.
 9. Include one <startEvent> and one or more <endEvent> elements.

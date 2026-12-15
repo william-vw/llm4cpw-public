@@ -44,6 +44,7 @@ import dataclasses
 import uuid
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+from pathlib import Path
 from queue import Queue
 from threading import Thread
 from libs.bpmn_to import bpmn_to_svg
@@ -51,14 +52,10 @@ from libs.bpmn_to import bpmn_to_svg
 from libs.bpmn_utils import add_incoming_outgoing, add_dummy_di
 from libs.template import instantiate_files
 from reduce_model import REDUCE_CPW, experiment_reduced_model
-from libs.cmp4proc.ltl.lola.ltl_check import check_constraints as check_ltl_cnstrs
-from libs.cmp4proc.activ_cnstr.activ_cnstr_check import check_constraints as check_activ_cnstrs
-from rdflib import Graph, Literal, Namespace, RDF, RDFS
+from compute_scores import compute_struct, compute_constraints, ScoringError, VACUITY_COLUMNS
 
 from libs.automatedActivityMapping import align
 from libs.llm_util import summarize_usage
-from libs.cmp4proc.bpmn_comparison.struct_simil import calculate_similarity as calc_struct_simil
-from libs.cmp4proc.bpmn_highlighter import render_diff
 
 
 
@@ -108,34 +105,6 @@ def parse_args():
     return p.parse_args()
 
 
-
-# ════════════════════════════════════════════════════════════════════════════
-# Overall constraint score (LTL + other constraints together)
-# ════════════════════════════════════════════════════════════════════════════
-
-_CNSTR_NS = Namespace("http://notation3.org/constraints.owl#")
-
-
-def load_constraint_map(ontology_path: str, model_name: str):
-    """Return (total, {label: class name}) for the constraints of `model_name` in the ontology.
-    The class name is the constraint's rdf:type in the constraints namespace, without namespace."""
-    g = Graph()
-    g.parse(str(ontology_path), format="turtle")
-
-    candidates = list(g.subjects(RDFS.label, Literal(model_name))) + [_CNSTR_NS[model_name.replace(" ", "_")]]
-    model = next((m for m in candidates if (m, RDF.type, _CNSTR_NS.ProcessModel) in g), None)
-    if model is None:
-        raise KeyError(f"No process model named {model_name!r} in the ontology")
-
-    constraints = set(g.objects(model, _CNSTR_NS.hasConstraint))
-    label_to_class = {}
-    for c in constraints:
-        label = g.value(c, RDFS.label)
-        label = str(label) if label is not None else str(c).rsplit("#", 1)[-1]
-        classes = [str(t).rsplit("#", 1)[-1] for t in g.objects(c, RDF.type)
-                   if str(t).startswith(str(_CNSTR_NS)) and t != _CNSTR_NS.ProcessModel]
-        label_to_class[label] = classes[0] # if classes else None
-    return label_to_class
 
 # ════════════════════════════════════════════════════════════════════════════
 # Database helpers
@@ -191,6 +160,9 @@ def db_init(conn: sqlite3.Connection):
         ged                 INTEGER,
         ltl_score           REAL,
         ltl_conf            TEXT,
+        ltl_vacuous         TEXT,           -- LTL constraints that hold only vacuously (their trigger never occurs)
+        ltl_vacuous_parts   TEXT,           -- vacuous implication parts, <constraint>#<i>
+        ltl_score_nonvac    REAL,           -- fraction of LTL constraints that hold non-vacuously
         cnstr_score         REAL,
         cnstr_conf          TEXT,
         cpw_succ_cnstrs INTEGER,        -- constraints (ltl + cnstr) that hold
@@ -233,7 +205,7 @@ def db_init(conn: sqlite3.Connection):
 
     # migrate existing databases
     existing = {row[1] for row in c.execute("PRAGMA table_info(runs)")}
-    for col, typ in (("cpw_succ_cnstrs", "INTEGER"), ("cpw_total_cnstrs", "INTEGER"), ("cpw_score", "REAL"), ("flag", "TEXT"),
+    for col, typ in (*VACUITY_COLUMNS, ("cpw_succ_cnstrs", "INTEGER"), ("cpw_total_cnstrs", "INTEGER"), ("cpw_score", "REAL"), ("flag", "TEXT"),
                      ("incl_vocab", "INTEGER DEFAULT 0"),   # older runs had no vocabulary
                      ("gen_model_snapshot", "TEXT"), ("gen_input_tokens", "INTEGER"),
                      ("gen_output_tokens", "INTEGER"), ("gen_reasoning_tokens", "INTEGER"),
@@ -255,6 +227,7 @@ def db_upsert_run(conn: sqlite3.Connection, r: dict):
         ltl_seconds, cnstr_seconds, svg_seconds,
         gold_bpmn, ltl_cnstr, cnstr_ontology, generated_bpmn, mapped_bpmn,
         node_sim, struct_sim, ged, ltl_score, ltl_conf,
+        ltl_vacuous, ltl_vacuous_parts, ltl_score_nonvac,
         cnstr_score, cnstr_conf,
         cpw_succ_cnstrs, cpw_total_cnstrs, cpw_score,
         incl_model_guide, incl_knowl, incl_vocab, optim_prmt, flag,
@@ -268,6 +241,7 @@ def db_upsert_run(conn: sqlite3.Connection, r: dict):
         :ltl_seconds, :cnstr_seconds, :svg_seconds,
         :gold_bpmn, :ltl_cnstr, :cnstr_ontology, :generated_bpmn, :mapped_bpmn,
         :node_sim, :struct_sim, :ged, :ltl_score, :ltl_conf,
+        :ltl_vacuous, :ltl_vacuous_parts, :ltl_score_nonvac,
         :cnstr_score, :cnstr_conf,
         :cpw_succ_cnstrs, :cpw_total_cnstrs, :cpw_score,
         :incl_model_guide, :incl_knowl, :incl_vocab, :optim_prmt, :flag,
@@ -602,6 +576,7 @@ def run_one_job(job: dict) -> dict:
     # (stay None for the steps that are skipped, --no-struct / --no-cnstr)
     node_sim = struct_sim = ged = None
     ltl_score = ltl_conf = cnstr_score = cnstr_conf = None
+    ltl_vacuous = ltl_vacuous_parts = ltl_score_nonvac = None
 
     # ── Scaffold for early-exit returns ─────────────────────────────────────
     def _result(status: str, error: str = None) -> dict:
@@ -633,6 +608,9 @@ def run_one_job(job: dict) -> dict:
             "ged":              None,
             "ltl_score":        None,
             "ltl_conf":         None,
+            "ltl_vacuous": None,
+            "ltl_vacuous_parts": None,
+            "ltl_score_nonvac": None,
             "cnstr_score":      None,
             "cnstr_conf":       None,
             "cpw_succ_cnstrs": None,
@@ -766,38 +744,17 @@ def run_one_job(job: dict) -> dict:
     if no_struct:
         jprint("✔ Skipping structural comparison (--no-struct)")
     else:
-        # With knowledge constraints in the prompt (incl_knowl, set by batch_runner), 
-        # compare against the reference model with reified activities (<name>_reif.bpmn), if any
-        has_cnstrs = bool(incl_knowl)
-        sim_ref = gold_bpmn
-        if has_cnstrs:
-            reif_bpmn = os.path.splitext(gold_bpmn)[0] + "_reif.bpmn"
-            if os.path.exists(reif_bpmn):
-                sim_ref = reif_bpmn
-                jprint(f"→ Using reified reference model: {reif_bpmn}")
-        t0_struct = time.time()
-        jprint(f"comparing: {sim_ref}, {mapped_bpmn}")
-        (node_sim, struct_sim, ged, diff), _ = calc_struct_simil(sim_ref, mapped_bpmn, **{
-            'verbose': False, 
-            'all_equiv_gw_evt_mappings': False,
-            'incl_gw_dir': True,
-            'simil_matrix_folder': "out"
-        })[0]
-    
-        struct_sim_seconds = round(time.time() - t0_struct, 2)
-        jprint(f"→ Structural similarity: {struct_sim}")
-        out_folder = os.path.dirname(mapped_bpmn)
+        jprint(f"comparing: {gold_bpmn}, {mapped_bpmn}")
         try:
-            t0_render = time.time()
-            render_diff(sim_ref, mapped_bpmn, diff, backend='pm4py', show_output=False, 
-                        diag1_out=os.path.join(out_folder, "cmp_ref.svg"), 
-                        diag2_out=os.path.join(out_folder, "cmp_out.svg"))
-            render_diff_seconds = round(time.time() - t0_render, 2)
-        except Exception as e:
+            # (scoring is in compute_scores.py, shared with the script that recomputes the scores of existing runs)
+            res = compute_struct(Path(gold_bpmn), Path(mapped_bpmn), render=True, log=jprint, simil_matrix_folder="out")
+        except ScoringError as e:
             jprint(f"✗ Calculating similarity failed: {e}")
-            return _result("failed_calc_simil", str(e))
+            return _result(e.status, str(e))
+        node_sim, struct_sim, ged = res["node_sim"], res["struct_sim"], res["ged"]
+        struct_sim_seconds, render_diff_seconds = res["struct_sim_seconds"], res["render_diff_seconds"]
 
-    # ── Step 5: Constraint conformance ─────────────────────────────────
+    # ── Step 5: Constraint conformance (LTL incl. vacuity, other, overall) ──────────────
 
     jprint("── Step 5: Constraint conformance ─────────────────────────────────────")
     if cnstr_bpmn != mapped_bpmn:
@@ -805,61 +762,17 @@ def run_one_job(job: dict) -> dict:
     if no_cnstr:
         jprint("✔ Skipping constraint checking (--no-cnstr)")
     else:
-        # get constraint category from label
-        def _label_cat(name): # in case of underscore, drop the part afterwards
-            stripped = name.rsplit("_", 1)[0] if "_" in name else name
-            return stripped # if cpw_cnstrs.get(stripped) == "PrioritizedConditional" else name
-
-        # LTL constraints
         try:
-            t0_ltl = time.time()
-            ltl_res = check_ltl_cnstrs(cnstr_bpmn, ltl_cnstr)
-            # this is the fine-grained score; not per constraint category, but per individual constraint
-            ltl_score = ltl_res.score(); ltl_conf = ltl_res.summary()
-            ltl_seconds = round(time.time() - t0_ltl, 2)
-            jprint(f"LTL time: {ltl_seconds}s")
-            jprint(f"→ LTL score: {ltl_score}")
-            jprint(f"→ LTL conformance: {ltl_conf}")
-        except Exception as e:
-            jprint(f"✗ LTL constraint check failed: {e}")
-            return _result("failed_ltl_check", str(e))
-
-        # other constraints
-        try:
-            if not cnstr_ontology:
-                raise ValueError("no constraints ontology given (cnstr_ontology)")
-            t0_cnstr = time.time()
-            cnstr_res = check_activ_cnstrs(cnstr_ontology, cnstr_bpmn, cpw)
-            # this is the fine-grained score; not per constraint category, but per individual constraint
-            cnstr_score = cnstr_res.score(); cnstr_conf = cnstr_res.summary()
-            cnstr_seconds = round(time.time() - t0_cnstr, 2)
-            jprint(f"→ Constraints (other) score: {cnstr_score}")
-            jprint(f"→ Constraints (other) conformance: {cnstr_conf}")
-        except Exception as e:
-            jprint(f"✗ Constraint check (other) failed: {e}")
-            return _result("failed_cnstr_check", str(e))
-
-        # ── Step 5b: Overall constraint score (ltl + cnstr) ────────────────
-        jprint("── Step 5b: Overall constraint score ─────────────────────────────────")
-        try:
-            # returns constraint categories for this CPW
-            cpw_cnstrs = load_constraint_map(cnstr_ontology, cpw)
-            # e.g. for CAP: {"cap1": "DecisionalDependency",
-            # "cap2": "DecisionalDependency", "cap3": "DecisionalDependency", "cap4": "Conflict",
-            # "cap5": "EntryPoint", "cap6": "PrioritizedConditional"}
-
-            cpw_total_cnstrs = len(cpw_cnstrs)
-
-            # get (unique) failed constraint categories for this CPW
-            # (set of categories; if an individual of a category failed, entire category failed)
-            failed_cat = {_label_cat(r.name) for res in (ltl_res, cnstr_res) for r in res.filter_results(False)}
-            # (assume that failed_cat is in cpw_cnstrs)
-            cpw_succ_cnstrs = cpw_total_cnstrs - len(failed_cat)
-            cpw_score = cpw_succ_cnstrs / cpw_total_cnstrs if cpw_total_cnstrs else 1.0
-            jprint(f"→ Overall: {cpw_succ_cnstrs}/{cpw_total_cnstrs} constraints hold (score {cpw_score})")
-        except Exception as e:
-            jprint(f"✗ Overall constraint score failed: {e}")
-            return _result("failed_cpw_score", str(e))
+            res = compute_constraints(Path(cnstr_bpmn), cpw, ltl_cnstr, cnstr_ontology, log=jprint)
+        except ScoringError as e:
+            jprint(f"✗ Constraint check failed ({e.status}): {e}")
+            return _result(e.status, str(e))
+        ltl_score, ltl_conf, ltl_seconds = res["ltl_score"], res["ltl_conf"], res["ltl_seconds"]
+        ltl_vacuous, ltl_vacuous_parts, ltl_score_nonvac = (
+            res["ltl_vacuous"], res["ltl_vacuous_parts"], res["ltl_score_nonvac"])
+        cnstr_score, cnstr_conf, cnstr_seconds = res["cnstr_score"], res["cnstr_conf"], res["cnstr_seconds"]
+        cpw_succ_cnstrs, cpw_total_cnstrs, cpw_score = (
+            res["cpw_succ_cnstrs"], res["cpw_total_cnstrs"], res["cpw_score"])
 
     # ── Step 6: Convert to SVG ──────────────────────────────────
     jprint("── Step 6: Convert BPMN to SVG ─────────────────")
@@ -901,6 +814,9 @@ def run_one_job(job: dict) -> dict:
         "ged":              ged,
         "ltl_score":        ltl_score,
         "ltl_conf":         ltl_conf,
+        "ltl_vacuous": ltl_vacuous,
+        "ltl_vacuous_parts": ltl_vacuous_parts,
+        "ltl_score_nonvac": ltl_score_nonvac,
         "cnstr_score":      cnstr_score,
         "cnstr_conf":       cnstr_conf,
         "cpw_succ_cnstrs": cpw_succ_cnstrs,
@@ -1133,6 +1049,9 @@ def main():
                             "ged":              None,
                             "ltl_score":        None,
                             "ltl_conf":         None,
+                            "ltl_vacuous": None,
+                            "ltl_vacuous_parts": None,
+                            "ltl_score_nonvac": None,
                             "cnstr_score":      None,
                             "cnstr_conf":       None,
                             "cpw_succ_cnstrs": None,

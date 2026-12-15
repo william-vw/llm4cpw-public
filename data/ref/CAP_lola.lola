@@ -25,20 +25,20 @@ PLACE
     p23_exi_Gateway_1w94lin,
     p24_sink,
     p25_source,
-    evt_t2_PCR_testing_for_Legionella,
-    evt_t6_Give_antibiotics,
-    ret_t6_Give_antibiotics,
-    evt_t8_Perform_chest_x-ray,
-    evt_t12_Check_for_sepsis_onset,
-    evt_t9_Sputum_culture,
-    evt_t11_Blood_gases_lactate_liver_enzyme_and_liverfunction_tests,
-    evt_t10_Mark_sepsis_onset,
-    evt_t7_Urine_antigen_testing,
-    evt_t3_Oxygen_saturation,
-    ret_t1_Give_antibiotics,
-    evt_t5_Routine_blood_work_CBC_electrolytes_renal_function_tests,
-    evt_t4_Gram_staining,
-    evt_t13_Blood_cultures,
+    evt_t5_Gram_staining,
+    evt_t7_Give_antibiotics,
+    ret_t7_Give_antibiotics,
+    evt_t6_Routine_blood_work_CBC_electrolytes_renal_function_tests,
+    evt_t14_Blood_cultures,
+    evt_t4_Oxygen_saturation,
+    ret_t2_Give_antibiotics,
+    evt_t10_Sputum_culture,
+    evt_t12_Blood_gases_lactate_liver_enzyme_and_liverfunction_tests,
+    evt_t3_PCR_testing_for_Legionella,
+    evt_t9_Perform_chest_x-ray,
+    evt_t8_Urine_antigen_testing,
+    evt_t13_Check_for_sepsis_onset,
+    evt_t11_Mark_sepsis_onset,
     end_tick_a,
     end_tick_b;
 
@@ -50,73 +50,73 @@ TRANSITION t0
     CONSUME p1_Flow_1igm7uu: 1, p11_ent_Gateway_16vqwjq: 1, p13_ent_Gateway_19vbmb9: 1;
     PRODUCE p17_exi_Gateway_060zghm: 1;
 
-TRANSITION t1_Give_antibiotics
+TRANSITION t1
+    CONSUME p0_Flow_0kjt0lf: 1, p2_Flow_1urzoqv: 1, p8_ent_Gateway_05kajsn: 1, p14_ent_Gateway_1k6pc9n: 1;
+    PRODUCE p12_ent_Gateway_18v40dr: 1;
+
+TRANSITION t2_Give_antibiotics
     CONSUME p17_exi_Gateway_060zghm: 1;
-    PRODUCE evt_t6_Give_antibiotics: 1, ret_t1_Give_antibiotics: 1;
+    PRODUCE evt_t7_Give_antibiotics: 1, ret_t2_Give_antibiotics: 1;
 
-TRANSITION t2_PCR_testing_for_Legionella
+TRANSITION t3_PCR_testing_for_Legionella
     CONSUME p22_exi_Gateway_1vziozx: 1;
-    PRODUCE evt_t2_PCR_testing_for_Legionella: 1;
+    PRODUCE evt_t3_PCR_testing_for_Legionella: 1;
 
-TRANSITION t3_Oxygen_saturation
+TRANSITION t4_Oxygen_saturation
     CONSUME p3_ent_Activity_0bygra1: 1;
-    PRODUCE evt_t3_Oxygen_saturation: 1;
+    PRODUCE evt_t4_Oxygen_saturation: 1;
 
-TRANSITION t4_Gram_staining
+TRANSITION t5_Gram_staining
     CONSUME p4_ent_Activity_0ja0l0j: 1;
-    PRODUCE evt_t4_Gram_staining: 1;
+    PRODUCE evt_t5_Gram_staining: 1;
 
-TRANSITION t5_Routine_blood_work_CBC_electrolytes_renal_function_tests
+TRANSITION t6_Routine_blood_work_CBC_electrolytes_renal_function_tests
     CONSUME p5_ent_Activity_0p3bzk6: 1;
-    PRODUCE evt_t5_Routine_blood_work_CBC_electrolytes_renal_function_tests: 1;
+    PRODUCE evt_t6_Routine_blood_work_CBC_electrolytes_renal_function_tests: 1;
 
-TRANSITION t6_Give_antibiotics
+TRANSITION t7_Give_antibiotics
     CONSUME p6_ent_Activity_0pcwolc: 1;
-    PRODUCE evt_t6_Give_antibiotics: 1, ret_t6_Give_antibiotics: 1;
+    PRODUCE evt_t7_Give_antibiotics: 1, ret_t7_Give_antibiotics: 1;
 
-TRANSITION t7_Urine_antigen_testing
+TRANSITION t8_Urine_antigen_testing
     CONSUME p16_exi_Gateway_03abwau: 1;
-    PRODUCE evt_t7_Urine_antigen_testing: 1;
+    PRODUCE evt_t8_Urine_antigen_testing: 1;
 
-TRANSITION t8_Perform_chest_x-ray
+TRANSITION t9_Perform_chest_x-ray
     CONSUME p7_ent_Activity_0qpi1t6: 1;
-    PRODUCE evt_t8_Perform_chest_x-ray: 1;
+    PRODUCE evt_t9_Perform_chest_x-ray: 1;
 
-TRANSITION t9_Sputum_culture
+TRANSITION t10_Sputum_culture
     CONSUME p21_exi_Gateway_1s291ef: 1;
-    PRODUCE evt_t9_Sputum_culture: 1;
+    PRODUCE evt_t10_Sputum_culture: 1;
 
-TRANSITION t10_Mark_sepsis_onset
+TRANSITION t11_Mark_sepsis_onset
     CONSUME p23_exi_Gateway_1w94lin: 1;
-    PRODUCE evt_t10_Mark_sepsis_onset: 1;
+    PRODUCE evt_t11_Mark_sepsis_onset: 1;
 
-TRANSITION t11_Blood_gases_lactate_liver_enzyme_and_liverfunction_tests
+TRANSITION t12_Blood_gases_lactate_liver_enzyme_and_liverfunction_tests
     CONSUME p20_exi_Gateway_1pcamce: 1;
-    PRODUCE evt_t11_Blood_gases_lactate_liver_enzyme_and_liverfunction_tests: 1;
+    PRODUCE evt_t12_Blood_gases_lactate_liver_enzyme_and_liverfunction_tests: 1;
 
-TRANSITION t12_Check_for_sepsis_onset
+TRANSITION t13_Check_for_sepsis_onset
     CONSUME p25_source: 1;
-    PRODUCE evt_t12_Check_for_sepsis_onset: 1;
+    PRODUCE evt_t13_Check_for_sepsis_onset: 1;
 
-TRANSITION t13_Blood_cultures
+TRANSITION t14_Blood_cultures
     CONSUME p18_exi_Gateway_07095g0: 1;
-    PRODUCE evt_t13_Blood_cultures: 1;
+    PRODUCE evt_t14_Blood_cultures: 1;
 
-TRANSITION t14_Gateway_0kp9ttl
+TRANSITION t15_Gateway_0kp9ttl
     CONSUME p10_ent_Gateway_0kp9ttl: 1;
     PRODUCE p15_ent_Gateway_1tx3brs: 1;
 
-TRANSITION t15_Gateway_1tx3brs
+TRANSITION t16_Gateway_1tx3brs
     CONSUME p15_ent_Gateway_1tx3brs: 1;
     PRODUCE p16_exi_Gateway_03abwau: 1, p19_exi_Gateway_0lv0n0l: 1;
 
-TRANSITION t16
+TRANSITION t17
     CONSUME p9_ent_Gateway_0efuwgc: 1, p12_ent_Gateway_18v40dr: 1;
     PRODUCE p24_sink: 1;
-
-TRANSITION t17
-    CONSUME p0_Flow_0kjt0lf: 1, p2_Flow_1urzoqv: 1, p8_ent_Gateway_05kajsn: 1, p14_ent_Gateway_1k6pc9n: 1;
-    PRODUCE p12_ent_Gateway_18v40dr: 1;
 
 TRANSITION t18_sfl_Flow_087cdix
     CONSUME p23_exi_Gateway_1w94lin: 1;
@@ -162,57 +162,57 @@ TRANSITION t28_sfl_Flow_1xturlm
     CONSUME p18_exi_Gateway_07095g0: 1;
     PRODUCE p11_ent_Gateway_16vqwjq: 1;
 
-TRANSITION reset_t2_PCR_testing_for_Legionella
-    CONSUME evt_t2_PCR_testing_for_Legionella: 1;
-    PRODUCE p13_ent_Gateway_19vbmb9: 1;
-
-TRANSITION reset_t6_Give_antibiotics
-    CONSUME evt_t6_Give_antibiotics: 1, ret_t6_Give_antibiotics: 1;
-    PRODUCE p15_ent_Gateway_1tx3brs: 1;
-
-TRANSITION reset_t8_Perform_chest_x-ray
-    CONSUME evt_t8_Perform_chest_x-ray: 1;
-    PRODUCE p1_Flow_1igm7uu: 1;
-
-TRANSITION reset_t12_Check_for_sepsis_onset
-    CONSUME evt_t12_Check_for_sepsis_onset: 1;
-    PRODUCE p23_exi_Gateway_1w94lin: 1;
-
-TRANSITION reset_t9_Sputum_culture
-    CONSUME evt_t9_Sputum_culture: 1;
-    PRODUCE p4_ent_Activity_0ja0l0j: 1;
-
-TRANSITION reset_t11_Blood_gases_lactate_liver_enzyme_and_liverfunction_tests
-    CONSUME evt_t11_Blood_gases_lactate_liver_enzyme_and_liverfunction_tests: 1;
-    PRODUCE p8_ent_Gateway_05kajsn: 1;
-
-TRANSITION reset_t10_Mark_sepsis_onset
-    CONSUME evt_t10_Mark_sepsis_onset: 1;
-    PRODUCE p6_ent_Activity_0pcwolc: 1;
-
-TRANSITION reset_t7_Urine_antigen_testing
-    CONSUME evt_t7_Urine_antigen_testing: 1;
-    PRODUCE p9_ent_Gateway_0efuwgc: 1;
-
-TRANSITION reset_t3_Oxygen_saturation
-    CONSUME evt_t3_Oxygen_saturation: 1;
-    PRODUCE p0_Flow_0kjt0lf: 1;
-
-TRANSITION reset_t1_Give_antibiotics
-    CONSUME evt_t6_Give_antibiotics: 1, ret_t1_Give_antibiotics: 1;
-    PRODUCE p10_ent_Gateway_0kp9ttl: 1;
-
-TRANSITION reset_t5_Routine_blood_work_CBC_electrolytes_renal_function_tests
-    CONSUME evt_t5_Routine_blood_work_CBC_electrolytes_renal_function_tests: 1;
-    PRODUCE p2_Flow_1urzoqv: 1;
-
-TRANSITION reset_t4_Gram_staining
-    CONSUME evt_t4_Gram_staining: 1;
+TRANSITION reset_t5_Gram_staining
+    CONSUME evt_t5_Gram_staining: 1;
     PRODUCE p14_ent_Gateway_1k6pc9n: 1;
 
-TRANSITION reset_t13_Blood_cultures
-    CONSUME evt_t13_Blood_cultures: 1;
+TRANSITION reset_t7_Give_antibiotics
+    CONSUME evt_t7_Give_antibiotics: 1, ret_t7_Give_antibiotics: 1;
+    PRODUCE p15_ent_Gateway_1tx3brs: 1;
+
+TRANSITION reset_t6_Routine_blood_work_CBC_electrolytes_renal_function_tests
+    CONSUME evt_t6_Routine_blood_work_CBC_electrolytes_renal_function_tests: 1;
+    PRODUCE p2_Flow_1urzoqv: 1;
+
+TRANSITION reset_t14_Blood_cultures
+    CONSUME evt_t14_Blood_cultures: 1;
     PRODUCE p11_ent_Gateway_16vqwjq: 1;
+
+TRANSITION reset_t4_Oxygen_saturation
+    CONSUME evt_t4_Oxygen_saturation: 1;
+    PRODUCE p0_Flow_0kjt0lf: 1;
+
+TRANSITION reset_t2_Give_antibiotics
+    CONSUME evt_t7_Give_antibiotics: 1, ret_t2_Give_antibiotics: 1;
+    PRODUCE p10_ent_Gateway_0kp9ttl: 1;
+
+TRANSITION reset_t10_Sputum_culture
+    CONSUME evt_t10_Sputum_culture: 1;
+    PRODUCE p4_ent_Activity_0ja0l0j: 1;
+
+TRANSITION reset_t12_Blood_gases_lactate_liver_enzyme_and_liverfunction_tests
+    CONSUME evt_t12_Blood_gases_lactate_liver_enzyme_and_liverfunction_tests: 1;
+    PRODUCE p8_ent_Gateway_05kajsn: 1;
+
+TRANSITION reset_t3_PCR_testing_for_Legionella
+    CONSUME evt_t3_PCR_testing_for_Legionella: 1;
+    PRODUCE p13_ent_Gateway_19vbmb9: 1;
+
+TRANSITION reset_t9_Perform_chest_x-ray
+    CONSUME evt_t9_Perform_chest_x-ray: 1;
+    PRODUCE p1_Flow_1igm7uu: 1;
+
+TRANSITION reset_t8_Urine_antigen_testing
+    CONSUME evt_t8_Urine_antigen_testing: 1;
+    PRODUCE p9_ent_Gateway_0efuwgc: 1;
+
+TRANSITION reset_t13_Check_for_sepsis_onset
+    CONSUME evt_t13_Check_for_sepsis_onset: 1;
+    PRODUCE p23_exi_Gateway_1w94lin: 1;
+
+TRANSITION reset_t11_Mark_sepsis_onset
+    CONSUME evt_t11_Mark_sepsis_onset: 1;
+    PRODUCE p6_ent_Activity_0pcwolc: 1;
 
 TRANSITION t_end_loop
     CONSUME p24_sink: 1, end_tick_a: 1;

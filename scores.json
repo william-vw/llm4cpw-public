@@ -1,0 +1,11 @@
+{
+    "ltl_score": 1.0,
+    "ltl_conf": "SUCCESS",
+    "ltl_seconds": 1.0,
+    "cnstr_score": 1.0,
+    "cnstr_conf": "SUCCESS",
+    "cnstr_seconds": 0.04,
+    "cpw_succ_cnstrs": 7,
+    "cpw_total_cnstrs": 7,
+    "cpw_score": 1.0
+}

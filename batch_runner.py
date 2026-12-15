@@ -125,6 +125,9 @@ def main(sys_config, cpw, prompt_config, verbose=False, runs=NR_RUNS, flag=None)
 
     env = os.environ.copy()
     env["OPENAI_API_KEY"]           = api_key
+    # structural similarity is only reproducible with a fixed string-hash seed (see compute_scores.py);
+    # a value already in the environment wins, as there
+    env.setdefault("PYTHONHASHSEED", "0")
 
     # - given the CPW & LLM, setup parameters
     llm_man = MANIFESTS[system]

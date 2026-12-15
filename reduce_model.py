@@ -345,7 +345,7 @@ def reduce_file(bpmn, out, names):
 # ── Specific to our experiment ───────────────────────────────────────────────
 # For the CPW "Stroke 4", the constraints are checked on a reduced model: the mapped model without the activities
 # listed in data/prmt/knowledge/reduce/Stroke4.reduce.txt (one name per line). Used by pipeline.py (step 3b) and
-# recompute_scores.py, so that both do the same.
+# compute_scores.py, so that both do the same.
 REDUCE_CPW = "Stroke 4"
 REDUCE_NAMES_FILE = Path(__file__).resolve().parent / "data" / "prmt" / "knowledge" / "reduce" / "Stroke4.reduce.txt"
 

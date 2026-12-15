@@ -23,22 +23,22 @@ PLACE
     p21_exi_XG_NonSurgicalHosp,
     p22_sink,
     p23_source,
-    evt_t12_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED,
-    evt_t8_Repatriate_the_patient_to_the_local_hospital_following_surgery,
-    evt_t13_Perform_medication_reconciliation_within_the_ED,
-    evt_t16_Consultation_with_physician,
-    evt_t1_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions,
-    evt_t17_Mark_presenting_to_non-surgical_hospital,
-    evt_t10_Make_anesthesiologist_aware_of_the_patient,
-    evt_t7_Perform_x-ray,
-    evt_t4_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol,
-    evt_t3_Make_internist_aware_of_the_patient,
-    evt_t14_Medically_stabilize_patient_while_waiting_for_transfer,
-    evt_t2_Provide_surgery_within_48_hours_of_the_patient's_initial_presentation,
-    evt_t5_Consultation_with_internist,
-    evt_t15_Consultation_with_orthopaedic_surgeon,
-    evt_t6_Consultation_with_anesthesiologist,
-    evt_t9_Admit_patient,
+    evt_t12_Perform_medication_reconciliation_within_the_ED,
+    evt_t2_Make_internist_aware_of_the_patient,
+    evt_t16_Mark_presenting_to_non-surgical_hospital,
+    evt_t8_Admit_patient,
+    evt_t11_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED,
+    evt_t15_Consultation_with_physician,
+    evt_t4_Consultation_with_internist,
+    evt_t0_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions,
+    evt_t1_Provide_surgery_within_48_hours_of_the_patient's_initial_presentation,
+    evt_t13_Medically_stabilize_patient_while_waiting_for_transfer,
+    evt_t14_Consultation_with_orthopaedic_surgeon,
+    evt_t5_Consultation_with_anesthesiologist,
+    evt_t6_Perform_x-ray,
+    evt_t7_Repatriate_the_patient_to_the_local_hospital_following_surgery,
+    evt_t9_Make_anesthesiologist_aware_of_the_patient,
+    evt_t3_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol,
     end_tick_a,
     end_tick_b;
 
@@ -46,77 +46,77 @@ MARKING
     p23_source: 1,
     end_tick_a: 1;
 
-TRANSITION t0
-    CONSUME p1_Flow_07573mg: 1, p2_Flow_15lhpmm: 1;
-    PRODUCE p19_exi_Gateway_0dmr7rz: 1;
-
-TRANSITION t1_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions
+TRANSITION t0_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions
     CONSUME p5_ent_Activity_01k8j17: 1;
-    PRODUCE evt_t1_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions: 1;
+    PRODUCE evt_t0_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions: 1;
 
-TRANSITION t2_Provide_surgery_within_48_hours_of_the_patient's_initial_presentation
+TRANSITION t1_Provide_surgery_within_48_hours_of_the_patient's_initial_presentation
     CONSUME p6_ent_Activity_02tds1z: 1;
-    PRODUCE evt_t2_Provide_surgery_within_48_hours_of_the_patient's_initial_presentation: 1;
+    PRODUCE evt_t1_Provide_surgery_within_48_hours_of_the_patient's_initial_presentation: 1;
 
-TRANSITION t3_Make_internist_aware_of_the_patient
+TRANSITION t2_Make_internist_aware_of_the_patient
     CONSUME p7_ent_Activity_0h5p8ox: 1;
-    PRODUCE evt_t3_Make_internist_aware_of_the_patient: 1;
+    PRODUCE evt_t2_Make_internist_aware_of_the_patient: 1;
 
-TRANSITION t4_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol
+TRANSITION t3_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol
     CONSUME p8_ent_Activity_0l5cufl: 1;
-    PRODUCE evt_t4_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol: 1;
+    PRODUCE evt_t3_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol: 1;
 
-TRANSITION t5_Consultation_with_internist
+TRANSITION t4_Consultation_with_internist
     CONSUME p20_exi_Gateway_1lou11k: 1;
-    PRODUCE evt_t5_Consultation_with_internist: 1;
+    PRODUCE evt_t4_Consultation_with_internist: 1;
 
-TRANSITION t6_Consultation_with_anesthesiologist
+TRANSITION t5_Consultation_with_anesthesiologist
     CONSUME p19_exi_Gateway_0dmr7rz: 1;
-    PRODUCE evt_t6_Consultation_with_anesthesiologist: 1;
+    PRODUCE evt_t5_Consultation_with_anesthesiologist: 1;
 
-TRANSITION t7_Perform_x-ray
+TRANSITION t6_Perform_x-ray
     CONSUME p23_source: 1;
-    PRODUCE evt_t7_Perform_x-ray: 1;
+    PRODUCE evt_t6_Perform_x-ray: 1;
 
-TRANSITION t8_Repatriate_the_patient_to_the_local_hospital_following_surgery
+TRANSITION t7_Repatriate_the_patient_to_the_local_hospital_following_surgery
     CONSUME p9_ent_Activity_1qjng5y: 1;
-    PRODUCE evt_t8_Repatriate_the_patient_to_the_local_hospital_following_surgery: 1;
+    PRODUCE evt_t7_Repatriate_the_patient_to_the_local_hospital_following_surgery: 1;
 
-TRANSITION t9_Admit_patient
+TRANSITION t8_Admit_patient
     CONSUME p0_Flow_04z6ue8: 1, p3_Flow_1injki6: 1, p4_Flow_1wjr098: 1, p12_ent_Gateway_038ui93: 1, p13_ent_Gateway_1fxeuks: 1;
-    PRODUCE evt_t9_Admit_patient: 1;
+    PRODUCE evt_t8_Admit_patient: 1;
 
-TRANSITION t10_Make_anesthesiologist_aware_of_the_patient
+TRANSITION t9_Make_anesthesiologist_aware_of_the_patient
     CONSUME p10_ent_Activity_1x80at6: 1;
-    PRODUCE evt_t10_Make_anesthesiologist_aware_of_the_patient: 1;
+    PRODUCE evt_t9_Make_anesthesiologist_aware_of_the_patient: 1;
 
-TRANSITION t11_Gateway_02qyxwz
+TRANSITION t10_Gateway_02qyxwz
     CONSUME p11_ent_Gateway_02qyxwz: 1;
     PRODUCE p22_sink: 1;
 
-TRANSITION t12_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED
+TRANSITION t11_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED
     CONSUME p14_ent_T_EDManagement: 1;
-    PRODUCE evt_t12_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED: 1;
+    PRODUCE evt_t11_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED: 1;
 
-TRANSITION t13_Perform_medication_reconciliation_within_the_ED
+TRANSITION t12_Perform_medication_reconciliation_within_the_ED
     CONSUME p15_ent_T_MedicationReconciliation: 1;
-    PRODUCE evt_t13_Perform_medication_reconciliation_within_the_ED: 1;
+    PRODUCE evt_t12_Perform_medication_reconciliation_within_the_ED: 1;
 
-TRANSITION t14_Medically_stabilize_patient_while_waiting_for_transfer
+TRANSITION t13_Medically_stabilize_patient_while_waiting_for_transfer
     CONSUME p16_ent_T_NS_Stabilize: 1;
-    PRODUCE evt_t14_Medically_stabilize_patient_while_waiting_for_transfer: 1;
+    PRODUCE evt_t13_Medically_stabilize_patient_while_waiting_for_transfer: 1;
 
-TRANSITION t15_Consultation_with_orthopaedic_surgeon
+TRANSITION t14_Consultation_with_orthopaedic_surgeon
     CONSUME p17_ent_T_OrthoConsult: 1;
-    PRODUCE evt_t15_Consultation_with_orthopaedic_surgeon: 1;
+    PRODUCE evt_t14_Consultation_with_orthopaedic_surgeon: 1;
 
-TRANSITION t16_Consultation_with_physician
+TRANSITION t15_Consultation_with_physician
     CONSUME p18_ent_T_SeenByPhysician: 1;
-    PRODUCE evt_t16_Consultation_with_physician: 1;
+    PRODUCE evt_t15_Consultation_with_physician: 1;
 
-TRANSITION t17_Mark_presenting_to_non-surgical_hospital
+TRANSITION t16_Mark_presenting_to_non-surgical_hospital
     CONSUME p21_exi_XG_NonSurgicalHosp: 1;
-    PRODUCE evt_t17_Mark_presenting_to_non-surgical_hospital: 1;
+    PRODUCE evt_t16_Mark_presenting_to_non-surgical_hospital: 1;
+
+TRANSITION t17
+    CONSUME p1_Flow_07573mg: 1, p2_Flow_15lhpmm: 1;
+    PRODUCE p19_exi_Gateway_0dmr7rz: 1;
 
 TRANSITION t18_sfl_Flow_004plwc
     CONSUME p20_exi_Gateway_1lou11k: 1;
@@ -130,69 +130,69 @@ TRANSITION t20_sfl_Flow_0tyszmm
     CONSUME p19_exi_Gateway_0dmr7rz: 1;
     PRODUCE p13_ent_Gateway_1fxeuks: 1;
 
-TRANSITION reset_t12_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED
-    CONSUME evt_t12_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED: 1;
-    PRODUCE p4_Flow_1wjr098: 1;
-
-TRANSITION reset_t8_Repatriate_the_patient_to_the_local_hospital_following_surgery
-    CONSUME evt_t8_Repatriate_the_patient_to_the_local_hospital_following_surgery: 1;
-    PRODUCE p11_ent_Gateway_02qyxwz: 1;
-
-TRANSITION reset_t13_Perform_medication_reconciliation_within_the_ED
-    CONSUME evt_t13_Perform_medication_reconciliation_within_the_ED: 1;
+TRANSITION reset_t12_Perform_medication_reconciliation_within_the_ED
+    CONSUME evt_t12_Perform_medication_reconciliation_within_the_ED: 1;
     PRODUCE p3_Flow_1injki6: 1;
 
-TRANSITION reset_t16_Consultation_with_physician
-    CONSUME evt_t16_Consultation_with_physician: 1;
-    PRODUCE p5_ent_Activity_01k8j17: 1, p7_ent_Activity_0h5p8ox: 1, p15_ent_T_MedicationReconciliation: 1, p10_ent_Activity_1x80at6: 1, p14_ent_T_EDManagement: 1, p17_ent_T_OrthoConsult: 1;
-
-TRANSITION reset_t1_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions
-    CONSUME evt_t1_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions: 1;
-    PRODUCE p0_Flow_04z6ue8: 1;
-
-TRANSITION reset_t17_Mark_presenting_to_non-surgical_hospital
-    CONSUME evt_t17_Mark_presenting_to_non-surgical_hospital: 1;
-    PRODUCE p16_ent_T_NS_Stabilize: 1;
-
-TRANSITION reset_t10_Make_anesthesiologist_aware_of_the_patient
-    CONSUME evt_t10_Make_anesthesiologist_aware_of_the_patient: 1;
-    PRODUCE p2_Flow_15lhpmm: 1;
-
-TRANSITION reset_t7_Perform_x-ray
-    CONSUME evt_t7_Perform_x-ray: 1;
-    PRODUCE p18_ent_T_SeenByPhysician: 1;
-
-TRANSITION reset_t4_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol
-    CONSUME evt_t4_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol: 1;
-    PRODUCE p6_ent_Activity_02tds1z: 1;
-
-TRANSITION reset_t3_Make_internist_aware_of_the_patient
-    CONSUME evt_t3_Make_internist_aware_of_the_patient: 1;
+TRANSITION reset_t2_Make_internist_aware_of_the_patient
+    CONSUME evt_t2_Make_internist_aware_of_the_patient: 1;
     PRODUCE p20_exi_Gateway_1lou11k: 1;
 
-TRANSITION reset_t14_Medically_stabilize_patient_while_waiting_for_transfer
-    CONSUME evt_t14_Medically_stabilize_patient_while_waiting_for_transfer: 1;
-    PRODUCE p8_ent_Activity_0l5cufl: 1;
+TRANSITION reset_t16_Mark_presenting_to_non-surgical_hospital
+    CONSUME evt_t16_Mark_presenting_to_non-surgical_hospital: 1;
+    PRODUCE p16_ent_T_NS_Stabilize: 1;
 
-TRANSITION reset_t2_Provide_surgery_within_48_hours_of_the_patient's_initial_presentation
-    CONSUME evt_t2_Provide_surgery_within_48_hours_of_the_patient's_initial_presentation: 1;
-    PRODUCE p9_ent_Activity_1qjng5y: 1;
+TRANSITION reset_t8_Admit_patient
+    CONSUME evt_t8_Admit_patient: 1;
+    PRODUCE p21_exi_XG_NonSurgicalHosp: 1;
 
-TRANSITION reset_t5_Consultation_with_internist
-    CONSUME evt_t5_Consultation_with_internist: 1;
+TRANSITION reset_t11_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED
+    CONSUME evt_t11_Manage_patient_hydration_pain_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED: 1;
+    PRODUCE p4_Flow_1wjr098: 1;
+
+TRANSITION reset_t15_Consultation_with_physician
+    CONSUME evt_t15_Consultation_with_physician: 1;
+    PRODUCE p5_ent_Activity_01k8j17: 1, p10_ent_Activity_1x80at6: 1, p7_ent_Activity_0h5p8ox: 1, p14_ent_T_EDManagement: 1, p17_ent_T_OrthoConsult: 1, p15_ent_T_MedicationReconciliation: 1;
+
+TRANSITION reset_t4_Consultation_with_internist
+    CONSUME evt_t4_Consultation_with_internist: 1;
     PRODUCE p12_ent_Gateway_038ui93: 1;
 
-TRANSITION reset_t15_Consultation_with_orthopaedic_surgeon
-    CONSUME evt_t15_Consultation_with_orthopaedic_surgeon: 1;
+TRANSITION reset_t0_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions
+    CONSUME evt_t0_Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions: 1;
+    PRODUCE p0_Flow_04z6ue8: 1;
+
+TRANSITION reset_t1_Provide_surgery_within_48_hours_of_the_patient's_initial_presentation
+    CONSUME evt_t1_Provide_surgery_within_48_hours_of_the_patient's_initial_presentation: 1;
+    PRODUCE p9_ent_Activity_1qjng5y: 1;
+
+TRANSITION reset_t13_Medically_stabilize_patient_while_waiting_for_transfer
+    CONSUME evt_t13_Medically_stabilize_patient_while_waiting_for_transfer: 1;
+    PRODUCE p8_ent_Activity_0l5cufl: 1;
+
+TRANSITION reset_t14_Consultation_with_orthopaedic_surgeon
+    CONSUME evt_t14_Consultation_with_orthopaedic_surgeon: 1;
     PRODUCE p1_Flow_07573mg: 1;
 
-TRANSITION reset_t6_Consultation_with_anesthesiologist
-    CONSUME evt_t6_Consultation_with_anesthesiologist: 1;
+TRANSITION reset_t5_Consultation_with_anesthesiologist
+    CONSUME evt_t5_Consultation_with_anesthesiologist: 1;
     PRODUCE p13_ent_Gateway_1fxeuks: 1;
 
-TRANSITION reset_t9_Admit_patient
-    CONSUME evt_t9_Admit_patient: 1;
-    PRODUCE p21_exi_XG_NonSurgicalHosp: 1;
+TRANSITION reset_t6_Perform_x-ray
+    CONSUME evt_t6_Perform_x-ray: 1;
+    PRODUCE p18_ent_T_SeenByPhysician: 1;
+
+TRANSITION reset_t7_Repatriate_the_patient_to_the_local_hospital_following_surgery
+    CONSUME evt_t7_Repatriate_the_patient_to_the_local_hospital_following_surgery: 1;
+    PRODUCE p11_ent_Gateway_02qyxwz: 1;
+
+TRANSITION reset_t9_Make_anesthesiologist_aware_of_the_patient
+    CONSUME evt_t9_Make_anesthesiologist_aware_of_the_patient: 1;
+    PRODUCE p2_Flow_15lhpmm: 1;
+
+TRANSITION reset_t3_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol
+    CONSUME evt_t3_Transfer_patient_expeditiously_to_a_surgical_hospital_for_operation_based_on_formal_protocol: 1;
+    PRODUCE p6_ent_Activity_02tds1z: 1;
 
 TRANSITION t_end_loop
     CONSUME p22_sink: 1, end_tick_a: 1;
