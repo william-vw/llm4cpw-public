@@ -1,0 +1,9 @@
+"Correct hypoglycemia immediately" may only occur after "Perform glucose measurement" takes place.
+
+"Correct hypoglycemia immediately" may only occur after "Repeat blood glucose measurement" potentially takes place.
+
+"Give patients appropriate cross-continuum secondary prevention assessments and therapies" should be the last task in the process.
+
+"Aspirin (ASA) 160 mg as a loading dose", "Clopidogrel 300 mg as a loading dose", "Gastric ASA should be offered", "Rectal ASA should be offered" are alternatives; only one of them should be possible at a time.
+
+"Enteric coated ASA (81–325 mg) daily", "Extended-release dipyridamole 200 mg/ASA 25 mg bid", "Gastric ASA should be offered", "Rectal ASA should be offered" are alternatives; only one of them should be possible at a time.

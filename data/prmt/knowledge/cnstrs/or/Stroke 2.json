@@ -1,0 +1,72 @@
+[
+    {
+        "name": "stroke21",
+        "type": "raw",
+        "formula": "(NOT \"Correct hypoglycemia immediately\" U \"Perform glucose measurement\")"
+    },
+    {
+        "name": "stroke22",
+        "type": "raw",
+        "formula": "G (F \"Repeat blood glucose measurement\" -> (NOT \"Correct hypoglycemia immediately\" U \"Repeat blood glucose measurement\"))"
+    },
+    {
+        "name": "stroke23",
+        "type": "raw",
+        "formula": "F (\"Give patients appropriate cross-continuum secondary prevention assessments and therapies\" AND XX @end)"
+    },
+    {
+        "name": "stroke2_a1_1",
+        "type": "raw",
+        "formula": "(G (\"Aspirin (ASA) 160 mg as a loading dose\" -> NOT F \"Clopidogrel 300 mg as a loading dose\") AND G (\"Clopidogrel 300 mg as a loading dose\" -> NOT F \"Aspirin (ASA) 160 mg as a loading dose\"))"
+    },
+    {
+        "name": "stroke2_a1_2",
+        "type": "raw",
+        "formula": "(G (\"Aspirin (ASA) 160 mg as a loading dose\" -> NOT F \"Gastric ASA should be offered\") AND G (\"Gastric ASA should be offered\" -> NOT F \"Aspirin (ASA) 160 mg as a loading dose\"))"
+    },
+    {
+        "name": "stroke2_a1_3",
+        "type": "raw",
+        "formula": "(G (\"Aspirin (ASA) 160 mg as a loading dose\" -> NOT F \"Rectal ASA should be offered\") AND G (\"Rectal ASA should be offered\" -> NOT F \"Aspirin (ASA) 160 mg as a loading dose\"))"
+    },
+    {
+        "name": "stroke2_a1_4",
+        "type": "raw",
+        "formula": "(G (\"Clopidogrel 300 mg as a loading dose\" -> NOT F \"Gastric ASA should be offered\") AND G (\"Gastric ASA should be offered\" -> NOT F \"Clopidogrel 300 mg as a loading dose\"))"
+    },
+    {
+        "name": "stroke2_a1_5",
+        "type": "raw",
+        "formula": "(G (\"Clopidogrel 300 mg as a loading dose\" -> NOT F \"Rectal ASA should be offered\") AND G (\"Rectal ASA should be offered\" -> NOT F \"Clopidogrel 300 mg as a loading dose\"))"
+    },
+    {
+        "name": "stroke2_a1_6",
+        "type": "raw",
+        "formula": "(G (\"Gastric ASA should be offered\" -> NOT F \"Rectal ASA should be offered\") AND G (\"Rectal ASA should be offered\" -> NOT F \"Gastric ASA should be offered\"))"
+    },
+    {
+        "name": "stroke2_a2_1",
+        "type": "raw",
+        "formula": "(G (\"Enteric coated ASA (81–325 mg) daily\" -> NOT F \"Extended-release dipyridamole 200 mg/ASA 25 mg bid\") AND G (\"Extended-release dipyridamole 200 mg/ASA 25 mg bid\" -> NOT F \"Enteric coated ASA (81–325 mg) daily\"))"
+    },
+    {
+        "name": "stroke2_a2_2",
+        "type": "raw",
+        "formula": "(G (\"Enteric coated ASA (81–325 mg) daily\" -> NOT F \"Gastric ASA should be offered\") AND G (\"Gastric ASA should be offered\" -> NOT F \"Enteric coated ASA (81–325 mg) daily\"))"
+    },
+    {
+        "name": "stroke2_a2_3",
+        "type": "raw",
+        "formula": "(G (\"Enteric coated ASA (81–325 mg) daily\" -> NOT F \"Rectal ASA should be offered\") AND G (\"Rectal ASA should be offered\" -> NOT F \"Enteric coated ASA (81–325 mg) daily\"))"
+    },
+    {
+        "name": "stroke2_a2_4",
+        "type": "raw",
+        "formula": "(G (\"Extended-release dipyridamole 200 mg/ASA 25 mg bid\" -> NOT F \"Gastric ASA should be offered\") AND G (\"Gastric ASA should be offered\" -> NOT F \"Extended-release dipyridamole 200 mg/ASA 25 mg bid\"))"
+    },
+    {
+        "name": "stroke2_a2_5",
+        "type": "raw",
+        "formula": "(G (\"Extended-release dipyridamole 200 mg/ASA 25 mg bid\" -> NOT F \"Rectal ASA should be offered\") AND G (\"Rectal ASA should be offered\" -> NOT F \"Extended-release dipyridamole 200 mg/ASA 25 mg bid\"))"
+    }
+]

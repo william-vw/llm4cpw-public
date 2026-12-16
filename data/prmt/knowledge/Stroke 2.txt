@@ -4,6 +4,6 @@
 
 "Give patients appropriate cross-continuum secondary prevention assessments and therapies" should be the last task in the process.
 
-"Aspirin (ASA) 160 mg as a loading dose", "Clopidogrel 300 mg as a loading dose", "Gastric ASA should be offered", "Rectal ASA should be offered" are alternatives; only one of them should be possible at a time.
+"Select gastric ASA", "Select rectal ASA" are alternatives; only one of them should be possible at a time.
 
-"Enteric coated ASA (81–325 mg) daily", "Extended-release dipyridamole 200 mg/ASA 25 mg bid", "Gastric ASA should be offered", "Rectal ASA should be offered" are alternatives; only one of them should be possible at a time.
+"Enteric coated ASA (81–325 mg) daily", "Extended-release dipyridamole 200 mg/ASA 25 mg bid" are alternatives; only one of them should be possible at a time.

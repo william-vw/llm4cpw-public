@@ -12,16 +12,17 @@
     rdfs:label "CAP" ;
     :hasConstraint :CAP_1,
         :CAP_2,
-        :CAP_4,
-        :CAP_6,
-        :cap5 .
+        :CAP_3,
+        :CAP_5,
+        :cap4 .
 
-:CAP_3 a :DecisionalDependency,
+:CAP_3_dd a :DecisionalDependency,
         owl:NamedIndividual ;
-    rdfs:label "cap3" ;
+    rdfs:label "cap3_dd" ;
     :hasDecisionTask :Blood_cultures ;
     :hasDependentTask :Give_antibiotics ;
-    :hasLtlFormula :CAP_3_L1 ;
+    :hasGuard :cap_guard_sepsisonset ;
+    :hasLtlFormula :CAP_3_dd_L1 ;
     :isDecisionOptional true ;
     :isDependentOptional true .
 
@@ -31,9 +32,17 @@
     :hasConstraint :COPD_1,
         :COPD_2,
         :COPD_3,
-        :COPD_4,
-        :COPD_5,
         :copd_p1 .
+
+:COPD_4_L1 a ns1:And,
+        owl:NamedIndividual ;
+    ns1:hasLeftOperand :COPD_4_L1_1 ;
+    ns1:hasRightOperand :COPD_4_L1_2 .
+
+:COPD_5_L1 a ns1:Until,
+        owl:NamedIndividual ;
+    ns1:hasLeftOperand :COPD_5_L1_1 ;
+    ns1:hasRightOperand :Assess_level_of_care_required .
 
 :Confirm_fracture a :Task,
         owl:NamedIndividual .
@@ -98,13 +107,20 @@
     rdfs:label "Stroke 4" ;
     :hasConstraint :Stroke_4_1,
         :Stroke_4_2,
-        :Stroke_4_3,
-        :Stroke_4_4,
+        :stroke43,
+        :stroke44,
         :stroke45,
         :stroke46,
-        :stroke47,
-        :stroke48,
-        :stroke49 .
+        :stroke47 .
+
+:Stroke_4_3_L1 a ns1:Globally,
+        owl:NamedIndividual ;
+    ns1:hasOperand :Stroke_4_3_L1_1 .
+
+:Stroke_4_4_L1 a ns1:Until,
+        owl:NamedIndividual ;
+    ns1:hasLeftOperand :Stroke_4_4_L1_1 ;
+    ns1:hasRightOperand :Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_%28NIHSS_or_CNS_for_stroke%29 .
 
 :hasAggregate a owl:ObjectProperty ;
     rdfs:domain :PartOf ;
@@ -115,11 +131,13 @@
     rdfs:range :Task .
 
 :hasCondition a owl:ObjectProperty ;
-    rdfs:domain :Conditional ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Conditional :Guard ) ] ;
     rdfs:range :Condition .
 
 :hasConditionMarker a owl:ObjectProperty ;
-    rdfs:domain :Conditional ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Conditional :Guard ) ] ;
     rdfs:range :Task .
 
 :hasConditionalTask a owl:ObjectProperty ;
@@ -139,6 +157,10 @@
     rdfs:domain :Dependency ;
     rdfs:range :Task .
 
+:hasGuard a owl:ObjectProperty ;
+    rdfs:domain :Constraint ;
+    rdfs:range :Guard .
+
 :hasInterferedTask a owl:ObjectProperty ;
     rdfs:domain :Conflict ;
     rdfs:range :Task .
@@ -152,13 +174,13 @@
     rdfs:domain ns1:LtlOperator ;
     rdfs:range xsd:string .
 
-:hasNuxmvSyntax a owl:AnnotationProperty ;
-    rdfs:domain ns1:LtlOperator ;
-    rdfs:range xsd:string .
-
 :hasLtlFormula a owl:ObjectProperty ;
     rdfs:domain :Constraint ;
     rdfs:range ns1:LtlFormula .
+
+:hasNuxmvSyntax a owl:AnnotationProperty ;
+    rdfs:domain ns1:LtlOperator ;
+    rdfs:range xsd:string .
 
 :hasPart a owl:ObjectProperty ;
     rdfs:domain :PartOf ;
@@ -189,6 +211,8 @@
 :isDependentOptional a owl:DatatypeProperty ;
     rdfs:domain :DecisionalDependency ;
     rdfs:range xsd:boolean .
+
+:onGuard a owl:DatatypeProperty .
 
 ns1:Or a owl:Class ;
     :hasLolaSyntax "OR" ;
@@ -259,6 +283,7 @@ rdfs:type a owl:AnnotationProperty .
     rdfs:label "cap1" ;
     :hasDecisionTask :Perform_chest_x-ray ;
     :hasDependentTask :Give_antibiotics ;
+    :hasGuard :cap_guard_sepsisonset ;
     :hasLtlFormula :CAP_1_L1 ;
     :isDecisionOptional true ;
     :isDependentOptional true .
@@ -285,6 +310,7 @@ rdfs:type a owl:AnnotationProperty .
     rdfs:label "cap2" ;
     :hasDecisionTask :PCR_testing_for_Legionella ;
     :hasDependentTask :Give_antibiotics ;
+    :hasGuard :cap_guard_sepsisonset ;
     :hasLtlFormula :CAP_2_L1 ;
     :isDecisionOptional true ;
     :isDependentOptional true .
@@ -306,6 +332,14 @@ rdfs:type a owl:AnnotationProperty .
 :CAP_2_L1_1_2_1 a ns1:Negation ;
     ns1:hasOperand :Give_antibiotics .
 
+:CAP_3 a :Conflict,
+        owl:NamedIndividual ;
+    rdfs:label "cap3" ;
+    :hasGuard :cap_guard_sepsisonset ;
+    :hasInterferedTask :Blood_cultures ;
+    :hasInterferingTask :Give_antibiotics ;
+    :hasLtlFormula :CAP_3_L1 .
+
 :CAP_3_L1 a ns1:Globally ;
     ns1:hasOperand :CAP_3_L1_1 .
 
@@ -323,58 +357,51 @@ rdfs:type a owl:AnnotationProperty .
 :CAP_3_L1_1_2_1 a ns1:Negation ;
     ns1:hasOperand :Give_antibiotics .
 
-:CAP_4 a :Conflict,
-        owl:NamedIndividual ;
-    rdfs:label "cap4" ;
-    :hasInterferedTask :Blood_cultures ;
-    :hasInterferingTask :Give_antibiotics ;
-    :hasLtlFormula :CAP_4_L1 .
+:CAP_3_dd_L1 a ns1:Globally ;
+    ns1:hasOperand :CAP_3_dd_L1_1 .
 
-:CAP_4_L1 a ns1:Globally ;
-    ns1:hasOperand :CAP_4_L1_1 .
+:CAP_3_dd_L1_1 a ns1:Implies ;
+    ns1:hasLeftOperand :CAP_3_dd_L1_1_1 ;
+    ns1:hasRightOperand :CAP_3_dd_L1_1_2 .
 
-:CAP_4_L1_1 a ns1:Implies ;
-    ns1:hasLeftOperand :CAP_4_L1_1_1 ;
-    ns1:hasRightOperand :CAP_4_L1_1_2 .
-
-:CAP_4_L1_1_1 a ns1:Eventually ;
+:CAP_3_dd_L1_1_1 a ns1:Eventually ;
     ns1:hasOperand :Blood_cultures .
 
-:CAP_4_L1_1_2 a ns1:Until ;
-    ns1:hasLeftOperand :CAP_4_L1_1_2_1 ;
+:CAP_3_dd_L1_1_2 a ns1:Until ;
+    ns1:hasLeftOperand :CAP_3_dd_L1_1_2_1 ;
     ns1:hasRightOperand :Blood_cultures .
 
-:CAP_4_L1_1_2_1 a ns1:Negation ;
+:CAP_3_dd_L1_1_2_1 a ns1:Negation ;
     ns1:hasOperand :Give_antibiotics .
 
-:CAP_6 a :PrioritizedConditional,
+:CAP_5 a :PrioritizedConditional,
         owl:NamedIndividual ;
-    rdfs:label "cap6" ;
+    rdfs:label "cap5" ;
     :hasCondition :Sepsis_onset ;
     :hasConditionMarker <http://notation3.org/constraints.owl#Mark:_sepsis_onset> ;
     :hasConditionalTask :Give_antibiotics ;
     :hasDecisionTask :Check_for_sepsis_onset ;
-    :hasLtlFormula :CAP_6_L1,
-        :CAP_6_L2 .
+    :hasLtlFormula :CAP_5_L1,
+        :CAP_5_L2 .
 
-:CAP_6_L1 a ns1:Globally ;
-    ns1:hasOperand :CAP_6_L1_1 .
+:CAP_5_L1 a ns1:Globally ;
+    ns1:hasOperand :CAP_5_L1_1 .
 
-:CAP_6_L1_1 a ns1:Implies ;
+:CAP_5_L1_1 a ns1:Implies ;
     ns1:hasLeftOperand <http://notation3.org/constraints.owl#Mark:_sepsis_onset> ;
-    ns1:hasRightOperand :CAP_6_L1_1_2 .
+    ns1:hasRightOperand :CAP_5_L1_1_2 .
 
-:CAP_6_L1_1_2 a ns1:Next ;
+:CAP_5_L1_1_2 a ns1:Next ;
     ns1:hasOperand :Give_antibiotics .
 
-:CAP_6_L2 a ns1:Globally ;
-    ns1:hasOperand :CAP_6_L2_1 .
+:CAP_5_L2 a ns1:Globally ;
+    ns1:hasOperand :CAP_5_L2_1 .
 
-:CAP_6_L2_1 a ns1:Implies ;
-    ns1:hasLeftOperand :CAP_6_L2_1_1 ;
+:CAP_5_L2_1 a ns1:Implies ;
+    ns1:hasLeftOperand :CAP_5_L2_1_1 ;
     ns1:hasRightOperand :Check_for_sepsis_onset .
 
-:CAP_6_L2_1_1 a ns1:Next ;
+:CAP_5_L2_1_1 a ns1:Next ;
     ns1:hasOperand <http://notation3.org/constraints.owl#Mark:_sepsis_onset> .
 
 :CBC a :Task,
@@ -436,43 +463,21 @@ rdfs:type a owl:AnnotationProperty .
 :COPD_3_L2_1_1 a ns1:Next ;
     ns1:hasOperand <http://notation3.org/constraints.owl#Mark:_resuscitation_need> .
 
-:COPD_4 a :DecisionalDependency,
+:COPD_4_L1_1 a ns1:Eventually,
         owl:NamedIndividual ;
-    rdfs:label "copd4" ;
-    :hasDecisionTask :Perform_physical_examination ;
-    :hasDependentTask :Conduct_baseline_blood_work ;
-    :hasLtlFormula :COPD_4_L1 ;
-    :isDecisionOptional false ;
-    :isDependentOptional false .
-
-:COPD_4_L1 a ns1:And ;
-    ns1:hasLeftOperand :COPD_4_L1_1 ;
-    ns1:hasRightOperand :COPD_4_L1_2 .
-
-:COPD_4_L1_1 a ns1:Eventually ;
     ns1:hasOperand :Conduct_baseline_blood_work .
 
-:COPD_4_L1_2 a ns1:Until ;
+:COPD_4_L1_2 a ns1:Until,
+        owl:NamedIndividual ;
     ns1:hasLeftOperand :COPD_4_L1_2_1 ;
     ns1:hasRightOperand :Perform_physical_examination .
 
-:COPD_4_L1_2_1 a ns1:Negation ;
+:COPD_4_L1_2_1 a ns1:Negation,
+        owl:NamedIndividual ;
     ns1:hasOperand :Conduct_baseline_blood_work .
 
-:COPD_5 a :DecisionalDependency,
+:COPD_5_L1_1 a ns1:Negation,
         owl:NamedIndividual ;
-    rdfs:label "copd5" ;
-    :hasDecisionTask :Assess_level_of_care_required ;
-    :hasDependentTask :Admit_to_hospital ;
-    :hasLtlFormula :COPD_5_L1 ;
-    :isDecisionOptional false ;
-    :isDependentOptional true .
-
-:COPD_5_L1 a ns1:Until ;
-    ns1:hasLeftOperand :COPD_5_L1_1 ;
-    ns1:hasRightOperand :Assess_level_of_care_required .
-
-:COPD_5_L1_1 a ns1:Negation ;
     ns1:hasOperand :Admit_to_hospital .
 
 :Calculate_heart_failure_risk_score a :Task,
@@ -773,10 +778,6 @@ rdfs:type a owl:AnnotationProperty .
         owl:NamedIndividual ;
     rdfs:label "Resuscitation need" .
 
-:Sepsis_onset a :Condition,
-        owl:NamedIndividual ;
-    rdfs:label "Sepsis onset" .
-
 :Stroke_1_1 a :EntryPoint,
         owl:NamedIndividual ;
     rdfs:label "stroke11" ;
@@ -993,59 +994,39 @@ rdfs:type a owl:AnnotationProperty .
 :Stroke_4_2_L1_1_2 a ns1:Next ;
     ns1:hasOperand :last .
 
-:Stroke_4_3 a :DecisionalDependency,
+:Stroke_4_3_L1_1 a ns1:Implies,
         owl:NamedIndividual ;
-    rdfs:label "stroke43" ;
-    :hasDecisionTask :Expert_healthcare_provider_interpretation_of_the_brain_imaging ;
-    :hasDependentTask :Evaluate_patients_for_endovascular_therapy ;
-    :hasLtlFormula :Stroke_4_3_L1 ;
-    :isDecisionOptional true ;
-    :isDependentOptional true .
-
-:Stroke_4_3_L1 a ns1:Globally ;
-    ns1:hasOperand :Stroke_4_3_L1_1 .
-
-:Stroke_4_3_L1_1 a ns1:Implies ;
     ns1:hasLeftOperand :Stroke_4_3_L1_1_1 ;
     ns1:hasRightOperand :Stroke_4_3_L1_1_2 .
 
-:Stroke_4_3_L1_1_1 a ns1:Eventually ;
+:Stroke_4_3_L1_1_1 a ns1:Eventually,
+        owl:NamedIndividual ;
     ns1:hasOperand :Expert_healthcare_provider_interpretation_of_the_brain_imaging .
 
-:Stroke_4_3_L1_1_2 a ns1:Until ;
+:Stroke_4_3_L1_1_2 a ns1:Until,
+        owl:NamedIndividual ;
     ns1:hasLeftOperand :Stroke_4_3_L1_1_2_1 ;
     ns1:hasRightOperand :Expert_healthcare_provider_interpretation_of_the_brain_imaging .
 
-:Stroke_4_3_L1_1_2_1 a ns1:Negation ;
+:Stroke_4_3_L1_1_2_1 a ns1:Negation,
+        owl:NamedIndividual ;
     ns1:hasOperand :Evaluate_patients_for_endovascular_therapy .
 
-:Stroke_4_4 a :DecisionalDependency,
+:Stroke_4_4_L1_1 a ns1:Negation,
         owl:NamedIndividual ;
-    rdfs:label "stroke44" ;
-    :hasDecisionTask :Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_%28NIHSS_or_CNS_for_stroke%29 ;
-    :hasDependentTask :Evaluate_patients_for_endovascular_therapy ;
-    :hasLtlFormula :Stroke_4_4_L1 ;
-    :isDecisionOptional false ;
-    :isDependentOptional true .
-
-:Stroke_4_4_L1 a ns1:Until ;
-    ns1:hasLeftOperand :Stroke_4_4_L1_1 ;
-    ns1:hasRightOperand :Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_%28NIHSS_or_CNS_for_stroke%29 .
-
-:Stroke_4_4_L1_1 a ns1:Negation ;
     ns1:hasOperand :Evaluate_patients_for_endovascular_therapy .
 
 :Troponin_test a :Task,
         owl:NamedIndividual ;
     rdfs:label "Troponin test" .
 
-:cap5 a :EntryPoint,
+:cap4 a :EntryPoint,
         owl:NamedIndividual ;
-    rdfs:label "cap5" ;
-    :hasLtlFormula :cap5_L1 ;
+    rdfs:label "cap4" ;
+    :hasLtlFormula :cap4_L1 ;
     :hasTask :Check_for_sepsis_onset .
 
-:cap5_L1 a ns1:Next ;
+:cap4_L1 a ns1:Next ;
     ns1:hasOperand :Check_for_sepsis_onset .
 
 :copd_p1 a :PartOf,
@@ -1179,11 +1160,63 @@ rdfs:type a owl:AnnotationProperty .
 :stroke2_a2_L6_2_1 a ns1:Eventually ;
     ns1:hasOperand :Rectal_ASA_should_be_offered .
 
+:stroke43 a :DecisionalDependency,
+        owl:NamedIndividual ;
+    rdfs:label "stroke43" ;
+    :hasDecisionTask :Monitor_patient_closely ;
+    :hasDependentTask :Screen_swallowing_ability_when_clinically_appropriate ;
+    :hasLtlFormula :stroke43_L1 ;
+    :isDecisionOptional true ;
+    :isDependentOptional true .
+
+:stroke43_L1 a ns1:Globally ;
+    ns1:hasOperand :stroke43_L1_1 .
+
+:stroke43_L1_1 a ns1:Implies ;
+    ns1:hasLeftOperand :stroke43_L1_1_1 ;
+    ns1:hasRightOperand :stroke43_L1_1_2 .
+
+:stroke43_L1_1_1 a ns1:Eventually ;
+    ns1:hasOperand :Monitor_patient_closely .
+
+:stroke43_L1_1_2 a ns1:Until ;
+    ns1:hasLeftOperand :stroke43_L1_1_2_1 ;
+    ns1:hasRightOperand :Monitor_patient_closely .
+
+:stroke43_L1_1_2_1 a ns1:Negation ;
+    ns1:hasOperand :Screen_swallowing_ability_when_clinically_appropriate .
+
+:stroke44 a :Dependency,
+        owl:NamedIndividual ;
+    rdfs:label "stroke44" ;
+    :hasDependentTask <http://notation3.org/constraints.owl#Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication,_fluid,_or_food> ;
+    :hasLtlFormula :stroke44_L1 ;
+    :hasPrimaryTask :Make_patient_NPO_\(nothing_by_mouth\)_initially ;
+    :isDecisionOptional true ;
+    :isDependentOptional true .
+
+:stroke44_L1 a ns1:Globally ;
+    ns1:hasOperand :stroke44_L1_1 .
+
+:stroke44_L1_1 a ns1:Implies ;
+    ns1:hasLeftOperand :stroke44_L1_1_1 ;
+    ns1:hasRightOperand :stroke44_L1_1_2 .
+
+:stroke44_L1_1_1 a ns1:Eventually ;
+    ns1:hasOperand :Make_patient_NPO_\(nothing_by_mouth\)_initially .
+
+:stroke44_L1_1_2 a ns1:Until ;
+    ns1:hasLeftOperand :stroke44_L1_1_2_1 ;
+    ns1:hasRightOperand :Make_patient_NPO_\(nothing_by_mouth\)_initially .
+
+:stroke44_L1_1_2_1 a ns1:Negation ;
+    ns1:hasOperand <http://notation3.org/constraints.owl#Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication,_fluid,_or_food> .
+
 :stroke45 a :DecisionalDependency,
         owl:NamedIndividual ;
     rdfs:label "stroke45" ;
-    :hasDecisionTask :Monitor_patient_closely ;
-    :hasDependentTask :Screen_swallowing_ability_when_clinically_appropriate ;
+    :hasDecisionTask :Advanced_CT_and_multiphase_CTA ;
+    :hasDependentTask :Expert_healthcare_provider_interpretation_of_the_brain_imaging ;
     :hasLtlFormula :stroke45_L1 ;
     :isDecisionOptional true ;
     :isDependentOptional true .
@@ -1196,21 +1229,21 @@ rdfs:type a owl:AnnotationProperty .
     ns1:hasRightOperand :stroke45_L1_1_2 .
 
 :stroke45_L1_1_1 a ns1:Eventually ;
-    ns1:hasOperand :Monitor_patient_closely .
+    ns1:hasOperand :Advanced_CT_and_multiphase_CTA .
 
 :stroke45_L1_1_2 a ns1:Until ;
     ns1:hasLeftOperand :stroke45_L1_1_2_1 ;
-    ns1:hasRightOperand :Monitor_patient_closely .
+    ns1:hasRightOperand :Advanced_CT_and_multiphase_CTA .
 
 :stroke45_L1_1_2_1 a ns1:Negation ;
-    ns1:hasOperand :Screen_swallowing_ability_when_clinically_appropriate .
+    ns1:hasOperand :Expert_healthcare_provider_interpretation_of_the_brain_imaging .
 
-:stroke46 a :Dependency,
+:stroke46 a :DecisionalDependency,
         owl:NamedIndividual ;
     rdfs:label "stroke46" ;
-    :hasDependentTask <http://notation3.org/constraints.owl#Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication,_fluid,_or_food> ;
+    :hasDecisionTask :Perfusion_CT ;
+    :hasDependentTask :Expert_healthcare_provider_interpretation_of_the_brain_imaging ;
     :hasLtlFormula :stroke46_L1 ;
-    :hasPrimaryTask :Make_patient_NPO_\(nothing_by_mouth\)_initially ;
     :isDecisionOptional true ;
     :isDependentOptional true .
 
@@ -1222,19 +1255,19 @@ rdfs:type a owl:AnnotationProperty .
     ns1:hasRightOperand :stroke46_L1_1_2 .
 
 :stroke46_L1_1_1 a ns1:Eventually ;
-    ns1:hasOperand :Make_patient_NPO_\(nothing_by_mouth\)_initially .
+    ns1:hasOperand :Perfusion_CT .
 
 :stroke46_L1_1_2 a ns1:Until ;
     ns1:hasLeftOperand :stroke46_L1_1_2_1 ;
-    ns1:hasRightOperand :Make_patient_NPO_\(nothing_by_mouth\)_initially .
+    ns1:hasRightOperand :Perfusion_CT .
 
 :stroke46_L1_1_2_1 a ns1:Negation ;
-    ns1:hasOperand <http://notation3.org/constraints.owl#Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication,_fluid,_or_food> .
+    ns1:hasOperand :Expert_healthcare_provider_interpretation_of_the_brain_imaging .
 
 :stroke47 a :DecisionalDependency,
         owl:NamedIndividual ;
     rdfs:label "stroke47" ;
-    :hasDecisionTask :Advanced_CT_and_multiphase_CTA ;
+    :hasDecisionTask <http://notation3.org/constraints.owl#Rapid_brain_imaging_(non-contrast_CT_or_MRI)_and_CTA_(Door_to_CT/CTA_should_be_less_than_25_minutes)> ;
     :hasDependentTask :Expert_healthcare_provider_interpretation_of_the_brain_imaging ;
     :hasLtlFormula :stroke47_L1 ;
     :isDecisionOptional true ;
@@ -1248,65 +1281,13 @@ rdfs:type a owl:AnnotationProperty .
     ns1:hasRightOperand :stroke47_L1_1_2 .
 
 :stroke47_L1_1_1 a ns1:Eventually ;
-    ns1:hasOperand :Advanced_CT_and_multiphase_CTA .
+    ns1:hasOperand <http://notation3.org/constraints.owl#Rapid_brain_imaging_(non-contrast_CT_or_MRI)_and_CTA_(Door_to_CT/CTA_should_be_less_than_25_minutes)> .
 
 :stroke47_L1_1_2 a ns1:Until ;
     ns1:hasLeftOperand :stroke47_L1_1_2_1 ;
-    ns1:hasRightOperand :Advanced_CT_and_multiphase_CTA .
-
-:stroke47_L1_1_2_1 a ns1:Negation ;
-    ns1:hasOperand :Expert_healthcare_provider_interpretation_of_the_brain_imaging .
-
-:stroke48 a :DecisionalDependency,
-        owl:NamedIndividual ;
-    rdfs:label "stroke48" ;
-    :hasDecisionTask :Perfusion_CT ;
-    :hasDependentTask :Expert_healthcare_provider_interpretation_of_the_brain_imaging ;
-    :hasLtlFormula :stroke48_L1 ;
-    :isDecisionOptional true ;
-    :isDependentOptional true .
-
-:stroke48_L1 a ns1:Globally ;
-    ns1:hasOperand :stroke48_L1_1 .
-
-:stroke48_L1_1 a ns1:Implies ;
-    ns1:hasLeftOperand :stroke48_L1_1_1 ;
-    ns1:hasRightOperand :stroke48_L1_1_2 .
-
-:stroke48_L1_1_1 a ns1:Eventually ;
-    ns1:hasOperand :Perfusion_CT .
-
-:stroke48_L1_1_2 a ns1:Until ;
-    ns1:hasLeftOperand :stroke48_L1_1_2_1 ;
-    ns1:hasRightOperand :Perfusion_CT .
-
-:stroke48_L1_1_2_1 a ns1:Negation ;
-    ns1:hasOperand :Expert_healthcare_provider_interpretation_of_the_brain_imaging .
-
-:stroke49 a :DecisionalDependency,
-        owl:NamedIndividual ;
-    rdfs:label "stroke49" ;
-    :hasDecisionTask <http://notation3.org/constraints.owl#Rapid_brain_imaging_(non-contrast_CT_or_MRI)_and_CTA_(Door_to_CT/CTA_should_be_less_than_25_minutes)> ;
-    :hasDependentTask :Expert_healthcare_provider_interpretation_of_the_brain_imaging ;
-    :hasLtlFormula :stroke49_L1 ;
-    :isDecisionOptional true ;
-    :isDependentOptional true .
-
-:stroke49_L1 a ns1:Globally ;
-    ns1:hasOperand :stroke49_L1_1 .
-
-:stroke49_L1_1 a ns1:Implies ;
-    ns1:hasLeftOperand :stroke49_L1_1_1 ;
-    ns1:hasRightOperand :stroke49_L1_1_2 .
-
-:stroke49_L1_1_1 a ns1:Eventually ;
-    ns1:hasOperand <http://notation3.org/constraints.owl#Rapid_brain_imaging_(non-contrast_CT_or_MRI)_and_CTA_(Door_to_CT/CTA_should_be_less_than_25_minutes)> .
-
-:stroke49_L1_1_2 a ns1:Until ;
-    ns1:hasLeftOperand :stroke49_L1_1_2_1 ;
     ns1:hasRightOperand <http://notation3.org/constraints.owl#Rapid_brain_imaging_(non-contrast_CT_or_MRI)_and_CTA_(Door_to_CT/CTA_should_be_less_than_25_minutes)> .
 
-:stroke49_L1_1_2_1 a ns1:Negation ;
+:stroke47_L1_1_2_1 a ns1:Negation ;
     ns1:hasOperand :Expert_healthcare_provider_interpretation_of_the_brain_imaging .
 
 :taskOf a owl:ObjectProperty .
@@ -1315,6 +1296,14 @@ ns1:LtlAtom a owl:Class ;
     rdfs:comment "An atomic LTL fact." ;
     rdfs:subClassOf ns1:LtlFormula ;
     rdfs:type rdfs:Class .
+
+:Admit_to_hospital a :Task,
+        owl:NamedIndividual ;
+    rdfs:label "Admit to hospital" .
+
+:Assess_level_of_care_required a :Task,
+        owl:NamedIndividual ;
+    rdfs:label "Assess level of care required" .
 
 :Check_vitals a :Task,
         owl:NamedIndividual ;
@@ -1328,6 +1317,10 @@ ns1:LtlAtom a owl:Class ;
         owl:NamedIndividual ;
     rdfs:label "Medically stabilize patient while waiting for transfer" .
 
+:Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_%28NIHSS_or_CNS_for_stroke%29 a :Task,
+        owl:NamedIndividual ;
+    rdfs:label "Neurological examination to determine focal neurological deficits and assess stroke severity on a standardized stroke scale (NIHSS or CNS for stroke)" .
+
 :ProcessElement a owl:Class .
 
 <http://notation3.org/constraints.owl#Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication,_fluid,_or_food> a :Task,
@@ -1338,25 +1331,29 @@ ns1:LtlAtom a owl:Class ;
         owl:NamedIndividual ;
     rdfs:label "Screen swallowing ability when clinically appropriate" .
 
+:Sepsis_onset a :Condition,
+        owl:NamedIndividual ;
+    rdfs:label "Sepsis onset" .
+
 :Treat_in_ED a :Task,
         owl:NamedIndividual ;
     rdfs:label "Treat in ED" .
-
-:Admit_to_hospital a :Task,
-        owl:NamedIndividual ;
-    rdfs:label "Admit to hospital" .
 
 :Advanced_CT_and_multiphase_CTA a :Task,
         owl:NamedIndividual ;
     rdfs:label "Advanced CT and multiphase CTA" .
 
-:Assess_level_of_care_required a :Task,
+:Conduct_baseline_blood_work a :Task,
         owl:NamedIndividual ;
-    rdfs:label "Assess level of care required" .
+    rdfs:label "Conduct baseline blood work" .
 
 :Consultation_with_internist a :Task,
         owl:NamedIndividual ;
     rdfs:label "Consultation with internist" .
+
+:Evaluate_patients_for_endovascular_therapy a :Task,
+        owl:NamedIndividual ;
+    rdfs:label "Evaluate patients for endovascular therapy" .
 
 :Make_patient_NPO_\(nothing_by_mouth\)_initially a :Task,
         owl:NamedIndividual ;
@@ -1369,10 +1366,6 @@ ns1:LtlAtom a owl:Class ;
 :Monitor_patient_closely a :Task,
         owl:NamedIndividual ;
     rdfs:label "Monitor patient closely" .
-
-:Neurological_examination_to_determine_focal_neurological_deficits_and_assess_stroke_severity_on_a_standardized_stroke_scale_%28NIHSS_or_CNS_for_stroke%29 a :Task,
-        owl:NamedIndividual ;
-    rdfs:label "Neurological examination to determine focal neurological deficits and assess stroke severity on a standardized stroke scale (NIHSS or CNS for stroke)" .
 
 :Perform_glucose_measurement a :Task,
         owl:NamedIndividual ;
@@ -1397,11 +1390,6 @@ ns1:LtlAtom a owl:Class ;
         owl:NamedIndividual ;
     rdfs:label "Serum creatinine and electrolyte levels, troponin measurements, complete blood count, electrocardiogram, chest x-ray examination" .
 
-ns1:LtlOperator a owl:Class ;
-    rdfs:comment "An LTL operator for LTL formulas." ;
-    rdfs:subClassOf ns1:LtlFormula ;
-    rdfs:type rdfs:Class .
-
 <http://notation3.org/constraints.Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions> a :Task,
         owl:NamedIndividual ;
     rdfs:label "Assess and document relevant information to inform treatment and discharge decisions" .
@@ -1416,10 +1404,6 @@ ns1:LtlOperator a owl:Class ;
 
 :Condition a owl:Class ;
     rdfs:subClassOf :ProcessElement .
-
-:Conduct_baseline_blood_work a :Task,
-        owl:NamedIndividual ;
-    rdfs:label "Conduct baseline blood work" .
 
 :Conflict a owl:Class ;
     rdfs:subClassOf :Constraint .
@@ -1438,6 +1422,8 @@ ns1:LtlOperator a owl:Class ;
         owl:NamedIndividual ;
     rdfs:label "Extended-release dipyridamole 200 mg/ASA 25 mg bid" .
 
+:Guard a owl:Class .
+
 :Manage_patients%27_hydration%2C_pain%2C_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED a :Task,
         owl:NamedIndividual ;
     rdfs:label "Manage patient hydration, pain, risk of delirium and risk of pressure sores within the ED" .
@@ -1445,10 +1431,6 @@ ns1:LtlOperator a owl:Class ;
 <http://notation3.org/constraints.owl#Mark:_resuscitation_need> a :Task,
         owl:NamedIndividual ;
     rdfs:label "Mark: resuscitation need" .
-
-<http://notation3.org/constraints.owl#Mark:_sepsis_onset> a :Task,
-        owl:NamedIndividual ;
-    rdfs:label "Mark: sepsis onset" .
 
 :PCR_testing_for_Legionella a :Task,
         owl:NamedIndividual ;
@@ -1469,8 +1451,19 @@ ns1:LtlOperator a owl:Class ;
         owl:NamedIndividual ;
     rdfs:label "Repeat blood glucose measurement" .
 
+:cap_guard_sepsisonset a :Guard,
+        owl:NamedIndividual ;
+    :hasCondition :Sepsis_onset ;
+    :hasConditionMarker <http://notation3.org/constraints.owl#Mark:_sepsis_onset> ;
+    :onGuard false .
+
 :last a ns1:LtlAtom,
         owl:NamedIndividual .
+
+ns1:LtlOperator a owl:Class ;
+    rdfs:comment "An LTL operator for LTL formulas." ;
+    rdfs:subClassOf ns1:LtlFormula ;
+    rdfs:type rdfs:Class .
 
 :Check_for_sepsis_onset a :Task,
         owl:NamedIndividual ;
@@ -1487,12 +1480,12 @@ ns1:LtlOperator a owl:Class ;
 :EntryPoint a owl:Class ;
     rdfs:subClassOf :Constraint .
 
-:Evaluate_patients_for_endovascular_therapy a :Task,
-        owl:NamedIndividual ;
-    rdfs:label "Evaluate patients for endovascular therapy" .
-
 :ExitPoint a owl:Class ;
     rdfs:subClassOf :Constraint .
+
+<http://notation3.org/constraints.owl#Mark:_sepsis_onset> a :Task,
+        owl:NamedIndividual ;
+    rdfs:label "Mark: sepsis onset" .
 
 :Rapid_initial_evaluation_for_airway%2C_breathing%2C_and_circulation a :Task,
         owl:NamedIndividual ;
@@ -1538,13 +1531,13 @@ ns1:BinaryOperator a owl:Class ;
     rdfs:subClassOf ns1:LtlOperator ;
     rdfs:type rdfs:Class .
 
-:Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies a :Task,
-        owl:NamedIndividual ;
-    rdfs:label "Give patients appropriate cross-continuum secondary prevention assessments and therapies" .
-
 :Expert_healthcare_provider_interpretation_of_the_brain_imaging a :Task,
         owl:NamedIndividual ;
     rdfs:label "Expert healthcare provider interpretation of the brain imaging" .
+
+:Give_patients_appropriate_cross-continuum_secondary_prevention_assessments_and_therapies a :Task,
+        owl:NamedIndividual ;
+    rdfs:label "Give patients appropriate cross-continuum secondary prevention assessments and therapies" .
 
 :Perform_physical_examination a :Task,
         owl:NamedIndividual ;
@@ -1552,11 +1545,11 @@ ns1:BinaryOperator a owl:Class ;
 
 :ProcessModel a owl:Class .
 
-:Constraint a owl:Class .
-
 :Give_antibiotics a :Task,
         owl:NamedIndividual ;
     rdfs:label "Give antibiotics" .
+
+:Constraint a owl:Class .
 
 :Risk_assessment_%2F_stratification a :Task,
         owl:NamedIndividual ;
@@ -1584,6 +1577,9 @@ ns1:Globally a owl:Class ;
     rdfs:subClassOf ns1:UnaryOperator ;
     rdfs:type rdfs:Class .
 
+:DecisionalDependency a owl:Class ;
+    rdfs:subClassOf :Dependency .
+
 ns1:Until a owl:Class ;
     :hasLolaSyntax "U" ;
     :hasNuxmvSyntax "U" ;
@@ -1595,9 +1591,6 @@ ns1:Implies a owl:Class ;
     :hasNuxmvSyntax "->" ;
     rdfs:subClassOf ns1:BinaryOperator ;
     rdfs:type rdfs:Class .
-
-:DecisionalDependency a owl:Class ;
-    rdfs:subClassOf :Dependency .
 
 ns1:Negation a owl:Class ;
     :hasLolaSyntax "NOT" ;

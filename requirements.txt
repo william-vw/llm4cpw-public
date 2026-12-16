@@ -12,3 +12,4 @@ py-bipartite-matching>=0.2
 PyYAML>=6.0
 rdflib>=7.0
 svgwrite>=1.4
+pingouin>=0.7

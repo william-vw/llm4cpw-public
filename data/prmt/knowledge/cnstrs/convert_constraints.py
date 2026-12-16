@@ -96,32 +96,36 @@ def create_ltl_constraints(ontology_path, constraints=None, check=True, overwrit
         constraints = {c for cls in g.transitive_subjects(RDFS.subClassOf, CNSTR.Constraint)
                        if cls != CNSTR.Constraint
                        for c in g.subjects(RDF.type, cls)}
-    for constraint in sorted(constraints, key=_natural_key):
-        constraint = URIRef(constraint)
-        if (constraint, RDF.type, CNSTR.LtlConstraint) in g:
-            continue
-        specs = _constraint_specs(constraint, g)
-        previous = sorted(g.objects(constraint, CNSTR.hasLtlFormula), key=_natural_key)
-        if check:
-            old_trees = sorted(repr(_formula_tree(f, g)) for f in previous)
-            old_syntax = [ltl_formula_to_syntax(f, g) for f in previous]
+    constraints = [URIRef(c) for c in sorted(constraints, key=_natural_key)
+                   if (URIRef(c), RDF.type, CNSTR.LtlConstraint) not in g]
 
-        for formula in previous:
+    # first remove the formulas attached so far from all constraints, so that the names of the new formulas
+    # can't clash with those of formulas about to be replaced (e.g. after the constraints were renumbered)
+    previous, old_trees, old_syntax = {}, {}, {}
+    for constraint in constraints:
+        previous[constraint] = sorted(g.objects(constraint, CNSTR.hasLtlFormula), key=_natural_key)
+        if check:
+            old_trees[constraint] = sorted(repr(_formula_tree(f, g)) for f in previous[constraint])
+            old_syntax[constraint] = [ltl_formula_to_syntax(f, g) for f in previous[constraint]]
+    specs = {constraint: _constraint_specs(constraint, g) for constraint in constraints}
+    for constraint in constraints:
+        for formula in previous[constraint]:
             _remove_formula(g, formula)
         g.remove((constraint, CNSTR.hasLtlFormula, None))
 
+    for constraint in constraints:
         formulas = []
-        for i, spec in enumerate(specs, 1):
+        for i, spec in enumerate(specs[constraint], 1):
             root = URIRef(f"{constraint}_L{i}")
             if (root, None, None) in g:
                 raise ValueError(f"cannot attach a new formula to {_label(constraint, g)}: {root} already exists")
             formulas.append(_add_formula(g, root, spec))
             g.add((constraint, CNSTR.hasLtlFormula, root))
 
-        if check and old_trees != sorted(repr(_formula_tree(f, g)) for f in formulas):
+        if check and old_trees[constraint] != sorted(repr(_formula_tree(f, g)) for f in formulas):
             warnings.warn(f"{_label(constraint, g)}: the formulas created from its properties differ from the "
                           f"ones it had attached: created {[ltl_formula_to_syntax(f, g) for f in formulas]}, "
-                          f"previously attached {old_syntax}", stacklevel=2)
+                          f"previously attached {old_syntax[constraint]}", stacklevel=2)
 
     if overwrite:
         g.serialize(destination=str(ontology_path), format="turtle")
@@ -150,7 +154,6 @@ def _constraint_specs(c, g):
         order = before(obj(primary), dependent, optional)
         return [("And", ("Eventually", dependent), order) if mandatory else order]
     if CNSTR.Conflict in types:
-        # Conflict has no isDecisionOptional in the ontology, yet its attached formulas use the optional form
         return [before(obj(CNSTR.hasInterferedTask), obj(CNSTR.hasInterferingTask), True)]
     if CNSTR.EntryPoint in types:
         return [("Next", obj(CNSTR.hasTask))]
@@ -259,11 +262,14 @@ def convert_constraint(constraint, graph, target: Target = Target.SYNTAX, out_sy
         if (constraint, RDF.type, CNSTR.LtlConstraint) in g:
             narration = "\n".join(ltl_formula_to_narration(f, g) for f in formulas)
         else:
-            narration = ontology_constraint_to_narration(constraint, g)
+            narration = _guard_narration(constraint, ontology_constraint_to_narration(constraint, g), g)
         return [{"name": name, "type": "narration", "narration": narration}]
 
     names = [name] if len(formulas) == 1 else [f"{name}_{i}" for i in range(1, len(formulas) + 1)]
-    return [{"name": n, "type": "raw", "formula": _toplevel_formula_to_syntax(formula, g, out_syntax)}
+    return [{"name": n, "type": "raw",
+             "formula": _guard_formula(
+                 constraint, _toplevel_formula_to_syntax(formula, g, out_syntax, quantify=_guard(constraint, g) is None),
+                 g, out_syntax)}
             for n, formula in zip(names, formulas)]
 
 
@@ -427,11 +433,6 @@ def ltl_formula_to_syntax(formula, graph, out_syntax: Syntax = Syntax.DEFAULT):
 
     types = set(g.objects(formula, RDF.type))
 
-    if out_syntax is Syntax.LOLA:
-        rewritten = _lola_mutex_rewrite(formula, types, g)
-        if rewritten is not None:
-            return rewritten
-
     if CNSTR.Task in types:
         return _label(formula, g)
     if LTL.LtlAtom in types:
@@ -465,7 +466,44 @@ def ltl_formula_to_syntax(formula, graph, out_syntax: Syntax = Syntax.DEFAULT):
 _TEMPORAL_KINDS = {"Globally", "Eventually", "Next", "Until", "WeakUntil", "Release"}
 
 
-def _toplevel_formula_to_syntax(formula, graph, out_syntax: Syntax = Syntax.DEFAULT):
+def _guard(constraint, g):
+    """(guard marker label (quoted), guard condition label (quoted), onGuard) of the constraint's Guard
+    (hasGuard), or None if it has none. The guard's marker is hasConditionMarker, its condition hasCondition;
+    onGuard (default true) tells whether the constraint applies when the condition is met (true) or not (false)."""
+    guard = g.value(constraint, CNSTR.hasGuard)
+    if guard is None:
+        return None
+    marker, condition = g.value(guard, CNSTR.hasConditionMarker), g.value(guard, CNSTR.hasCondition)
+    if marker is None or condition is None:
+        raise ValueError(f"{_label(guard, g)} (guard of {_label(constraint, g)}) needs a hasConditionMarker "
+                         "and a hasCondition")
+    on = g.value(guard, CNSTR.onGuard)
+    return _label(marker, g), _label(condition, g), True if on is None else bool(on)
+
+
+def _guard_formula(constraint, text, g, out_syntax):
+    """Wrap the formula `text` of a constraint with a guard: `A (F marker -> (text))` if onGuard, else
+    `A ((NOT F marker) -> ( text))`; unchanged for a constraint without a guard."""
+    guard = _guard(constraint, g)
+    if guard is None:
+        return text
+    marker, _, on = guard
+    if on:
+        return f"A (F {marker} -> ( {text}))"
+    negation = "!" if out_syntax is Syntax.NUXMV else "NOT"
+    return f"A (({negation} F {marker}) -> ( {text}))"
+
+
+def _guard_narration(constraint, text, g):
+    """Prefix the narration `text` of a constraint with its guard: `In case the condition "Y" is [not] met, ...`."""
+    guard = _guard(constraint, g)
+    if guard is None or not text:
+        return text
+    _, condition, on = guard
+    return f'In case the condition {condition} is {"" if on else "not "}met, {text[0].lower()}{text[1:]}'
+
+
+def _toplevel_formula_to_syntax(formula, graph, out_syntax: Syntax = Syntax.DEFAULT, quantify=True):
     """ltl_formula_to_syntax for the outermost formula of a constraint, which -- for LoLA -- needs care that
     nested formulas don't: LoLA splits a top-level `->` or `OR` between two temporal formulas into two
     separate "holds on all runs" checks (each side gets its own Buechi automaton) instead of checking every
@@ -474,8 +512,9 @@ def _toplevel_formula_to_syntax(formula, graph, out_syntax: Syntax = Syntax.DEFA
     strong U demands "A" on the runs that don't). Inside a G, or as a single temporal formula, the same
     connective is checked per run, as intended.
 
-    So a known shape is wrapped in G (see _lola_split_rewrite), and any other such top-level `->`/`OR` gets a
-    warning.
+    So a known shape is wrapped in G (see _lola_split_rewrite), a mutual exclusion `F X -> NOT F Y` gets an
+    explicit outer `A (...)` (see _is_mutex_formula; omitted with quantify=False, when a guard's own `A (...)`
+    already quantifies the formula), and any other such top-level `->`/`OR` gets a warning.
     """
     if out_syntax is Syntax.LOLA:
         formula = URIRef(formula)
@@ -484,7 +523,10 @@ def _toplevel_formula_to_syntax(formula, graph, out_syntax: Syntax = Syntax.DEFA
             return rewritten
 
         types = set(graph.objects(formula, RDF.type))
-        if _lola_mutex_rewrite(formula, types, graph) is None:
+        if _is_mutex_formula(formula, types, graph):
+            text = ltl_formula_to_syntax(formula, graph, out_syntax)  # already parenthesised: `(F X -> NOT F Y)`
+            return f"A {text}" if quantify else text
+        else:
             tree = _formula_tree(formula, graph)
             if tree[0] in ("Implies", "Or") and all(_has_temporal(t) for t in tree[1:]):
                 warnings.warn(
@@ -526,41 +568,34 @@ def _lola_split_rewrite(formula, g):
     return f"G {ltl_formula_to_syntax(formula, g, Syntax.LOLA)}"
 
 
-def _lola_mutex_rewrite(formula, types, g):
-    """For a formula of the shape `F X -> NOT F Y` (mutual exclusion between X and Y over the
-    whole trace), return the LoLA syntax of the equivalent `G (X -> NOT F Y) AND G (Y -> NOT F X)`
-    instead, or None if `formula` doesn't match that shape.
+def _is_mutex_formula(formula, types, g):
+    """True if `formula` has the shape `F X -> NOT F Y`: mutual exclusion between X and Y over the whole trace.
 
-    LoLA's LTL/Buechi engine has been observed to answer this raw shape incorrectly -- e.g.
-    reporting a violation whose witness path never actually fires X -- on nets using this
-    ontology's event_per_state encoding (transient per-firing event places), even though X and Y
-    are structurally alternative (XOR-gateway) tasks that can never both occur. The G-wrapped
-    reformulation is logically equivalent (checked exhaustively over the FX/FY truth-table) but
-    is model-checked correctly, matching the shape of the response/precedence formulas that
-    already work reliably.
+    For LoLA such a formula must be written with an explicit outer path quantifier, `A (F X -> NOT F Y)`
+    (see _toplevel_formula_to_syntax). Without it LoLA splits the top-level `->` into two separate
+    "holds on all runs" checks, i.e. "X never happens on any run, or Y never happens on any run", which fails
+    on any net where X and Y merely sit on different branches of an XOR gateway -- even though they can never
+    both occur on the same run. (This was first mistaken for a Buechi-engine bug, and worked around by writing
+    the equivalent `G (X -> NOT F Y) AND G (Y -> NOT F X)`; the quantifier is the actual fix.) Inside `A (...)`
+    the implication is checked per run, as intended, and gives the same verdict as the two-G form.
     """
     if LTL.Implies not in types:
-        return None
+        return False
 
     left, right = g.value(formula, LTL.hasLeftOperand), g.value(formula, LTL.hasRightOperand)
     if left is None or right is None:
-        return None
+        return False
 
     if LTL.Eventually not in set(g.objects(left, RDF.type)):
-        return None
+        return False
     if LTL.Negation not in set(g.objects(right, RDF.type)):
-        return None
+        return False
 
     not_operand = g.value(right, LTL.hasOperand)
     if not_operand is None or LTL.Eventually not in set(g.objects(not_operand, RDF.type)):
-        return None
+        return False
 
-    x, y = g.value(left, LTL.hasOperand), g.value(not_operand, LTL.hasOperand)
-    if x is None or y is None:
-        return None
-
-    x_s, y_s = ltl_formula_to_syntax(x, g, Syntax.LOLA), ltl_formula_to_syntax(y, g, Syntax.LOLA)
-    return f"(G ({x_s} -> NOT F {y_s}) AND G ({y_s} -> NOT F {x_s}))"
+    return g.value(left, LTL.hasOperand) is not None and g.value(not_operand, LTL.hasOperand) is not None
 
 
 def ontology_constraint_to_narration(constraint, graph):

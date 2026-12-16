@@ -126,6 +126,12 @@ def label_cat(name: str) -> str:
     return name.rsplit("_", 1)[0] if "_" in name else name
 
 
+def label_of(name: str, labels) -> str:
+    """The constraint (one of `labels`) that the check result `name` belongs to: the constraint itself
+    (e.g. stroke2_a1, copd_p1), or one of its formulas (e.g. cap5_1 of cap5)."""
+    return name if name in labels else label_cat(name)
+
+
 def key_of(path: str) -> str:
     """Last three path parts: <experiment>/<Run-...>/<file>. Absolute prefixes differ between machines/moves."""
     return "/".join(Path(path).parts[-3:])
@@ -234,7 +240,7 @@ def _vacuity_parts_of(c, types, g, cc):
 
 def ontology_vacuity_parts(ontology, cpw):
     """{constraint label: its implication parts (see _vacuity_parts_of)} for the constraints of `cpw` in the
-    ontology. The label is the one load_constraint_map returns, i.e. what label_cat gives for the names in the LTL file."""
+    ontology. The label is the one load_constraint_map returns, i.e. what label_of gives for the names in the LTL file."""
     cc = _convert_constraints_module()
     g = cc.load_ontology(Path(ontology))
     out = {}
@@ -258,9 +264,10 @@ def check_vacuity(ltl_res, ontology, cpw):
     model = ltl_res.model  # the checked Petri net: activity label -> event place, and the end condition
 
     # Constraint labels (as in the ontology) that were checked, and those with at least one failing LTL result.
-    # The LTL results are named per formula (cap6_1, cap6_2); label_cat drops the suffix to get the label (cap6).
-    checked = {label_cat(r.name) for r in ltl_res.results}
-    failed = {label_cat(r.name) for r in ltl_res.filter_results(False)}
+    # The LTL results are named per constraint or per formula (cap6_1, cap6_2 of cap6); see label_of.
+    labels = load_constraint_map(ontology, cpw)
+    checked = {label_of(r.name, labels) for r in ltl_res.results}
+    failed = {label_of(r.name, labels) for r in ltl_res.filter_results(False)}
 
     # task -> result of never(task); a task is the trigger of many parts (e.g. every pair of an Alternative
     # starts with the same task, a decision task is shared by several dependencies), so each is checked once
@@ -326,7 +333,6 @@ def compute_constraints(bpmn: Path, cpw: str, ltl_path: Path, ontology: str, vac
         try:
             vacuous, vacuous_parts = check_vacuity(ltl_res, ontology, cpw)
             n = len(ltl_res.results)
-            # None (NULL in the db) when there are none, rather than an empty string
             out.update(ltl_vacuous=",".join(vacuous) or None, ltl_vacuous_parts=",".join(vacuous_parts) or None,
                        ltl_score_nonvac=(len(ltl_res.filter_results(True)) - len(vacuous)) / n if n else 1.0)
         except Exception as e:
@@ -353,7 +359,7 @@ def compute_constraints(bpmn: Path, cpw: str, ltl_path: Path, ontology: str, vac
         # e.g. for CAP: {"cap1": "DecisionalDependency", "cap2": "DecisionalDependency", "cap4": "Conflict",
         # "cap5": "EntryPoint", "cap6": "PrioritizedConditional"}
         total = len(cpw_cnstrs)
-        failed = {label_cat(r.name) for res in (ltl_res, cnstr_res) for r in res.filter_results(False)}
+        failed = {label_of(r.name, cpw_cnstrs) for res in (ltl_res, cnstr_res) for r in res.filter_results(False)}
         succ = total - len(failed)  # (assume that `failed` is in cpw_cnstrs)
         out.update(cpw_succ_cnstrs=succ, cpw_total_cnstrs=total, cpw_score=succ / total if total else 1.0)
     except Exception as e:
