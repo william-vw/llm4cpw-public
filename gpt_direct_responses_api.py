@@ -244,7 +244,7 @@ def _repair_mode(model_id: str, reasoning_effort: str | None,
     raw = _call_api(model_id, reasoning_effort, messages)
     repairs_done = 0
 
-    repair_tmpl_path = os.path.join("data", "cpw", "prmpt", "repair_tmpl.txt")
+    repair_tmpl_path = os.path.join("data", "prmt", "repair_tmpl.txt")
 
     for repair in range(1, MAX_REPAIR + 1):
         xml_str = _extract_xml(raw)

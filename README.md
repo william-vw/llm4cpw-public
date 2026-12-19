@@ -168,11 +168,11 @@ We created an OWL2 DL knowledge constraint ontology to represent knowledge const
 and LTL_f formulas independent of any particular model checker notation.
 See `data/prmt/knowledge/cnstrs/constraints.owl`.
 
-It includes the following constraint classes: `DecisionalDependency`, `Conflict`, `EntryPoint`, `ExitPoint`,
-`PrioritizedConditional`, `Alternative`, `PartOf`, or a raw `LtlConstraint`. 
+It includes the following constraint classes: `TaskDependency`, `Conflict`, `EntryPoint`, `ExitPoint`,
+`Conditional`, `PrioritizedConditional`, `Alternative`, `PartOf`, or a raw `LtlConstraint`. 
 Every class except `PartOf` has an attached LTL_f formula (`hasLtlFormula`).
 
-To create knowledge constraints (e.g., decisional dependency) for a particular CPW, 
+To create knowledge constraints (e.g., task dependency) for a particular CPW, 
 you can instantiate the above classes. 
 Each constraint is attached to a `ProcessModel` class instance.
 The ontology currently contains instances for 8 CPW.

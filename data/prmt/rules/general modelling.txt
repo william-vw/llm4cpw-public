@@ -1,6 +1,6 @@
 1. Source-text fidelity
 Only model activities, conditions, roles, objects, and branches that are explicitly stated or clearly implied by the provided source text or knowledge statements. 
-Do NOT invent steps, roles, or decision branches that aren't supported by the text. In particular, do NOT create activities such as "wait for", "skip", "do nothing", or similar activities unless they are explicitly stated in the source text.
+Do NOT invent steps, roles, or decision branches that aren't supported by the text. In particular, do NOT create activities or signals such as "wait for", "skip", "do nothing" or similar, unless they are explicitly stated in the source text.
 Do NOT include duplicate activities.
 
 2. Modelling conditions
@@ -31,9 +31,10 @@ Split a single activity into multiple activities when it covers multiple distinc
 However, do not split an activity if the text lists multiple ways of performing the same activity in parenthesis, or when the text lists multiple reasons for performing the same activity.
 
 7. Activity labels
+Only use tasks to model activities found in the text. Do not use signals or other constructs. 
 Keep activity labels close to the wording in the source text. 
 Retain timing, frequency, threshold, and contextual information in activity labels or gateway conditions.
 Do not replace full terms with acronyms unless the acronym appears in the source text.
 
 8. Loops
-Avoid loops. Instead, repeat activities if needed.
+Do NOT include any loops in the process.

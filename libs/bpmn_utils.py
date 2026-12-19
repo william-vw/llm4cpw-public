@@ -190,3 +190,137 @@ def add_dummy_di(in_path, out_path, columns=_GRID_COLUMNS):
 
     tree.write(out_path, xml_declaration=True, encoding="UTF-8", pretty_print=True)
     return True
+
+# ---------------------------------------------------------------------------
+# pm4py workaround: intermediate events
+# ---------------------------------------------------------------------------
+
+def intermediate_events_to_tasks(src_path, dst_path):
+    """
+    Write a copy of the BPMN file at src_path to dst_path in which every
+    intermediateCatchEvent / intermediateThrowEvent is rewritten as a task
+    (same id, name and flows; event definitions are dropped).
+
+    pm4py.convert_to_petri_net() silently ignores any node that is not a task,
+    start/end event or gateway. An intermediate event on a path therefore
+    breaks the path in the resulting net (e.g. a parallel branch no longer
+    reaches its join), which makes LTL checks give wrong answers.
+
+    Returns the number of events rewritten.
+    """
+    tree = etree.parse(str(src_path))
+    root = tree.getroot()
+    count = 0
+    for ev in list(root.iter()):
+        if not isinstance(ev.tag, str):
+            continue
+        if _local_name(ev) not in ("intermediateCatchEvent", "intermediateThrowEvent"):
+            continue
+        ev.tag = etree.QName(BPMN_NS, "task")
+        for child in list(ev):
+            if _local_name(child).endswith("EventDefinition"):
+                ev.remove(child)
+        count += 1
+
+    tree.write(str(dst_path), xml_declaration=True, encoding="UTF-8")
+    return count
+
+
+def remove_loops(src_path, dst_path):
+    """
+    Write a copy of the BPMN file at src_path to dst_path in which every
+    loop-back sequence flow is removed, so that the model is acyclic.
+
+    Loop-back flows are the back edges of a depth-first search over the
+    sequence flows, starting at the start events (an edge into a node that is
+    still on the DFS stack). Every loop thus runs at most once; the
+    branch that would have repeated is pruned (see below). This is a deliberate simplification
+    applied to all models alike: with loops, a branch that spins forever
+    starves the other parallel branches (or the end of the process) and
+    makes "eventually" constraints fail on runs no real process instance
+    follows.
+
+    Returns the number of flows removed.
+    """
+    tree = etree.parse(str(src_path))
+    root = tree.getroot()
+    ns = {"b": BPMN_NS}
+    flows = list(root.iterfind(".//b:sequenceFlow", ns))
+    out = {}
+    for f in flows:
+        out.setdefault(f.get("sourceRef"), []).append(f)
+
+    starts = [e.get("id") for e in root.iterfind(".//b:startEvent", ns)]
+    state = {}                 # node id -> 1 (on stack) / 2 (done)
+    back = []
+    for st in starts:
+        if st in state:
+            continue
+        state[st] = 1
+        stack = [(st, iter(out.get(st, [])))]
+        while stack:
+            node, it = stack[-1]
+            for f in it:
+                tgt = f.get("targetRef")
+                if state.get(tgt) == 1:
+                    back.append(f)
+                elif tgt not in state:
+                    state[tgt] = 1
+                    stack.append((tgt, iter(out.get(tgt, []))))
+                    break
+            else:
+                state[node] = 2
+                stack.pop()
+
+    removed = list(back)
+    for f in back:
+        f.getparent().remove(f)
+
+    # The branch that led back now ends in a dead end: a token entering it would
+    # be lost and the process could never finish. Prune such branches (nodes
+    # without outgoing flows, other than end events), repeatedly, back to the
+    # decision that entered the loop.
+    alive = [f for f in flows if f not in removed]
+    node_tags = TASK_TYPES | EVENT_TYPES | GATEWAY_TYPES
+    nodes = {e.get("id"): e for e in root.iter()
+             if isinstance(e.tag, str) and _local_name(e) in node_tags and e.get("id")}
+    while True:
+        has_out = {f.get("sourceRef") for f in alive}
+        dead = [i for i, e in nodes.items()
+                if i not in has_out and _local_name(e) != "endEvent"]
+        if not dead:
+            break
+        for i in dead:
+            nodes[i].getparent().remove(nodes[i])
+            del nodes[i]
+        for f in [f for f in alive if f.get("targetRef") in dead]:
+            f.getparent().remove(f)
+            alive.remove(f)
+            removed.append(f)
+
+    ids = {f.get("id") for f in removed}
+    # drop the matching <incoming>/<outgoing> references, if the file has them
+    for el in list(root.iter()):
+        if isinstance(el.tag, str) and _local_name(el) in ("incoming", "outgoing") and (el.text or "").strip() in ids:
+            el.getparent().remove(el)
+
+    tree.write(str(dst_path), xml_declaration=True, encoding="UTF-8")
+    return len(back)
+
+
+def prepare_for_checking(src_path, dst_path):
+    """
+    The preprocessing applied to every BPMN model before it is converted to a
+    Petri net for constraint checking: intermediate events become tasks
+    (intermediate_events_to_tasks) and loops are removed (remove_loops).
+    Returns (number of events rewritten, number of loop-back flows removed).
+    """
+    import os, tempfile
+    fd, mid = tempfile.mkstemp(suffix=".bpmn")
+    os.close(fd)
+    try:
+        n_ev = intermediate_events_to_tasks(src_path, mid)
+        n_loops = remove_loops(mid, dst_path)
+    finally:
+        os.unlink(mid)
+    return n_ev, n_loops

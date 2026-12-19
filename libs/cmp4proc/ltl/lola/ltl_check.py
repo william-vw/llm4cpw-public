@@ -92,6 +92,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple, Union
 
 import pm4py
+from libs.bpmn_utils import prepare_for_checking
 from pm4py.objects.petri_net.obj import Marking, PetriNet
 
 from libs.cmp4proc.check_result import CheckResult, ConstraintResult
@@ -205,7 +206,15 @@ def load_petri_net(
 
         if verbose:
             print("[1] Reading BPMN model")
-        bpmn = pm4py.read_bpmn(source_file)
+        # pm4py silently drops intermediate events (breaking the paths through
+        # them), and unbounded loops starve parallel branches in LTL checks:
+        # see bpmn_utils.prepare_for_checking
+        with tempfile.TemporaryDirectory() as tmp:
+            clean = str(Path(tmp) / "clean.bpmn")
+            n_ev, n_loops = prepare_for_checking(source_file, clean)
+            if verbose and (n_ev or n_loops):
+                print(f"    Rewrote {n_ev} intermediate event(s) as tasks, removed {n_loops} loop-back flow(s)")
+            bpmn = pm4py.read_bpmn(clean)
 
         if verbose:
             print("[2] Converting BPMN to Petri net")
@@ -296,8 +305,18 @@ def construct_model(
     names: LolaNames,
     verbose: bool = True,
     event_semantics: str = "event_per_state",
+    fairness: Optional[str] = None,
 ) -> LolaModel:
     """
+    `fairness` (None (default), "weak" or "strong") declares every transition
+    of the net WEAK FAIR / STRONG FAIR (LoLA net syntax), which LoLA honours
+    when model-checking LTL formulas: only fair runs are considered. Without
+    it, a loop in one parallel branch may run forever and starve the other
+    branches, so "eventually" constraints about those branches fail on a run
+    no real process instance would follow. Weak fairness: a transition that
+    stays enabled cannot be postponed forever (this does not force the exit
+    of an XOR loop; strong fairness would).
+
     Build the LoLA net, choosing how "activity X occurred" is exposed
     to formulas via `event_semantics`:
 
@@ -491,6 +510,16 @@ def construct_model(
         extra_transitions=extra_transitions,
         suppress_produce=suppress_produce,
     )
+
+    if fairness is not None:
+        if fairness not in ("weak", "strong"):
+            raise ValueError(f"Unknown fairness: {fairness!r} (expected 'weak', 'strong' or None)")
+        net_text = re.sub(
+            r"^(TRANSITION \S+)$",
+            r"\1\n    " + fairness.upper() + " FAIR",
+            net_text,
+            flags=re.MULTILINE,
+        )
 
     return LolaModel(
         net_text=net_text,
@@ -792,6 +821,7 @@ def check_constraints(
     output_pnml: Optional[str] = None,
     verbose: bool = True,
     event_semantics: str = "event_per_state",
+    fairness: Optional[str] = None,
 ) -> LolaCheckResult:
     """
     Library entry point -- the single function client code (a web
@@ -882,6 +912,7 @@ def check_constraints(
         names,
         verbose=verbose,
         event_semantics=event_semantics,
+        fairness=fairness,
     )
 
     # if verbose:

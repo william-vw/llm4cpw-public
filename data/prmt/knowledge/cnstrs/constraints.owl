@@ -93,19 +93,9 @@ rdfs:type rdf:type owl:AnnotationProperty .
                rdfs:range :Constraint .
 
 
-###  http://notation3.org/constraints.owl#hasDecisionTask
-:hasDecisionTask rdf:type owl:ObjectProperty ;
-                 rdfs:domain [ rdf:type owl:Class ;
-                               owl:unionOf ( :Conditional
-                                             :DecisionalDependency
-                                           )
-                             ] ;
-                 rdfs:range :Task .
-
-
 ###  http://notation3.org/constraints.owl#hasDependentTask
 :hasDependentTask rdf:type owl:ObjectProperty ;
-                  rdfs:domain :Dependency ;
+                  rdfs:domain :TaskDependency ;
                   rdfs:range :Task .
 
 
@@ -140,9 +130,13 @@ rdfs:type rdf:type owl:AnnotationProperty .
          rdfs:range :Task .
 
 
-###  http://notation3.org/constraints.owl#hasPrimaryTask
-:hasPrimaryTask rdf:type owl:ObjectProperty ;
-                rdfs:domain :Dependency ;
+###  http://notation3.org/constraints.owl#hasPrecedingTask
+:hasPrecedingTask rdf:type owl:ObjectProperty ;
+                rdfs:domain [ rdf:type owl:Class ;
+                              owl:unionOf ( :Conditional
+                                            :TaskDependency
+                                          )
+                            ] ;
                 rdfs:range :Task .
 
 
@@ -198,15 +192,15 @@ ns1:hasRightOperand rdf:type owl:ObjectProperty ;
 #    Data properties
 #################################################################
 
-###  http://notation3.org/constraints.owl#isDecisionOptional
-:isDecisionOptional rdf:type owl:DatatypeProperty ;
-                    rdfs:domain :DecisionalDependency ;
+###  http://notation3.org/constraints.owl#isPrecedentOptional
+:isPrecedentOptional rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :TaskDependency ;
                     rdfs:range xsd:boolean .
 
 
 ###  http://notation3.org/constraints.owl#isDependentOptional
 :isDependentOptional rdf:type owl:DatatypeProperty ;
-                     rdfs:domain :DecisionalDependency ;
+                     rdfs:domain :TaskDependency ;
                      rdfs:range xsd:boolean .
 
 
@@ -242,13 +236,8 @@ ns1:hasRightOperand rdf:type owl:ObjectProperty ;
 :Constraint rdf:type owl:Class .
 
 
-###  http://notation3.org/constraints.owl#DecisionalDependency
-:DecisionalDependency rdf:type owl:Class ;
-                      rdfs:subClassOf :Dependency .
-
-
-###  http://notation3.org/constraints.owl#Dependency
-:Dependency rdf:type owl:Class ;
+###  http://notation3.org/constraints.owl#TaskDependency
+:TaskDependency rdf:type owl:Class ;
             rdfs:subClassOf :Constraint .
 
 
@@ -482,12 +471,12 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#CAP_1
 :CAP_1 rdf:type owl:NamedIndividual ,
-                :DecisionalDependency ;
-       :hasDecisionTask :Perform_chest_x-ray ;
+                :TaskDependency ;
+       :hasPrecedingTask :Perform_chest_x-ray ;
        :hasDependentTask :Give_antibiotics ;
        :hasGuard :cap_guard_sepsisonset ;
        :hasLtlFormula :CAP_1_L1 ;
-       :isDecisionOptional "true"^^xsd:boolean ;
+       :isPrecedentOptional "true"^^xsd:boolean ;
        :isDependentOptional "true"^^xsd:boolean ;
        rdfs:label "cap1" .
 
@@ -526,12 +515,12 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#CAP_2
 :CAP_2 rdf:type owl:NamedIndividual ,
-                :DecisionalDependency ;
-       :hasDecisionTask :PCR_testing_for_Legionella ;
+                :TaskDependency ;
+       :hasPrecedingTask :PCR_testing_for_Legionella ;
        :hasDependentTask :Give_antibiotics ;
        :hasGuard :cap_guard_sepsisonset ;
        :hasLtlFormula :CAP_2_L1 ;
-       :isDecisionOptional "true"^^xsd:boolean ;
+       :isPrecedentOptional "true"^^xsd:boolean ;
        :isDependentOptional "true"^^xsd:boolean ;
        rdfs:label "cap2" .
 
@@ -612,12 +601,12 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#CAP_3_dd
 :CAP_3_dd rdf:type owl:NamedIndividual ,
-                   :DecisionalDependency ;
-          :hasDecisionTask :Blood_cultures ;
+                   :TaskDependency ;
+          :hasPrecedingTask :Blood_cultures ;
           :hasDependentTask :Give_antibiotics ;
           :hasGuard :cap_guard_sepsisonset ;
           :hasLtlFormula :CAP_3_dd_L1 ;
-          :isDecisionOptional "true"^^xsd:boolean ;
+          :isPrecedentOptional "true"^^xsd:boolean ;
           :isDependentOptional "true"^^xsd:boolean ;
           rdfs:label "cap3_dd" .
 
@@ -660,7 +649,7 @@ ns1:WeakUntil rdf:type owl:Class ;
        :hasCondition :Sepsis_onset ;
        :hasConditionMarker :Mark:_sepsis_onset ;
        :hasConditionalTask :Give_antibiotics ;
-       :hasDecisionTask :Check_for_sepsis_onset ;
+       :hasPrecedingTask :Check_for_sepsis_onset ;
        :hasLtlFormula :CAP_5_L1 ,
                       :CAP_5_L2 ;
        rdfs:label "cap5" .
@@ -722,11 +711,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#COPD_1
 :COPD_1 rdf:type owl:NamedIndividual ,
-                 :DecisionalDependency ;
-        :hasDecisionTask :Perform_physical_examination ;
+                 :TaskDependency ;
+        :hasPrecedingTask :Perform_physical_examination ;
         :hasDependentTask :Trial_immediate_resuscitation ;
         :hasLtlFormula :COPD_1_L1 ;
-        :isDecisionOptional "false"^^xsd:boolean ;
+        :isPrecedentOptional "false"^^xsd:boolean ;
         :isDependentOptional "true"^^xsd:boolean ;
         rdfs:label "copd1" .
 
@@ -764,7 +753,7 @@ ns1:WeakUntil rdf:type owl:Class ;
         :hasCondition :Resuscitation_need ;
         :hasConditionMarker :Mark:_resuscitation_need ;
         :hasConditionalTask :Trial_immediate_resuscitation ;
-        :hasDecisionTask :Perform_physical_examination ;
+        :hasPrecedingTask :Perform_physical_examination ;
         :hasLtlFormula :COPD_3_L1 ,
                        :COPD_3_L2 ;
         rdfs:label "copd3" .
@@ -983,11 +972,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Heart_Failure_1
 :Heart_Failure_1 rdf:type owl:NamedIndividual ,
-                          :DecisionalDependency ;
-                 :hasDecisionTask <http://notation3.org/constraints.owl#Serum_creatinine_and_electrolyte_levels,_troponin_measurements,_complete_blood_count,_electrocardiogram,_chest_x-ray_examination> ;
+                          :TaskDependency ;
+                 :hasPrecedingTask <http://notation3.org/constraints.owl#Serum_creatinine_and_electrolyte_levels,_troponin_measurements,_complete_blood_count,_electrocardiogram,_chest_x-ray_examination> ;
                  :hasDependentTask <http://notation3.org/constraints.owl#Risk_assessment_%2F_stratification> ;
                  :hasLtlFormula :Heart_Failure_1_L1 ;
-                 :isDecisionOptional "false"^^xsd:boolean ;
+                 :isPrecedentOptional "false"^^xsd:boolean ;
                  :isDependentOptional "false"^^xsd:boolean ;
                  rdfs:label "hf1" .
 
@@ -1020,11 +1009,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Heart_Failure_2
 :Heart_Failure_2 rdf:type owl:NamedIndividual ,
-                          :DecisionalDependency ;
-                 :hasDecisionTask :Echocardiogram ;
+                          :TaskDependency ;
+                 :hasPrecedingTask :Echocardiogram ;
                  :hasDependentTask <http://notation3.org/constraints.owl#Risk_assessment_%2F_stratification> ;
                  :hasLtlFormula :Heart_Failure_2_L1 ;
-                 :isDecisionOptional "true"^^xsd:boolean ;
+                 :isPrecedentOptional "true"^^xsd:boolean ;
                  :isDependentOptional "false"^^xsd:boolean ;
                  rdfs:label "hf2" .
 
@@ -1076,11 +1065,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Heart_Failure_3
 :Heart_Failure_3 rdf:type owl:NamedIndividual ,
-                          :DecisionalDependency ;
-                 :hasDecisionTask <http://notation3.org/constraints.owl#Monitor_heart_rate%2C_blood_pressure%2C_oxygen_saturation_until_stabilized> ;
+                          :TaskDependency ;
+                 :hasPrecedingTask <http://notation3.org/constraints.owl#Monitor_heart_rate%2C_blood_pressure%2C_oxygen_saturation_until_stabilized> ;
                  :hasDependentTask <http://notation3.org/constraints.owl#Risk_assessment_%2F_stratification> ;
                  :hasLtlFormula :Heart_Failure_3_L1 ;
-                 :isDecisionOptional "false"^^xsd:boolean ;
+                 :isPrecedentOptional "false"^^xsd:boolean ;
                  :isDependentOptional "false"^^xsd:boolean ;
                  rdfs:label "hf3" .
 
@@ -1128,11 +1117,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Hip_fracture_1
 :Hip_fracture_1 rdf:type owl:NamedIndividual ,
-                         :DecisionalDependency ;
-                :hasDecisionTask :Perform_x-ray ;
+                         :TaskDependency ;
+                :hasPrecedingTask :Perform_x-ray ;
                 :hasDependentTask :Consultation_with_physician ;
                 :hasLtlFormula :Hip_fracture_1_L1 ;
-                :isDecisionOptional "false"^^xsd:boolean ;
+                :isPrecedentOptional "false"^^xsd:boolean ;
                 :isDependentOptional "false"^^xsd:boolean ;
                 rdfs:label "hpf1" .
 
@@ -1165,11 +1154,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Hip_fracture_2
 :Hip_fracture_2 rdf:type owl:NamedIndividual ,
-                         :DecisionalDependency ;
-                :hasDecisionTask :Consultation_with_physician ;
+                         :TaskDependency ;
+                :hasPrecedingTask :Consultation_with_physician ;
                 :hasDependentTask :Consultation_with_internist ;
                 :hasLtlFormula :Hip_fracture_2_L1 ;
-                :isDecisionOptional "false"^^xsd:boolean ;
+                :isPrecedentOptional "false"^^xsd:boolean ;
                 :isDependentOptional "true"^^xsd:boolean ;
                 rdfs:label "hpf2" .
 
@@ -1189,11 +1178,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Hip_fracture_3
 :Hip_fracture_3 rdf:type owl:NamedIndividual ,
-                         :DecisionalDependency ;
-                :hasDecisionTask :Consultation_with_physician ;
+                         :TaskDependency ;
+                :hasPrecedingTask :Consultation_with_physician ;
                 :hasDependentTask :Consultation_with_orthopaedic_surgeon ;
                 :hasLtlFormula :Hip_fracture_3_L1 ;
-                :isDecisionOptional "false"^^xsd:boolean ;
+                :isPrecedentOptional "false"^^xsd:boolean ;
                 :isDependentOptional "false"^^xsd:boolean ;
                 rdfs:label "hpf3" .
 
@@ -1226,11 +1215,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Hip_fracture_4
 :Hip_fracture_4 rdf:type owl:NamedIndividual ,
-                         :DecisionalDependency ;
-                :hasDecisionTask :Consultation_with_physician ;
+                         :TaskDependency ;
+                :hasPrecedingTask :Consultation_with_physician ;
                 :hasDependentTask :Consultation_with_anesthesiologist ;
                 :hasLtlFormula :Hip_fracture_4_L1 ;
-                :isDecisionOptional "false"^^xsd:boolean ;
+                :isPrecedentOptional "false"^^xsd:boolean ;
                 :isDependentOptional "true"^^xsd:boolean ;
                 rdfs:label "hpf4" .
 
@@ -1250,11 +1239,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Hip_fracture_5
 :Hip_fracture_5 rdf:type owl:NamedIndividual ,
-                         :DecisionalDependency ;
-                :hasDecisionTask :Consultation_with_physician ;
+                         :TaskDependency ;
+                :hasPrecedingTask :Consultation_with_physician ;
                 :hasDependentTask :Perform_medication_reconciliation_within_the_ED ;
                 :hasLtlFormula :Hip_fracture_5_L1 ;
-                :isDecisionOptional "false"^^xsd:boolean ;
+                :isPrecedentOptional "false"^^xsd:boolean ;
                 :isDependentOptional "false"^^xsd:boolean ;
                 rdfs:label "hpf5" .
 
@@ -1287,11 +1276,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Hip_fracture_6
 :Hip_fracture_6 rdf:type owl:NamedIndividual ,
-                         :DecisionalDependency ;
-                :hasDecisionTask :Consultation_with_physician ;
+                         :TaskDependency ;
+                :hasPrecedingTask :Consultation_with_physician ;
                 :hasDependentTask <http://notation3.org/constraints.owl#Manage_patients%27_hydration%2C_pain%2C_risk_of_delirium_and_risk_of_pressure_sores_within_the_ED> ;
                 :hasLtlFormula :Hip_fracture_6_L1 ;
-                :isDecisionOptional "false"^^xsd:boolean ;
+                :isPrecedentOptional "false"^^xsd:boolean ;
                 :isDependentOptional "false"^^xsd:boolean ;
                 rdfs:label "hpf6" .
 
@@ -1324,11 +1313,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Hip_fracture_7
 :Hip_fracture_7 rdf:type owl:NamedIndividual ,
-                         :DecisionalDependency ;
-                :hasDecisionTask :Consultation_with_physician ;
+                         :TaskDependency ;
+                :hasPrecedingTask :Consultation_with_physician ;
                 :hasDependentTask <http://notation3.org/constraints.Assess_and_document_relevant_information_to_inform_treatment_and_discharge_decisions> ;
                 :hasLtlFormula :Hip_fracture_7_L1 ;
-                :isDecisionOptional "false"^^xsd:boolean ;
+                :isPrecedentOptional "false"^^xsd:boolean ;
                 :isDependentOptional "false"^^xsd:boolean ;
                 rdfs:label "hpf7" .
 
@@ -1361,11 +1350,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Hip_fracture_8
 :Hip_fracture_8 rdf:type owl:NamedIndividual ,
-                         :DecisionalDependency ;
-                :hasDecisionTask :Consultation_with_orthopaedic_surgeon ;
+                         :TaskDependency ;
+                :hasPrecedingTask :Consultation_with_orthopaedic_surgeon ;
                 :hasDependentTask :Consultation_with_anesthesiologist ;
                 :hasLtlFormula :Hip_fracture_8_L1 ;
-                :isDecisionOptional "false"^^xsd:boolean ;
+                :isPrecedentOptional "false"^^xsd:boolean ;
                 :isDependentOptional "true"^^xsd:boolean ;
                 rdfs:label "hpf8" .
 
@@ -1587,11 +1576,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Stroke_2_1
 :Stroke_2_1 rdf:type owl:NamedIndividual ,
-                     :DecisionalDependency ;
-            :hasDecisionTask :Perform_glucose_measurement ;
+                     :TaskDependency ;
+            :hasPrecedingTask :Perform_glucose_measurement ;
             :hasDependentTask :Correct_hypoglycemia_immediately ;
             :hasLtlFormula :Stroke_2_1_L1 ;
-            :isDecisionOptional "false"^^xsd:boolean ;
+            :isPrecedentOptional "false"^^xsd:boolean ;
             :isDependentOptional "true"^^xsd:boolean ;
             rdfs:label "stroke21" .
 
@@ -1611,11 +1600,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#Stroke_2_2
 :Stroke_2_2 rdf:type owl:NamedIndividual ,
-                     :DecisionalDependency ;
-            :hasDecisionTask :Repeat_blood_glucose_measurement ;
+                     :TaskDependency ;
+            :hasPrecedingTask :Repeat_blood_glucose_measurement ;
             :hasDependentTask :Correct_hypoglycemia_immediately ;
             :hasLtlFormula :Stroke_2_2_L1 ;
-            :isDecisionOptional "true"^^xsd:boolean ;
+            :isPrecedentOptional "true"^^xsd:boolean ;
             :isDependentOptional "true"^^xsd:boolean ;
             rdfs:label "stroke22" .
 
@@ -1895,11 +1884,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#hf4
 :hf4 rdf:type owl:NamedIndividual ,
-              :DecisionalDependency ;
-     :hasDecisionTask <http://notation3.org/constraints.owl#Risk_assessment_%2F_stratification> ;
+              :TaskDependency ;
+     :hasPrecedingTask <http://notation3.org/constraints.owl#Risk_assessment_%2F_stratification> ;
      :hasDependentTask :Treat_in_ED ;
      :hasLtlFormula :hf4_L1 ;
-     :isDecisionOptional "false"^^xsd:boolean ;
+     :isPrecedentOptional "false"^^xsd:boolean ;
      :isDependentOptional "true"^^xsd:boolean .
 
 
@@ -1986,11 +1975,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#stroke43
 :stroke43 rdf:type owl:NamedIndividual ,
-                   :DecisionalDependency ;
-          :hasDecisionTask :Monitor_patient_closely ;
+                   :TaskDependency ;
+          :hasPrecedingTask :Monitor_patient_closely ;
           :hasDependentTask :Screen_swallowing_ability_when_clinically_appropriate ;
           :hasLtlFormula :stroke43_L1 ;
-          :isDecisionOptional "true"^^xsd:boolean ;
+          :isPrecedentOptional "true"^^xsd:boolean ;
           :isDependentOptional "true"^^xsd:boolean ;
           rdfs:label "stroke43" .
 
@@ -2029,11 +2018,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#stroke44
 :stroke44 rdf:type owl:NamedIndividual ,
-                   :Dependency ;
+                   :TaskDependency ;
           :hasDependentTask <http://notation3.org/constraints.owl#Screen_swallowing_ability_as_part_of_initial_assessment_and_before_initiating_oral_medication,_fluid,_or_food> ;
           :hasLtlFormula :stroke44_L1 ;
-          :hasPrimaryTask <http://notation3.org/constraints.owl#Make_patient_NPO_(nothing_by_mouth)_initially> ;
-          :isDecisionOptional "true"^^xsd:boolean ;
+          :hasPrecedingTask <http://notation3.org/constraints.owl#Make_patient_NPO_(nothing_by_mouth)_initially> ;
+          :isPrecedentOptional "true"^^xsd:boolean ;
           :isDependentOptional "true"^^xsd:boolean ;
           rdfs:label "stroke44" .
 
@@ -2072,11 +2061,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#stroke45
 :stroke45 rdf:type owl:NamedIndividual ,
-                   :DecisionalDependency ;
-          :hasDecisionTask :Advanced_CT_and_multiphase_CTA ;
+                   :TaskDependency ;
+          :hasPrecedingTask :Advanced_CT_and_multiphase_CTA ;
           :hasDependentTask :Expert_healthcare_provider_interpretation_of_the_brain_imaging ;
           :hasLtlFormula :stroke45_L1 ;
-          :isDecisionOptional "true"^^xsd:boolean ;
+          :isPrecedentOptional "true"^^xsd:boolean ;
           :isDependentOptional "true"^^xsd:boolean ;
           rdfs:label "stroke45" .
 
@@ -2115,11 +2104,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#stroke46
 :stroke46 rdf:type owl:NamedIndividual ,
-                   :DecisionalDependency ;
-          :hasDecisionTask :Perfusion_CT ;
+                   :TaskDependency ;
+          :hasPrecedingTask :Perfusion_CT ;
           :hasDependentTask :Expert_healthcare_provider_interpretation_of_the_brain_imaging ;
           :hasLtlFormula :stroke46_L1 ;
-          :isDecisionOptional "true"^^xsd:boolean ;
+          :isPrecedentOptional "true"^^xsd:boolean ;
           :isDependentOptional "true"^^xsd:boolean ;
           rdfs:label "stroke46" .
 
@@ -2158,11 +2147,11 @@ ns1:WeakUntil rdf:type owl:Class ;
 
 ###  http://notation3.org/constraints.owl#stroke47
 :stroke47 rdf:type owl:NamedIndividual ,
-                   :DecisionalDependency ;
-          :hasDecisionTask <http://notation3.org/constraints.owl#Rapid_brain_imaging_(non-contrast_CT_or_MRI)_and_CTA_(Door_to_CT/CTA_should_be_less_than_25_minutes)> ;
+                   :TaskDependency ;
+          :hasPrecedingTask <http://notation3.org/constraints.owl#Rapid_brain_imaging_(non-contrast_CT_or_MRI)_and_CTA_(Door_to_CT/CTA_should_be_less_than_25_minutes)> ;
           :hasDependentTask :Expert_healthcare_provider_interpretation_of_the_brain_imaging ;
           :hasLtlFormula :stroke47_L1 ;
-          :isDecisionOptional "true"^^xsd:boolean ;
+          :isPrecedentOptional "true"^^xsd:boolean ;
           :isDependentOptional "true"^^xsd:boolean ;
           rdfs:label "stroke47" .
 
@@ -2308,7 +2297,7 @@ ns1:WeakUntil rdf:type owl:Class ;
 [ rdf:type owl:AllDisjointClasses ;
   owl:members ( :Alternative
                 :Conflict
-                :DecisionalDependency
+                :TaskDependency
                 :EntryPoint
                 :ExitPoint
                 :PartOf

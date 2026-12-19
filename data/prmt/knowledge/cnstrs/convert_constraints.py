@@ -62,12 +62,12 @@ def _natural_key(iri):
 
 
 def create_ltl_constraints(ontology_path, constraints=None, check=True, overwrite=False):
-    """Convert the instances of the Constraint subclasses (DecisionalDependency, Dependency, Conflict, EntryPoint,
+    """Convert the instances of the Constraint subclasses (TaskDependency, Conflict, EntryPoint,
     ExitPoint, Conditional, PrioritizedConditional, Alternative; PartOf has no LTL counterpart) into LtlFormula instances. An
     LtlConstraint already is one (its attached formulas are its content), so it is left as it is.
 
     The formulas are built from each constraint's own properties, following the shape of the LtlFormulas the
-    ontology attaches to them (hasLtlFormula): e.g. a DecisionalDependency on tasks A, B becomes
+    ontology attaches to them (hasLtlFormula): e.g. a TaskDependency on tasks A, B becomes
     `NOT B U A` (decision not optional) or `G (F A -> (NOT B U A))` (decision optional); if the dependent task B is
     mandatory, this is preceded by `F B AND`.
 
@@ -148,7 +148,7 @@ def _constraint_specs(c, g):
         until = ("Until", ("Negation", b), a)
         return ("Globally", ("Implies", ("Eventually", a), until)) if optional else until
 
-    if CNSTR.DecisionalDependency in types or CNSTR.Dependency in types:
+    if CNSTR.TaskDependency in types:
         primary, optional, mandatory = _dependency_properties(c, types, g)
         dependent = obj(CNSTR.hasDependentTask)
         order = before(obj(primary), dependent, optional)
@@ -181,32 +181,29 @@ def _is_prioritized(types):
 
 def _conditional_specs(c, types, g, obj):
     """The formulas of a Conditional or PrioritizedConditional `c` (`obj` fetches a required property): after the
-    decision task, in case the condition is met, a condition marker is inserted; the conditional task must then
+    preceding task, in case the condition is met, a condition marker is inserted; the conditional task must then
     follow. For a PrioritizedConditional, it must follow immediately (an absolute priority); for a plain
-    Conditional, it must occur sometime after the marker. The marker may only occur right after the decision task;
-    a constraint without a decision task (hasDecisionTask), of either kind, has no such restriction."""
+    Conditional, it must occur sometime after the marker. The marker may only occur right after the preceding task;
+    a constraint without a preceding task (hasPrecedingTask), of either kind, has no such restriction."""
     z, mark = obj(CNSTR.hasConditionalTask), obj(CNSTR.hasConditionMarker)
     prioritized = _is_prioritized(types)
-    q = g.value(c, CNSTR.hasDecisionTask)
+    q = g.value(c, CNSTR.hasPrecedingTask)
     follows = ("Next", z) if prioritized else ("Eventually", z)
     specs = [("Globally", ("Implies", mark, follows))]  # marker -> conditional task (right) after
     if q is not None:
-        specs.append(("Globally", ("Implies", ("Next", mark), q)))  # marker only right after the decision task
+        specs.append(("Globally", ("Implies", ("Next", mark), q)))  # marker only right after the preceding task
     return specs
 
 
 def _dependency_properties(c, types, g):
-    """For a Dependency or DecisionalDependency `c` with rdf:types `types`: returns (the property holding its
-    primary task, which a DecisionalDependency calls the decision task; whether that task is optional, as per
-    isDecisionOptional; whether the dependent task is mandatory, as per isDependentOptional). Without
-    isDecisionOptional, only a DecisionalDependency's task is not optional; without isDependentOptional, the
-    dependent task is not mandatory."""
-    decisional = CNSTR.DecisionalDependency in types
-    value = g.value(c, CNSTR.isDecisionOptional)
-    optional = not decisional if value is None else bool(value)
+    """For a TaskDependency `c` with rdf:types `types`: returns (the property holding its preceding task; whether that
+    task is optional, as per isPrecedentOptional (by default, it is); whether the dependent task is mandatory, as per
+    isDependentOptional (by default, it is not))."""
+    value = g.value(c, CNSTR.isPrecedentOptional)
+    optional = True if value is None else bool(value)
     value = g.value(c, CNSTR.isDependentOptional)
     mandatory = value is not None and not bool(value)
-    return CNSTR.hasDecisionTask if decisional else CNSTR.hasPrimaryTask, optional, mandatory
+    return CNSTR.hasPrecedingTask, optional, mandatory
 
 
 def _remove_formula(g, formula):
@@ -280,7 +277,7 @@ def convert_constraints(model_name, graph, target: Target = Target.SYNTAX, out_s
 
     Each constraint (an instance of a Constraint subclass) is converted by
     convert_constraint. For Target.SYNTAX these are the LtlFormulas (hasLtlFormula) of constraints such as
-    DecisionalDependency; if a constraint has several formulas, their names get a numeric suffix.
+    TaskDependency; if a constraint has several formulas, their names get a numeric suffix.
     Constraints without a formula (e.g. PartOf) can only be narrated (Target.NARRATION).
 
     `target` is Target.SYNTAX (or "syntax") to write each constraint as a formula in `out_syntax`, or
@@ -349,7 +346,7 @@ def _model_constraints(model_name, g):
 
 def constraint_tasks(constraint, graph):
     """The tasks (labels, unquoted, sorted) mentioned in the narration of the constraint (IRI): the Task
-    instances its properties point to (e.g. hasDecisionTask, hasPart, hasAlternative), and, for the formulas
+    instances its properties point to (e.g. hasPrecedingTask, hasPart, hasAlternative), and, for the formulas
     attached to it (hasLtlFormula), the tasks occurring in them. Conditions and other atoms are not tasks, and
     neither are the "Mark: ..." tasks (the condition markers, hasConditionMarker) that the constraints insert."""
     g = graph
@@ -600,7 +597,7 @@ def _is_mutex_formula(formula, types, g):
 
 def ontology_constraint_to_narration(constraint, graph):
     """Convert the constraint (IRI) into a human-readable narration, based on its ontology class and
-    properties (one dedicated template per class: DecisionalDependency, Dependency, Conflict, EntryPoint,
+    properties (one dedicated template per class: TaskDependency, Conflict, EntryPoint,
     ExitPoint, Conditional, PrioritizedConditional, PartOf and Alternative). Returns None if the constraint's class has none of
     these (e.g. an LtlConstraint; see ltl_formula_to_narration for its formulas).
     """
@@ -612,13 +609,13 @@ def ontology_constraint_to_narration(constraint, graph):
         return _label(g.value(constraint, prop), g)
 
     # "B" may only occur after "A" takes place / potentially takes place
-    if CNSTR.DecisionalDependency in types or CNSTR.Dependency in types:
+    if CNSTR.TaskDependency in types:
         primary, optional, mandatory = _dependency_properties(constraint, types, g)
         a, b = task(primary), task(CNSTR.hasDependentTask)
         subject = f"{b} should always occur, and it" if mandatory else b
         return f'{subject} may only occur after {a} {"potentially " if optional else ""}takes place.'
 
-    # "B" may only occur after "A" potentially takes place (a Conflict has no isDecisionOptional: the interfered
+    # "B" may only occur after "A" potentially takes place (a Conflict has no isPrecedentOptional: the interfered
     # task is always optional, as in the formulas attached to it)
     if CNSTR.Conflict in types:
         a, b = task(CNSTR.hasInterferedTask), task(CNSTR.hasInterferingTask)
@@ -652,14 +649,14 @@ def ontology_constraint_to_narration(constraint, graph):
 
 def _conditional_narration(constraint, types, g):
     """Narration of a Conditional or PrioritizedConditional (see _conditional_specs): "Right after Q" is left out
-    for a Conditional without a decision task; the conditional task follows immediately (absolute priority) for a
+    for a Conditional without a preceding task; the conditional task follows immediately (absolute priority) for a
     PrioritizedConditional, and sometime afterwards for a plain Conditional."""
     def task(prop):
         return _label(g.value(constraint, prop), g)
 
     y, z, a = task(CNSTR.hasCondition), task(CNSTR.hasConditionalTask), task(CNSTR.hasConditionMarker)
-    if g.value(constraint, CNSTR.hasDecisionTask) is not None:
-        opening = f'Right after {task(CNSTR.hasDecisionTask)}, in case the condition {y} is met'
+    if g.value(constraint, CNSTR.hasPrecedingTask) is not None:
+        opening = f'Right after {task(CNSTR.hasPrecedingTask)}, in case the condition {y} is met'
     else:
         opening = f'In case the condition {y} is met'
     if _is_prioritized(types):
@@ -674,7 +671,7 @@ def ltl_formula_to_narration(formula, graph):
 
     Formulas matching one of the known constraint patterns get a dedicated template; any other formula
     gets a generic, operator-by-operator paraphrase. (Constraints whose class ontology_constraint_to_
-    narration recognizes, e.g. DecisionalDependency or PartOf, are narrated by that function instead.)
+    narration recognizes, e.g. TaskDependency or PartOf, are narrated by that function instead.)
     """
     g = graph
     tree = _formula_tree(URIRef(formula), g)

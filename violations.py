@@ -69,7 +69,8 @@ def violated(constraints, *confs):
 def load_runs(db_path):
     with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as conn:
         df = pd.read_sql("SELECT * FROM runs", conn)
-    df = df[(df["cpw_name"] != "Stroke 2") | (df["flag"] == "v3")].copy()
+    # the same run selection as analyze_runs.ipynb
+    df = df[(df["flag"] == "v5") & (df["status"] == "ok")].copy()  # failed runs have no scores
     keys = df[["incl_model_guide", "incl_knowl", "incl_vocab", "optim_prmt"]].fillna(0).astype(int)
     df["condition"] = pd.Categorical([CONDITIONS[k] for k in keys.itertuples(index=False, name=None)],
                                      categories=list(CONDITIONS.values()), ordered=True)

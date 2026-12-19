@@ -51,7 +51,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple, Union
 
+import tempfile
 import pm4py
+from libs.bpmn_utils import prepare_for_checking
 
 from pm4py.objects.petri_net.utils import reachability_graph
 
@@ -198,7 +200,15 @@ def load_petri_net(source_file: str, verbose: bool = True):
     if suffix == ".bpmn":
         if verbose:
             print("[1] Reading BPMN model")
-        bpmn = pm4py.read_bpmn(source_file)
+        # pm4py silently drops intermediate events (breaking the paths through
+        # them), and unbounded loops starve parallel branches in LTL checks:
+        # see bpmn_utils.prepare_for_checking
+        with tempfile.TemporaryDirectory() as tmp:
+            clean = str(Path(tmp) / "clean.bpmn")
+            n_ev, n_loops = prepare_for_checking(source_file, clean)
+            if verbose and (n_ev or n_loops):
+                print(f"    Rewrote {n_ev} intermediate event(s) as tasks, removed {n_loops} loop-back flow(s)")
+            bpmn = pm4py.read_bpmn(clean)
         if verbose:
             print("[2] Converting BPMN to Petri net")
         return pm4py.convert_to_petri_net(bpmn)

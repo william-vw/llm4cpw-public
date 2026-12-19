@@ -46,7 +46,8 @@ def load_runs(db_path, vocab=False):
     without constraints are those that were given the constraint vocabulary."""
     with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as conn:
         df = pd.read_sql("SELECT * FROM runs", conn)
-    df = df[(df["cpw_name"] != "Stroke 2") | (df["flag"] == "v3")]
+    # the same run selection as analyze_runs.ipynb
+    df = df[(df["flag"] == "v5") & (df["status"] == "ok")]  # failed runs have no scores
     # without constraints, take either the runs with or without the constraint vocabulary
     df = df[(df["incl_knowl"] == 1) | (df["incl_vocab"] == int(vocab))].copy()
     df["condition"] = [CONDITIONS[(g, k)] for g, k in zip(df["incl_model_guide"], df["incl_knowl"])]

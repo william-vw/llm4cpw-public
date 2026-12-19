@@ -32,7 +32,7 @@ A single model can be given instead, either by CPW name or by BPMN file (alterna
                            reference model of that CPW + its constraints). --bpmn needs --cpw.
 
 Vacuity: constraints that are implications hold vacuously when their trigger never occurs. What triggers each
-constraint is taken from the constraints ontology (its class and properties: the decision task of an optional
+constraint is taken from the constraints ontology (its class and properties: the preceding task of an optional
 dependency, the interfered task of a conflict, the condition marker of a conditional, the first alternative of a
 pair), not from the LTL formulas. For every constraint whose LTL checks all hold, LoLA checks for each
 implication part that its trigger task never occurs on the model. `ltl_vacuous` lists the constraints that hold
@@ -210,18 +210,18 @@ def _vacuity_parts_of(c, types, g, cc):
     (PartOf, LtlConstraint: a hand-written formula that the ontology does not describe).
 
     Per class (the formula shapes of cc._constraint_specs):
-      Dependency / DecisionalDependency: [`F dependent` if the dependent task is mandatory,] then the order
-          constraint: triggered by the primary (decision) task if that is optional, else assertive (`NOT B U A`);
+      TaskDependency: [`F dependent` if the dependent task is mandatory,] then the order
+          constraint: triggered by the preceding task if that is optional, else assertive (`NOT B U A`);
       Conflict: triggered by the interfered task;
-      Conditional / PrioritizedConditional: marker -> conditional task, and, with a decision task, marker ->
-          decision task (right before): both triggered by the condition marker;
+      Conditional / PrioritizedConditional: marker -> conditional task, and, with a preceding task, marker ->
+          preceding task (right before): both triggered by the condition marker;
       Alternative: one part per pair of alternatives, triggered by the first one;
       EntryPoint / ExitPoint: assertive."""
     def task(prop):
         value = g.value(c, prop)
         return str(value) if isinstance(value, Literal) else cc._label(value, g, quote=False)
 
-    if _CNSTR_NS.DecisionalDependency in types or _CNSTR_NS.Dependency in types:
+    if _CNSTR_NS.TaskDependency in types:
         primary, optional, mandatory = cc._dependency_properties(c, types, g)
         return ([None] if mandatory else []) + [task(primary) if optional else None]
     if _CNSTR_NS.Conflict in types:
@@ -230,7 +230,7 @@ def _vacuity_parts_of(c, types, g, cc):
         return [None]
     if _CNSTR_NS.Conditional in cc._with_superclasses(types, g):
         marker = task(_CNSTR_NS.hasConditionMarker)
-        return [marker] + ([marker] if g.value(c, _CNSTR_NS.hasDecisionTask) is not None else [])
+        return [marker] + ([marker] if g.value(c, _CNSTR_NS.hasPrecedingTask) is not None else [])
     if _CNSTR_NS.Alternative in types:
         alts = sorted(g.objects(c, _CNSTR_NS.hasAlternative), key=cc._natural_key)
         return [str(a1) if isinstance(a1, Literal) else cc._label(a1, g, quote=False)
@@ -270,7 +270,7 @@ def check_vacuity(ltl_res, ontology, cpw):
     failed = {label_of(r.name, labels) for r in ltl_res.filter_results(False)}
 
     # task -> result of never(task); a task is the trigger of many parts (e.g. every pair of an Alternative
-    # starts with the same task, a decision task is shared by several dependencies), so each is checked once
+    # starts with the same task, a preceding task is shared by several dependencies), so each is checked once
     never_cache = {}
 
     def never(task):
@@ -356,7 +356,7 @@ def compute_constraints(bpmn: Path, cpw: str, ltl_path: Path, ontology: str, vac
     # overall: the constraints of this CPW in the ontology, a category fails if any of its individuals does
     try:
         cpw_cnstrs = load_constraint_map(ontology, cpw)
-        # e.g. for CAP: {"cap1": "DecisionalDependency", "cap2": "DecisionalDependency", "cap4": "Conflict",
+        # e.g. for CAP: {"cap1": "TaskDependency", "cap2": "TaskDependency", "cap4": "Conflict",
         # "cap5": "EntryPoint", "cap6": "PrioritizedConditional"}
         total = len(cpw_cnstrs)
         failed = {label_of(r.name, cpw_cnstrs) for res in (ltl_res, cnstr_res) for r in res.filter_results(False)}
