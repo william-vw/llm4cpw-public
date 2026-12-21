@@ -253,6 +253,21 @@ def ontology_vacuity_parts(ontology, cpw):
     return out
 
 
+def ontology_guards(ontology, cpw):
+    """{constraint label: (guard marker task, onGuard)} for the guarded constraints of `cpw` in the ontology. A guarded
+    constraint only applies to executions on which the marker occurs (onGuard) or does not occur (not onGuard)."""
+    cc = _convert_constraints_module()
+    g = cc.load_ontology(Path(ontology))
+    out = {}
+    for c in cc._model_constraints(cpw, g):
+        guard = cc._guard(c, g)  # (quoted marker label, quoted condition label, onGuard) or None
+        if guard is not None:
+            label = g.value(c, RDFS.label)
+            label = str(label) if label is not None else str(c).rsplit("#", 1)[-1]
+            out[label] = (guard[0].strip('"'), guard[2])
+    return out
+
+
 def check_vacuity(ltl_res, ontology, cpw):
     """(labels of the constraints in `ltl_res` that hold only vacuously, their vacuous implication parts).
 
@@ -260,7 +275,14 @@ def check_vacuity(ltl_res, ontology, cpw):
     of the ontology that holds (all its LTL results do), LoLA checks for each implication part that its trigger task
     never occurs (`G NOT task`) on the model that was checked. A part is named `<constraint>#<i>` (i: its position,
     see _vacuity_parts_of), also in constraints with other, assertive parts (e.g. `F a AND G (F b -> ...)`: part 2
-    is vacuous if b never occurs). A constraint is vacuous iff all of its parts are implications and all are vacuous."""
+    is vacuous if b never occurs).
+
+    A guard (ontology_guards) is an implication of its own around the whole constraint. It is vacuous if no execution
+    of the model satisfies it: the marker never occurs (onGuard), or occurs on every execution (not onGuard). It is
+    named `<constraint>#guard`. The guard is checked separately: the parts' triggers are checked on all executions,
+    whether or not the guard holds on them.
+
+    A constraint is vacuous iff its guard is vacuous, or all of its parts are implications and all are vacuous."""
     model = ltl_res.model  # the checked Petri net: activity label -> event place, and the end condition
 
     # Constraint labels (as in the ontology) that were checked, and those with at least one failing LTL result.
@@ -268,6 +290,17 @@ def check_vacuity(ltl_res, ontology, cpw):
     labels = load_constraint_map(ontology, cpw)
     checked = {label_of(r.name, labels) for r in ltl_res.results}
     failed = {label_of(r.name, labels) for r in ltl_res.filter_results(False)}
+
+    def holds_on_model(formula):
+        """Whether the LTL formula, about one quoted activity label, holds on all executions of the checked model.
+        None if the label is not an activity of the model."""
+        try:
+            f = substitute_activities(model.activity_symbols, formula, model.end_condition)
+        except ValueError:
+            # substitute_activities rejects a label that is not an activity of the model
+            return None
+        holds, _witness, _log = run_lola(ltl_res.lola_path, f, "lola")  # (holds, witness path, stderr)
+        return holds
 
     # task -> result of never(task); a task is the trigger of many parts (e.g. every pair of an Alternative
     # starts with the same task, a preceding task is shared by several dependencies), so each is checked once
@@ -279,19 +312,23 @@ def check_vacuity(ltl_res, ontology, cpw):
         LTL formula on all paths, so it holds iff the task's event place is never marked. The quoted label is
         translated to that event place by substitute_activities, as in the constraint formulas."""
         if task not in never_cache:
-            try:
-                f = substitute_activities(model.activity_symbols, f'G NOT ("{task}")', model.end_condition)
-            except ValueError:
-                # substitute_activities rejects a label that is not an activity of the model: the task is not in
-                # the model at all, so it cannot occur (and the part is vacuous)
-                never_cache[task] = True
-            else:
-                holds, _witness, _log = run_lola(ltl_res.lola_path, f, "lola")  # (holds, witness path, stderr)
-                never_cache[task] = holds
+            # None: the task is not in the model at all, so it cannot occur (and the part is vacuous)
+            never_cache[task] = holds_on_model(f'G NOT ("{task}")') is not False
         return never_cache[task]
 
+    @lru_cache(maxsize=None)  # constraints share guards
+    def guard_never(marker, on):
+        """Whether no execution of the model satisfies the guard on `marker`."""
+        if on:
+            return never(marker)
+        # not onGuard: the guard holds on executions without the marker, so there is none iff every execution has it
+        # (a marker that is not in the model never occurs, so the guard always holds)
+        return holds_on_model(f'F ("{marker}")') is True
+
     vacuous, vacuous_parts = [], []
-    for label, parts in ontology_vacuity_parts(ontology, cpw).items():
+    all_parts, guards = ontology_vacuity_parts(ontology, cpw), ontology_guards(ontology, cpw)
+    for label in [*all_parts, *(g for g in guards if g not in all_parts)]:
+        parts = all_parts.get(label, [])
         # only a constraint that is satisfied can be satisfied vacuously: skip the failed ones, and those that
         # the LTL check did not cover (no formulas for them in the LTL file)
         if label not in checked or label in failed:
@@ -300,8 +337,12 @@ def check_vacuity(ltl_res, ontology, cpw):
         # part, e.g. `F B` or `NOT B U A`, which a model cannot satisfy for free) and never occurs
         flags = [t is not None and never(t) for t in parts]
         vacuous_parts += [f"{label}#{i}" for i, v in enumerate(flags, 1) if v]
-        # the whole constraint is vacuous only if every one of its parts is (an assertive part makes it False)
-        if all(flags):
+        guard_vacuous = label in guards and guard_never(*guards[label])
+        if guard_vacuous:
+            vacuous_parts.append(f"{label}#guard")
+        # the whole constraint is vacuous if its guard is, or if every one of its parts is (an assertive part
+        # makes the latter False; a constraint without parts is not vacuous on that account)
+        if guard_vacuous or (flags and all(flags)):
             vacuous.append(label)
     return vacuous, vacuous_parts
 
